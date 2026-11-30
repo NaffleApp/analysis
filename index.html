@@ -20,7 +20,7 @@
 <script type="text/babel">
 const { useState, useEffect } = React;
 const LOGO_HORIZ = "data:image/png;base64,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";
-const APP_VERSION = '0.9.2';
+const APP_VERSION = '0.9.3';
 
 // ---------- Storage: IndexedDB (separate from the Stats app's localStorage) ----------
 const DB_NAME = 'naffle-analysis';
@@ -1536,6 +1536,8 @@ const GameView = ({ gl, A, team, theme, darkMode, onClose }) => {
   const [period, setPeriod] = useState('all');
   const [logFilter, setLogFilter] = useState('all');
   const [logPlayer, setLogPlayer] = useState('all');
+  const [sumView, setSumView] = useState(() => { try { return localStorage.getItem('analysisSummaryView') || 'bars'; } catch (e) { return 'bars'; } });
+  useEffect(() => { try { localStorage.setItem('analysisSummaryView', sumView); } catch (e) {} }, [sumView]);
   const g = gl.game;
   useEffect(() => { const prev = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = prev; }; }, []);
   const periods = Array.from({ length: g.maxPeriod || g.numPeriods || 4 }, (_, i) => i + 1);
@@ -1550,98 +1552,283 @@ const GameView = ({ gl, A, team, theme, darkMode, onClose }) => {
   const cellB = `border-b ${theme.border}`;
   const stick = `sticky left-0 z-10 ${theme.card}`;
 
+  // ---- Box score: same layout as Naffle Stats (sorted by points, rebounds, assists)
+  const fmtShoot = (made, missed) => { const t = made + missed; return t === 0 ? '' : `${made}/${t} (${Math.round((made / t) * 100)}%)`; };
+  const pNum = period === 'all' ? null : Number(period);
+  const ptsOf = (st) => (st['2ptMade'] || 0) * 2 + (st['3ptMade'] || 0) * 3 + (st.FTMade || 0);
+  const sortedPlayers = g.players.map((p, idx) => ({ ...p, originalIndex: idx })).sort((a, b) => {
+    const pa = ptsOf(a.stats || {}), pb = ptsOf(b.stats || {});
+    if (pb !== pa) return pb - pa;
+    const ra = n0((a.stats || {}).OffReb) + n0((a.stats || {}).DefReb), rb = n0((b.stats || {}).OffReb) + n0((b.stats || {}).DefReb);
+    if (rb !== ra) return rb - ra;
+    return n0((b.stats || {}).Ast) - n0((a.stats || {}).Ast);
+  });
+  const teamTotals = teamEnts.reduce((acc, p) => addInto(acc, statsFor(p)), {});
+  const oppStats = statsFor(g.opponent);
+  const log = g.gameLog || [];
+  const playerRatings = (oi) => {
+    if (pNum !== null) {
+      let ourFGA = 0, oppFGA = 0, ourTO = 0, oppTO = 0, ourPts = 0, oppPts = 0;
+      log.forEach(e => {
+        if (e.period !== pNum || !e.rotKey) return;
+        if (!String(e.rotKey).split(',').map(Number).includes(oi)) return;
+        const d = e.rotDeltas;
+        if (d) { ourFGA += d.rTFGA || 0; oppFGA += d.rOFGA || 0; if ((d.rTo || 0) < 0) ourTO += 1; if ((d.rTo || 0) > 0) oppTO += 1; }
+        if (e.pmDelta) { if (e.pmDelta > 0) ourPts += e.pmDelta; else oppPts += Math.abs(e.pmDelta); }
+      });
+      const op = ourFGA + ourTO, dp = oppFGA + oppTO;
+      return { oRate: op > 0 ? Math.round(ourPts / op * 100) : null, dRate: dp > 0 ? Math.round(oppPts / dp * 100) : null, poss: op + dp };
+    }
+    let offPts = 0, defPts = 0, offPoss = 0, defPoss = 0;
+    (g.rotations || []).forEach(r => { if ((r.players || []).includes(oi)) { offPts += r.offPoints || 0; defPts += r.defPoints || 0; offPoss += r.offPoss || 0; defPoss += r.defPoss || 0; } });
+    if (!(g.rotations || []).length) return { oRate: null, dRate: null, poss: n0((g.players[oi].stats || {}).poss) };
+    return { oRate: offPoss > 0 ? Math.round(offPts / offPoss * 100) : null, dRate: defPoss > 0 ? Math.round(defPts / defPoss * 100) : null, poss: offPoss + defPoss };
+  };
+  const periodPM = (oi) => {
+    if (pNum === null) return n0((g.players[oi].stats || {}).plusMinus);
+    return log.reduce((s, e) => (e.pmDelta && e.pmPlayers && e.period === pNum && e.pmPlayers.includes(oi) ? s + e.pmDelta : s), 0);
+  };
+  const ljb = lostJumpBalls(pNum === null ? g : { ...g, gameLog: log.filter(e => e.period === pNum) });
+  const teamPlays = usagePlays(teamTotals, ljb.total);
+  const teamPossOnCourt = pNum === null
+    ? (g.rotations || []).reduce((t, r) => t + (r.offPoss || 0) + (r.defPoss || 0), 0)
+    : log.reduce((n, e) => (e.period === pNum && e.rotKey && e.rotDeltas ? n + (e.rotDeltas.rTFGA || 0) + (e.rotDeltas.rOFGA || 0) + ((e.rotDeltas.rTo || 0) !== 0 ? 1 : 0) : n), 0);
+  const usageOf = (st, poss, oi) => (poss > 0 && teamPlays > 0 && teamPossOnCourt > 0 ? (100 * usagePlays(st, ljb[oi] || 0) * teamPossOnCourt) / poss / teamPlays : null);
+  const allRatings = sortedPlayers.map(p => playerRatings(p.originalIndex));
+  const rEntries = allRatings.map((r, i) => ({ i, oRate: r.oRate, dRate: r.dRate }));
+  const withO = rEntries.filter(r => r.oRate !== null).sort((a, b) => b.oRate - a.oRate), withD = rEntries.filter(r => r.dRate !== null).sort((a, b) => a.dRate - b.dRate);
+  const top3O = new Set(withO.slice(0, 3).map(r => r.i)), bot3O = new Set(withO.slice(-3).map(r => r.i)), top3D = new Set(withD.slice(0, 3).map(r => r.i)), bot3D = new Set(withD.slice(-3).map(r => r.i));
+  const oColor = (i) => (top3O.has(i) ? 'text-green-500' : bot3O.has(i) ? 'text-red-500' : ''), dColor = (i) => (top3D.has(i) ? 'text-green-500' : bot3D.has(i) ? 'text-red-500' : '');
+  const periodButtons = (
+    <div className="flex gap-2 mb-4 flex-wrap justify-center">
+      {periods.map(n => <button key={n} onClick={() => setPeriod(String(n))} className={`px-4 py-2 rounded ${period === String(n) ? 'bg-orange-600 text-white' : darkMode ? 'bg-gray-700' : 'bg-gray-200'}`}>{periodLabel(n, g.numPeriods)}</button>)}
+      <button onClick={() => setPeriod('all')} className={`px-4 py-2 rounded ${period === 'all' ? 'bg-orange-600 text-white' : darkMode ? 'bg-gray-700' : 'bg-gray-200'}`}>Total</button>
+    </div>
+  );
+  const totalsRow = (label, st, pts, cls) => (
+    <tr className={`font-bold ${cls}`}>
+      <td className="p-2">{label}</td>
+      <td className="p-2 text-center whitespace-nowrap">{fmtShoot(n0(st['2ptMade']) + n0(st['3ptMade']), n0(st['2ptMiss']) + n0(st['3ptMiss']))}</td>
+      <td className="p-2 text-center whitespace-nowrap">{fmtShoot(n0(st['3ptMade']), n0(st['3ptMiss']))}</td>
+      <td className="p-2 text-center whitespace-nowrap">{fmtShoot(n0(st.FTMade), n0(st.FTMiss))}</td>
+      <td className="p-2 text-center">{pts}</td>
+      <td className="p-2 text-center"><div>{n0(st.OffReb) + n0(st.DefReb)}</div><div className={`text-[10px] ${theme.textMuted}`}>({n0(st.OffReb)}/{n0(st.DefReb)})</div></td>
+      <td className="p-2 text-center">{n0(st.Ast)}</td><td className="p-2 text-center">{n0(st.Stl)}</td><td className="p-2 text-center">{n0(st.Blk)}</td>
+      <td className="p-2 text-center"><div>{n0(st.LiveTO) + n0(st.DeadTO)}</div><div className={`text-[10px] ${theme.textMuted}`}>({n0(st.LiveTO)}/{n0(st.DeadTO)})</div></td>
+      <td className="p-2 text-center"><div>{n0(st.ForceJB) + n0(st.ConcedeJB)}</div><div className={`text-[10px] ${theme.textMuted}`}>({n0(st.ForceJB)}/{n0(st.ConcedeJB)})</div></td>
+      <td className="p-2 text-center">{n0(st.Foul)}</td><td></td><td></td><td></td><td></td>
+    </tr>
+  );
   const box = (
-    <>
-      <div className="flex flex-wrap gap-1.5 mb-2">
-        {[['all', 'Full game'], ...periods.map(n => [String(n), periodLabel(n, g.numPeriods)])].map(([v, l]) => <button key={v} onClick={() => setPeriod(v)} className={`px-2.5 py-1 rounded-md text-xs font-semibold ${period === v ? 'bg-orange-600 text-white' : theme.subtle}`}>{l}</button>)}
-      </div>
-      <div className={`${theme.card} rounded-xl shadow overflow-x-auto`}>
-        <table className="text-xs sm:text-sm border-separate border-spacing-0 tabular-nums w-full">
-          <thead><tr className={theme.textMuted}>
-            {['Player', 'PTS', 'FG', '3PT', 'FT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TO', 'PF', ...(period === 'all' ? ['+/-', 'Poss', 'USG%', 'On Net'] : [])].map((h, i) => <th key={h} className={`px-2 py-2 font-bold ${cellB} ${i === 0 ? `${stick} text-left` : ''}`}>{h}</th>)}
-          </tr></thead>
+    <div className={`${theme.card} rounded-lg shadow-lg p-4`}>
+      <h2 className="text-xl font-bold mb-1 text-center">Box Score — {g.teamName} v {g.opponentName}</h2>
+      <p className={`text-sm ${theme.textMuted} mb-4 text-center`}>{g.date} @ {g.location || 'N/A'}</p>
+      {periodButtons}
+      <div className="overflow-x-auto">
+        <table className="w-full text-xs">
+          <thead>
+            <tr className={darkMode ? 'bg-gray-700' : 'bg-gray-100'}>
+              {['Player', 'FG', '3PT', 'FT', 'PTS', 'REB', 'AST', 'STL', 'BLK', 'TO', 'JB', 'PF', '+/-', 'O/DRate', 'USG%', 'Poss'].map((h, i) => <th key={h} className={`p-2 ${i === 0 ? 'text-left' : ''}`}>{h}</th>)}
+            </tr>
+          </thead>
           <tbody>
-            {g.players.map((p, i) => {
-              const c = derive(statsFor(p)), pl = gl.players[playerKey(team, p.name)];
-              if (period === 'all' && pl && !pl.played) return null;
-              const onNet = pl ? onNetOf(pl.onOff, pl.onDef, pl.onPts, pl.onOpp) : null;
+            {sortedPlayers.map((player, idx) => {
+              const st = statsFor(player);
+              const pm = periodPM(player.originalIndex);
+              const { oRate, dRate, poss } = allRatings[idx];
+              const u = usageOf(st, poss, player.originalIndex);
+              const rowBg = idx % 2 === 1 ? (darkMode ? 'bg-gray-700/50' : 'bg-gray-50') : '';
               return (
-                <tr key={i}>
-                  <td className={`${stick} px-2 py-1.5 whitespace-nowrap ${cellB}`}><span className={`inline-block w-7 text-xs ${theme.textMuted}`}>#{p.number}</span><span className="font-semibold">{names[playerKey(team, p.name)] ? names[playerKey(team, p.name)].name : p.name}</span></td>
-                  {[c.pts, line(c), `${c.fg3m}-${c.fg3a}`, `${c.ftm}-${c.fta}`, c.oreb, c.dreb, c.reb, c.ast, c.stl, c.blk, c.to, c.pf].map((v, k) => <td key={k} className={`px-2 py-1.5 text-center whitespace-nowrap ${cellB} ${k === 0 ? 'font-bold' : ''}`}>{v}</td>)}
-                  {period === 'all' && <>
-                    <td className={`px-2 py-1.5 text-center ${cellB} ${toneOf(pl && pl.pm)}`}>{pl ? (pl.pm > 0 ? `+${pl.pm}` : pl.pm) : ''}</td>
-                    <td className={`px-2 py-1.5 text-center ${cellB}`}>{pl ? pl.poss : ''}</td>
-                    <td className={`px-2 py-1.5 text-center ${cellB}`}>{pl && pl.usg !== null ? pl.usg.toFixed(0) : '–'}</td>
-                    <td className={`px-2 py-1.5 text-center ${cellB} ${toneOf(onNet, 0.5)}`}>{signed(onNet, 0)}</td>
-                  </>}
+                <tr key={player.originalIndex} className={`border-b ${theme.border} ${rowBg}`}>
+                  <td className="p-2 font-semibold whitespace-nowrap">#{player.number} {player.name}</td>
+                  <td className="p-2 text-center whitespace-nowrap">{fmtShoot(n0(st['2ptMade']) + n0(st['3ptMade']), n0(st['2ptMiss']) + n0(st['3ptMiss']))}</td>
+                  <td className="p-2 text-center whitespace-nowrap">{fmtShoot(n0(st['3ptMade']), n0(st['3ptMiss']))}</td>
+                  <td className="p-2 text-center whitespace-nowrap">{fmtShoot(n0(st.FTMade), n0(st.FTMiss))}</td>
+                  <td className="p-2 text-center font-bold">{ptsOf(st)}</td>
+                  <td className="p-2 text-center"><div>{n0(st.OffReb) + n0(st.DefReb)}</div><div className={`text-[10px] ${theme.textMuted}`}>({n0(st.OffReb)}/{n0(st.DefReb)})</div></td>
+                  <td className="p-2 text-center">{n0(st.Ast)}</td><td className="p-2 text-center">{n0(st.Stl)}</td><td className="p-2 text-center">{n0(st.Blk)}</td>
+                  <td className="p-2 text-center"><div>{n0(st.LiveTO) + n0(st.DeadTO)}</div><div className={`text-[10px] ${theme.textMuted}`}>({n0(st.LiveTO)}/{n0(st.DeadTO)})</div></td>
+                  <td className="p-2 text-center"><div>{n0(st.ForceJB) + n0(st.ConcedeJB)}</div><div className={`text-[10px] ${theme.textMuted}`}>({n0(st.ForceJB)}/{n0(st.ConcedeJB)})</div></td>
+                  <td className="p-2 text-center">{n0(st.Foul)}</td>
+                  <td className={`p-2 text-center font-bold ${pm > 0 ? 'text-green-500' : pm < 0 ? 'text-red-500' : ''}`}>{pm > 0 ? '+' : ''}{pm}</td>
+                  <td className="p-2 text-center whitespace-nowrap">{oRate !== null || dRate !== null ? <><span className={`font-bold ${oColor(idx)}`}>{oRate ?? '-'}</span><span className={theme.textMuted}>/</span><span className={`font-bold ${dColor(idx)}`}>{dRate ?? '-'}</span></> : <span className={theme.textMuted}>-</span>}</td>
+                  <td className="p-2 text-center">{u === null ? <span className={theme.textMuted}>-</span> : `${Math.round(u)}%`}</td>
+                  <td className="p-2 text-center">{poss}</td>
                 </tr>
               );
             })}
-            {[[team.name || g.teamName, T, 'bg-orange-600/15'], [g.opponentName, O, '']].map(([n, c, bg]) => (
-              <tr key={n} className="font-bold">
-                <td className={`${stick} px-2 py-2 whitespace-nowrap ${cellB}`}><div className={`rounded px-1 -mx-1 truncate max-w-[150px] ${bg}`}>{n}</div></td>
-                {[c.pts, line(c), `${c.fg3m}-${c.fg3a}`, `${c.ftm}-${c.fta}`, c.oreb, c.dreb, c.reb, c.ast, c.stl, c.blk, c.to, c.pf].map((v, k) => <td key={k} className={`px-2 py-2 text-center whitespace-nowrap ${cellB} ${bg}`}>{v}</td>)}
-                {period === 'all' && <td colSpan="4" className={`${cellB} ${bg}`}></td>}
-              </tr>
-            ))}
+            {totalsRow('TEAM', teamTotals, ptsOf(teamTotals), darkMode ? 'bg-orange-900/50' : 'bg-orange-100')}
+            {totalsRow('OPP', oppStats, ptsOf(oppStats), darkMode ? 'bg-yellow-900/50' : 'bg-yellow-100')}
           </tbody>
         </table>
       </div>
-      <p className={`text-xs mt-2 ${theme.textMuted}`}>Shooting shown as made-attempted. Poss = possessions on court (ours + theirs). On Net = team points per 100 possessions scored minus allowed while she played.</p>
-    </>
+      <p className={`text-xs ${theme.textMuted} mt-4`}>REB (off/def) · TO (live/dead) · JB (forced/conceded) · O/DRate = team points scored / allowed per 100 possessions with her on court (green = top 3, red = bottom 3) · Poss = possessions on court</p>
+    </div>
   );
 
-  const rT = rates(T), rO = rates(O);
-  const sumRows = [
-    ['Points', T.pts, O.pts], ['Field goals', `${T.fgm}/${T.fga} (${pctTxt(rT.fgPct)})`, `${O.fgm}/${O.fga} (${pctTxt(rO.fgPct)})`],
-    ['3-pointers', `${T.fg3m}/${T.fg3a} (${pctTxt(rT.fg3Pct)})`, `${O.fg3m}/${O.fg3a} (${pctTxt(rO.fg3Pct)})`],
-    ['Free throws', `${T.ftm}/${T.fta} (${pctTxt(rT.ftPct)})`, `${O.ftm}/${O.fta} (${pctTxt(rO.ftPct)})`],
-    ['Effective FG %', pctTxt(rT.efgPct), pctTxt(rO.efgPct)],
-    ['Offensive rebounds', T.oreb, O.oreb], ['Defensive rebounds', T.dreb, O.dreb], ['Total rebounds', T.reb, O.reb],
-    ['Assists', T.ast, O.ast], ['Steals', T.stl, O.stl], ['Blocks', T.blk, O.blk],
-    ['Turnovers (live / dead)', `${T.to} (${T.liveTo} / ${T.deadTo})`, `${O.to} (${O.liveTo} / ${O.deadTo})`], ['Fouls', T.pf, O.pf],
-    ...(period === 'all' ? [
-      ['Transition points', gl.team.transPts ?? '–', gl.team.oppTransPts ?? '–'], ['Half-court points', gl.team.halfPts ?? '–', gl.team.oppHalfPts ?? '–'], ['2nd chance points', gl.team.secPts ?? '–', gl.team.oppSecPts ?? '–'],
-      ['Largest lead', flow.bigUs, flow.bigThem], ['Lead changes', flow.leadChanges, flow.leadChanges], ['Times tied', flow.ties, flow.ties],
-      ['Possessions', gl.team.offPoss, gl.team.defPoss],
-      ['Offensive rating', gl.team.ortg === null ? '–' : gl.team.ortg.toFixed(1), gl.team.drtg === null ? '–' : gl.team.drtg.toFixed(1)],
-      ['Net rating', signed(gl.team.net), signed(gl.team.net === null ? null : -gl.team.net)],
-    ] : []),
+  // ---- Summary: Bars (as in Naffle Stats) or Table
+  const tPts = ptsOf(teamTotals), oPts = ptsOf(oppStats);
+  const sh = (st, m, x) => ({ made: n0(st[m]), att: n0(st[m]) + n0(st[x]) });
+  const tFG = { made: n0(teamTotals['2ptMade']) + n0(teamTotals['3ptMade']), att: n0(teamTotals['2ptMade']) + n0(teamTotals['3ptMade']) + n0(teamTotals['2ptMiss']) + n0(teamTotals['3ptMiss']) };
+  const oFG = { made: n0(oppStats['2ptMade']) + n0(oppStats['3ptMade']), att: n0(oppStats['2ptMade']) + n0(oppStats['3ptMade']) + n0(oppStats['2ptMiss']) + n0(oppStats['3ptMiss']) };
+  const t3 = sh(teamTotals, '3ptMade', '3ptMiss'), o3 = sh(oppStats, '3ptMade', '3ptMiss'), tFT = sh(teamTotals, 'FTMade', 'FTMiss'), oFT = sh(oppStats, 'FTMade', 'FTMiss');
+  const pc = (s) => (s.att > 0 ? Math.round((s.made / s.att) * 100) : 0);
+  const catPts = (cat) => {
+    const ftKey = cat === 'Transition' ? 'FTMade_T' : cat === 'HalfCourt' ? 'FTMade_H' : 'FTMade_2C';
+    return g.players.reduce((t, p) => t + (p.shotChart || []).filter(s => s.made && s.category === cat && (pNum === null || s.period === pNum)).reduce((a, s) => a + (s.is3pt ? 3 : 2), 0) + n0(statsFor(p)[ftKey]), 0);
+  };
+  const leads = (() => {
+    let ts = 0, os = 0, bu = 0, bt = 0;
+    flow.entries.forEach(e => { if (pNum !== null && e.period !== pNum) return; if (e.pts) { if (e.playerIndex === 'opponent') os += e.pts; else ts += e.pts; } bu = Math.max(bu, ts - os); bt = Math.max(bt, os - ts); });
+    return { us: bu, them: bt };
+  })();
+  const ratings = (() => {
+    if (pNum === null && (g.rotations || []).length) {
+      let op = 0, dp = 0, opts = 0, dpts = 0;
+      g.rotations.forEach(r => { op += r.offPoss || 0; dp += r.defPoss || 0; opts += r.offPoints || 0; dpts += r.defPoints || 0; });
+      return { o: op > 0 ? +(opts / op * 100).toFixed(1) : null, d: dp > 0 ? +(dpts / dp * 100).toFixed(1) : null, op, dp };
+    }
+    const pp = pNum !== null ? (g.periodPoss || {})[pNum] : null;
+    if (pp) return { o: pp.offPoss > 0 ? +((pp.offPoints || 0) / pp.offPoss * 100).toFixed(1) : null, d: pp.defPoss > 0 ? +((pp.defPoints || 0) / pp.defPoss * 100).toFixed(1) : null, op: pp.offPoss || 0, dp: pp.defPoss || 0 };
+    return { o: null, d: null, op: 0, dp: 0 };
+  })();
+  const pace = (() => {
+    const tot = ratings.op + ratings.dp; if (tot <= 0) return null;
+    const reg = g.numPeriods || 4, mpp = g.minutesPerPeriod || 10, pm = (n) => (n > reg ? 2 : mpp);
+    const mins = pNum === null ? periods.reduce((t, n) => t + pm(n), 0) : pm(pNum);
+    return mins ? Math.round((48 * tot) / (2 * mins)) : null;
+  })();
+  const US_COLOR = '#f97316', OPP_COLOR = '#3b82f6';
+  const isPer = pNum !== null;
+  const REF = isPer ? { pts: 20, fg: 55, threept: 50, ft: 85, dreb: 12, oreb: 10, ast: 5, stl: 10, blk: 3, liveto: 10, deadto: 5, fouls: 8, catPts: 12, lead: 18, rating: 100 }
+    : { pts: 55, fg: 50, threept: 50, ft: 80, dreb: 30, oreb: 25, ast: 12, stl: 28, blk: 10, liveto: 28, deadto: 18, fouls: 22, catPts: 25, lead: 30, rating: 100 };
+  const barPct = (v, ref) => Math.min(85, (v / ref) * 85);
+  const catLabel = (p, total) => (p === 0 ? '0' : `${p}pts (${total > 0 ? Math.round((p / total) * 100) : 0}%)`);
+  const StatRow = ({ label, us, them, refMax, usLabel, themLabel, pctS, lowerIsBetter }) => {
+    const un = us || 0, tn = them || 0;
+    const inv = (v) => Math.max(3, barPct(Math.max(0, refMax * 1.5 - v), refMax * 1.5));
+    const up = lowerIsBetter ? inv(un) : barPct(un, refMax), tp = lowerIsBetter ? inv(tn) : barPct(tn, refMax);
+    const ut = usLabel || (pctS ? `${pctS[0].made}/${pctS[0].att} ${un}%` : String(un)), tt = themLabel || (pctS ? `${pctS[1].made}/${pctS[1].att} ${tn}%` : String(tn));
+    const showU = un > 0 || (pctS && pctS[0].att > 0), showT = tn > 0 || (pctS && pctS[1].att > 0);
+    const txt = { textShadow: '0 0 3px rgba(0,0,0,0.85)', whiteSpace: 'nowrap', lineHeight: '1.5rem' };
+    const bar = { height: '1.5rem', overflow: 'visible', display: 'flex', alignItems: 'center' };
+    return (
+      <div className="flex items-center my-0.5 h-7">
+        <div className="flex-1 h-full overflow-visible" style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
+          <div style={{ ...bar, width: `${up}%`, backgroundColor: up > 0 ? US_COLOR : 'transparent', minWidth: showU ? '4px' : '0', justifyContent: 'flex-end', paddingRight: '0.25rem', borderRadius: '0.25rem 0 0 0.25rem' }}>{showU && <span className="text-white text-xs font-bold" style={txt}>{ut}</span>}</div>
+        </div>
+        <div className={`w-24 text-center text-xs font-medium shrink-0 px-1 ${theme.textMuted}`}>{label}</div>
+        <div className="flex-1 h-full overflow-visible" style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center' }}>
+          <div style={{ ...bar, width: `${tp}%`, backgroundColor: tp > 0 ? OPP_COLOR : 'transparent', minWidth: showT ? '4px' : '0', justifyContent: 'flex-start', paddingLeft: '0.25rem', borderRadius: '0 0.25rem 0.25rem 0' }}>{showT && <span className="text-white text-xs font-bold" style={txt}>{tt}</span>}</div>
+        </div>
+      </div>
+    );
+  };
+  const tTrans = catPts('Transition'), tHalf = catPts('HalfCourt'), t2nd = catPts('2ndChance');
+  const tBonus = g.players.reduce((s, p) => s + n0(statsFor(p).FTMade_B), 0), oBonus = n0(oppStats.FTMade_B);
+  const sumTable = [
+    ['Points', tPts, oPts], ['FG', `${tFG.made}/${tFG.att} (${pc(tFG)}%)`, `${oFG.made}/${oFG.att} (${pc(oFG)}%)`], ['3PT', `${t3.made}/${t3.att} (${pc(t3)}%)`, `${o3.made}/${o3.att} (${pc(o3)}%)`],
+    ['FT', `${tFT.made}/${tFT.att} (${pc(tFT)}%)`, `${oFT.made}/${oFT.att} (${pc(oFT)}%)`], ['Def Reb', n0(teamTotals.DefReb), n0(oppStats.DefReb)], ['Off Reb', n0(teamTotals.OffReb), n0(oppStats.OffReb)],
+    ['Assists', n0(teamTotals.Ast), n0(oppStats.Ast)], ['Steals', n0(teamTotals.Stl), n0(oppStats.Stl)], ['Blocks', n0(teamTotals.Blk), n0(oppStats.Blk)],
+    ['Live TOs', n0(teamTotals.LiveTO), n0(oppStats.LiveTO)], ['Dead TOs', n0(teamTotals.DeadTO), n0(oppStats.DeadTO)], ['Fouls', n0(teamTotals.Foul), n0(oppStats.Foul)],
+    ['Transition pts', catLabel(tTrans, tPts), catLabel(n0(oppStats.transPts), oPts)], ['½ Court pts', catLabel(tHalf, tPts), catLabel(n0(oppStats.halfCourtPts), oPts)],
+    ['2nd Chance pts', catLabel(t2nd, tPts), catLabel(n0(oppStats.secChancePts), oPts)], ['Bonus FT pts', catLabel(tBonus, tPts), catLabel(oBonus, oPts)],
+    ['Largest lead', leads.us, leads.them], ...(pNum === null ? [['Lead changes', flow.leadChanges, flow.leadChanges], ['Times tied', flow.ties, flow.ties]] : []),
+    ['Off Rating', ratings.o ?? '–', ratings.d ?? '–'], ['Def Rating', ratings.d ?? '–', ratings.o ?? '–'], ['Possessions', ratings.op, ratings.dp], ...(pace !== null ? [['Pace (per 48)', pace, pace]] : []),
   ];
   const summary = (
-    <>
-      <div className="flex flex-wrap gap-1.5 mb-2">
-        {[['all', 'Full game'], ...periods.map(n => [String(n), periodLabel(n, g.numPeriods)])].map(([v, l]) => <button key={v} onClick={() => setPeriod(v)} className={`px-2.5 py-1 rounded-md text-xs font-semibold ${period === v ? 'bg-orange-600 text-white' : theme.subtle}`}>{l}</button>)}
+    <div className={`${theme.card} rounded-lg shadow-lg p-4`}>
+      <h2 className="text-xl font-bold mb-1 text-center">Game Summary</h2>
+      <p className={`text-sm ${theme.textMuted} mb-3 text-center`}>{g.date} @ {g.location || 'N/A'}</p>
+      <div className="flex justify-center mb-4"><Segmented theme={theme} value={sumView} onChange={setSumView} options={[['bars', 'Bars'], ['table', 'Table']]} /></div>
+      <div className="flex items-center mb-4">
+        <div className="flex-1 text-center"><div className="text-base font-bold" style={{ color: US_COLOR }}>{g.teamName}</div><div className="text-3xl font-bold">{tPts}</div></div>
+        <div className={`text-center px-3 text-sm font-medium ${theme.textMuted}`}>vs</div>
+        <div className="flex-1 text-center"><div className="text-base font-bold" style={{ color: OPP_COLOR }}>{g.opponentName}</div><div className="text-3xl font-bold">{oPts}</div></div>
       </div>
-      <Card theme={theme}>
+      {periodButtons}
+      {sumView === 'bars' ? (
+        <>
+          <div className="flex items-center mb-2">
+            <div className="flex-1 text-center"><span className="text-xs font-bold" style={{ color: US_COLOR }}>{g.teamName}</span></div>
+            <div className="w-24 text-center"><span className={`text-xs ${theme.textMuted}`}>Stat</span></div>
+            <div className="flex-1 text-center"><span className="text-xs font-bold" style={{ color: OPP_COLOR }}>{g.opponentName}</span></div>
+          </div>
+          <StatRow label="Points" us={tPts} them={oPts} refMax={REF.pts} />
+          <StatRow label="FG%" us={pc(tFG)} them={pc(oFG)} refMax={REF.fg} pctS={[tFG, oFG]} />
+          <StatRow label="3PT%" us={pc(t3)} them={pc(o3)} refMax={REF.threept} pctS={[t3, o3]} />
+          <StatRow label="FT%" us={pc(tFT)} them={pc(oFT)} refMax={REF.ft} pctS={[tFT, oFT]} />
+          <StatRow label="Def Reb" us={n0(teamTotals.DefReb)} them={n0(oppStats.DefReb)} refMax={REF.dreb} />
+          <StatRow label="Off Reb" us={n0(teamTotals.OffReb)} them={n0(oppStats.OffReb)} refMax={REF.oreb} />
+          <StatRow label="Assists" us={n0(teamTotals.Ast)} them={n0(oppStats.Ast)} refMax={REF.ast} />
+          <StatRow label="Steals" us={n0(teamTotals.Stl)} them={n0(oppStats.Stl)} refMax={REF.stl} />
+          <StatRow label="Blocks" us={n0(teamTotals.Blk)} them={n0(oppStats.Blk)} refMax={REF.blk} />
+          <StatRow label="Live TOs" us={n0(teamTotals.LiveTO)} them={n0(oppStats.LiveTO)} refMax={REF.liveto} />
+          <StatRow label="Dead TOs" us={n0(teamTotals.DeadTO)} them={n0(oppStats.DeadTO)} refMax={REF.deadto} />
+          <StatRow label="Fouls" us={n0(teamTotals.Foul)} them={n0(oppStats.Foul)} refMax={REF.fouls} />
+          <div className={`border-t ${theme.border} my-2`} />
+          <StatRow label="Trans. Pts" us={tTrans} them={n0(oppStats.transPts)} refMax={REF.catPts} usLabel={catLabel(tTrans, tPts)} themLabel={catLabel(n0(oppStats.transPts), oPts)} />
+          <StatRow label="½ Court Pts" us={tHalf} them={n0(oppStats.halfCourtPts)} refMax={REF.catPts} usLabel={catLabel(tHalf, tPts)} themLabel={catLabel(n0(oppStats.halfCourtPts), oPts)} />
+          <StatRow label="2nd Chance" us={t2nd} them={n0(oppStats.secChancePts)} refMax={REF.catPts} usLabel={catLabel(t2nd, tPts)} themLabel={catLabel(n0(oppStats.secChancePts), oPts)} />
+          <StatRow label="Bonus FT Pts" us={tBonus} them={oBonus} refMax={REF.catPts} usLabel={catLabel(tBonus, tPts)} themLabel={catLabel(oBonus, oPts)} />
+          <StatRow label="Lrgst Lead" us={leads.us} them={leads.them} refMax={REF.lead} />
+          {ratings.o !== null && <StatRow label="Off Rating" us={ratings.o || 0} them={ratings.d || 0} refMax={REF.rating} />}
+          {ratings.d !== null && <StatRow label="Def Rating" us={ratings.d || 0} them={ratings.o || 0} refMax={REF.rating} lowerIsBetter />}
+          <StatRow label="Possessions" us={ratings.op} them={ratings.dp} refMax={isPer ? 22 : 70} />
+          {pace !== null && <div className="flex items-center my-0.5 h-7"><div className="flex-1" /><div className="w-24 text-center shrink-0"><span className={`text-xs font-medium ${theme.textMuted}`}>PACE </span><span className="text-sm font-bold">{pace}</span><span className={`text-xs ${theme.textMuted}`}>/48</span></div><div className="flex-1" /></div>}
+        </>
+      ) : (
         <table className="w-full text-sm tabular-nums">
-          <thead><tr className={theme.textMuted}><th className="text-left font-semibold py-1"></th><th className="font-bold text-orange-500 truncate max-w-[110px]">{team.name || g.teamName}</th><th className="font-bold truncate max-w-[110px]">{g.opponentName}</th></tr></thead>
-          <tbody>{sumRows.map(([l, a, b]) => <tr key={l} className={`border-t ${theme.border}`}><td className="py-1.5">{l}</td><td className="text-center font-semibold">{a}</td><td className="text-center">{b}</td></tr>)}</tbody>
+          <thead><tr className={darkMode ? 'bg-gray-700' : 'bg-gray-100'}><th className="p-2 text-left">Stat</th><th className="p-2" style={{ color: US_COLOR }}>{g.teamName}</th><th className="p-2" style={{ color: OPP_COLOR }}>{g.opponentName}</th></tr></thead>
+          <tbody>{sumTable.map(([l, a, b], i) => <tr key={l} className={`border-b ${theme.border} ${i % 2 ? (darkMode ? 'bg-gray-700/50' : 'bg-gray-50') : ''}`}><td className="p-2">{l}</td><td className="p-2 text-center font-semibold whitespace-nowrap">{a}</td><td className="p-2 text-center whitespace-nowrap">{b}</td></tr>)}</tbody>
         </table>
-      </Card>
-    </>
+      )}
+    </div>
   );
 
-  const stints = [...(g.rotations || [])].map(r => {
-    const keys = (r.players || []).map(i => g.players[i] && playerKey(team, g.players[i].name)).filter(Boolean);
-    return { keys, op: n0(r.offPoss), dp: n0(r.defPoss), pts: n0(r.offPoints), opp: n0(r.defPoints), net: onNetOf(n0(r.offPoss), n0(r.defPoss), n0(r.offPoints), n0(r.defPoints)) };
-  }).sort((a, b) => (b.op + b.dp) - (a.op + a.dp));
+  // ---- Rotations: same table as Naffle Stats
+  const rotSorted = [...(g.rotations || [])].sort((a, b) => ((b.offPoss || 0) + (b.defPoss || 0)) - ((a.offPoss || 0) + (a.defPoss || 0)));
+  const rName = (i) => (g.players[i] ? g.players[i].name : `Player ${i}`);
+  const rFg = (m, a) => (!a ? '-' : `${Math.round((m / a) * 100)}% [${m}/${a}]`);
+  const rSigned = (v) => (v > 0 ? `+${v}` : `${v ?? 0}`), rColor = (v) => (v > 0 ? 'text-green-500' : v < 0 ? 'text-red-500' : '');
+  const rO = (r) => (r.offPoss > 0 ? Math.round((100 * (r.offPoints || 0)) / r.offPoss) : '-'), rD = (r) => (r.defPoss > 0 ? Math.round((100 * (r.defPoints || 0)) / r.defPoss) : '-');
+  const rNet = (r) => (!r.offPoss || !r.defPoss ? null : Math.round((100 * (r.offPoints || 0)) / r.offPoss - (100 * (r.defPoints || 0)) / r.defPoss));
   const playersOn = g.players.map(p => gl.players[playerKey(team, p.name)]).filter(p => p && p.poss > 0).sort((a, b) => b.poss - a.poss);
   const maxPoss = Math.max(1, ...playersOn.map(p => p.poss));
   const rotations = (
-    <div className="grid lg:grid-cols-2 gap-3">
-      <Card theme={theme} title="Lineups used">
-        {stints.map((x, i) => (
-          <div key={i} className={`py-2 border-t ${theme.border} first:border-t-0 flex items-start gap-2`}>
-            <div className="flex-1 min-w-0">
-              <div className="flex flex-wrap gap-1">{x.keys.map(k => <span key={k} className={`text-xs px-1.5 py-0.5 rounded font-semibold ${theme.inset}`}>{names[k] ? `#${names[k].number} ${names[k].name}` : k}</span>)}</div>
-              <div className={`text-xs mt-1 ${theme.textMuted}`}>{x.op + x.dp} poss · scored {x.pts} · allowed {x.opp}</div>
-            </div>
-            <div className={`text-right font-black ${toneOf(x.pts - x.opp)}`}>{x.pts - x.opp > 0 ? '+' : ''}{x.pts - x.opp}<div className={`text-[10px] font-normal ${theme.textMuted}`}>pts</div></div>
+    <>
+      <div className={`${theme.card} rounded-lg shadow-lg p-4 mb-3`}>
+        <h2 className="text-xl font-bold mb-1 text-center">Rotations — {g.teamName} v {g.opponentName}</h2>
+        <p className={`text-sm ${theme.textMuted} mb-4 text-center`}>{g.date} @ {g.location || 'N/A'}</p>
+        {!rotSorted.length ? <p className={theme.textMuted}>No rotations were tracked in this game.</p> : (
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs">
+              <thead><tr className={darkMode ? 'bg-gray-700' : 'bg-gray-100'}>
+                {['Lineup', 'Poss', 'ORate', 'DRate', 'NetRate', 'PTS+/-', 'REB+/-', 'TO+/-', 'FG%', 'Opp FG%'].map((h, i) => <th key={h} className={`p-2 ${i === 0 ? 'text-left' : 'text-center'}`}>{h}</th>)}
+              </tr></thead>
+              <tbody>
+                {rotSorted.map((r, idx) => {
+                  const net = rNet(r);
+                  return (
+                    <tr key={r.key || idx} className={`border-b ${theme.border} ${idx % 2 === 1 ? (darkMode ? 'bg-gray-700/50' : 'bg-gray-50') : ''}`}>
+                      <td className="p-2 text-xs">{(r.players || []).map(rName).join(' / ')}</td>
+                      <td className="p-2 text-center">{(r.offPoss || 0) + (r.defPoss || 0)}</td>
+                      <td className="p-2 text-center">{rO(r)}</td>
+                      <td className="p-2 text-center">{rD(r)}</td>
+                      <td className={`p-2 text-center font-bold ${net === null ? '' : rColor(net)}`}>{net === null ? '-' : `${net > 0 ? '+' : ''}${net}`}</td>
+                      <td className={`p-2 text-center font-bold ${rColor(r.plusMinus)}`}>{rSigned(r.plusMinus)}</td>
+                      <td className={`p-2 text-center font-bold ${rColor(r.rebDiff)}`}>{rSigned(r.rebDiff)}</td>
+                      <td className={`p-2 text-center font-bold ${rColor(r.toDiff)}`}>{rSigned(r.toDiff)}</td>
+                      <td className="p-2 text-center whitespace-nowrap">{rFg(r.teamFGMade, r.teamFGAtt)}</td>
+                      <td className="p-2 text-center whitespace-nowrap">{rFg(r.oppFGMade, r.oppFGAtt)}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
-        ))}
-      </Card>
+        )}
+      </div>
       <Card theme={theme} title="Possessions on court">
         {playersOn.map(p => (
           <div key={p.key} className="flex items-center gap-2 py-1">
@@ -1653,7 +1840,7 @@ const GameView = ({ gl, A, team, theme, darkMode, onClose }) => {
         ))}
         <p className={`text-xs mt-2 ${theme.textMuted}`}>Bar = possessions on court (ours + theirs); right = plus/minus.</p>
       </Card>
-    </div>
+    </>
   );
 
   const pidx = logPlayer === 'all' ? null : Number(logPlayer);

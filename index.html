@@ -20,39 +20,2226 @@
 <script type="text/babel">
 const { useState, useEffect } = React;
 const LOGO_HORIZ = "data:image/png;base64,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";
-const APP_VERSION = '0.1';
+const APP_VERSION = '0.8';
 
-const Sun = ({ size = 18 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>;
-const Moon = ({ size = 18 }) => <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>;
-
-const App = () => {
-  const [darkMode, setDarkMode] = useState(() => {
-    try { const v = localStorage.getItem('analysisDarkMode'); return v === null ? true : v === 'true'; } catch (e) { return true; }
+// ---------- Storage: IndexedDB (separate from the Stats app's localStorage) ----------
+const DB_NAME = 'naffle-analysis';
+const openDB = () => new Promise((resolve, reject) => {
+  const req = indexedDB.open(DB_NAME, 1);
+  req.onupgradeneeded = () => {
+    const db = req.result;
+    if (!db.objectStoreNames.contains('teams')) db.createObjectStore('teams', { keyPath: 'id' });
+    if (!db.objectStoreNames.contains('games')) {
+      const s = db.createObjectStore('games', { keyPath: 'key' });
+      s.createIndex('teamId', 'teamId');
+    }
+  };
+  req.onsuccess = () => resolve(req.result);
+  req.onerror = () => reject(req.error);
+});
+const tx = async (store, mode, fn) => {
+  const db = await openDB();
+  return new Promise((resolve, reject) => {
+    const t = db.transaction(store, mode);
+    const result = fn(t.objectStore(store));
+    t.oncomplete = () => resolve(result && result.result !== undefined ? result.result : result);
+    t.onerror = () => reject(t.error);
   });
+};
+const DB = {
+  teams: () => tx('teams', 'readonly', s => s.getAll()),
+  saveTeam: (team) => tx('teams', 'readwrite', s => s.put(team)),
+  deleteTeam: async (teamId) => {
+    const games = await DB.games(teamId);
+    await tx('games', 'readwrite', s => games.forEach(g => s.delete(g.key)));
+    return tx('teams', 'readwrite', s => s.delete(teamId));
+  },
+  games: (teamId) => tx('games', 'readonly', s => s.index('teamId').getAll(teamId)),
+  allGames: () => tx('games', 'readonly', s => s.getAll()),
+  saveGames: (records) => tx('games', 'readwrite', s => records.forEach(r => s.put(r))),
+  deleteGame: (key) => tx('games', 'readwrite', s => s.delete(key)),
+};
+
+// ---------- Naffle Analysis team databases (shared by Naffle Stats and Naffle Analysis) ----------
+// Each team's games live in the public "analysis" repo as encrypted files: data/<team>/manifest.enc + one file per game.
+// The team key travels only inside the coach link (#t=<team>&k=<key>) and the uploader's setup, never to GitHub.
+const NAFFLE_UPLOAD_KEY = 'naffleAnalysisUpload';
+const ANALYSIS_URL = 'https://naffleapp.github.io/analysis/';
+const b64enc = (buf) => {
+  const b = new Uint8Array(buf); let s = '';
+  for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000));
+  return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+};
+const b64dec = (str) => { const s = str.replace(/-/g, '+').replace(/_/g, '/'); const bin = atob(s + '==='.slice((s.length + 3) % 4)); const out = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i); return out; };
+const pipeBytes = async (bytes, stream) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
+const NCrypt = {
+  newKey: () => b64enc(crypto.getRandomValues(new Uint8Array(32))),
+  key: (k) => crypto.subtle.importKey('raw', b64dec(k), 'AES-GCM', false, ['encrypt', 'decrypt']),
+  async seal(obj, k) {
+    let data = new TextEncoder().encode(JSON.stringify(obj)), z = 0;
+    if (typeof CompressionStream !== 'undefined') { data = await pipeBytes(data, new CompressionStream('gzip')); z = 1; }
+    const iv = crypto.getRandomValues(new Uint8Array(12));
+    const ct = await crypto.subtle.encrypt({ name: 'AES-GCM', iv }, await NCrypt.key(k), data);
+    return JSON.stringify({ naffle: 1, z, iv: b64enc(iv), ct: b64enc(ct) });
+  },
+  async open(text, k) {
+    const o = JSON.parse(text);
+    let data = new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b64dec(o.iv) }, await NCrypt.key(k), b64dec(o.ct)));
+    if (o.z) data = await pipeBytes(data, new DecompressionStream('gzip'));
+    return JSON.parse(new TextDecoder().decode(data));
+  },
+};
+const uploadConfig = () => { try { const c = JSON.parse(localStorage.getItem(NAFFLE_UPLOAD_KEY) || 'null'); return c && Array.isArray(c.teams) ? c : null; } catch (e) { return null; } };
+const saveUploadConfig = (c) => { try { localStorage.setItem(NAFFLE_UPLOAD_KEY, JSON.stringify(c)); } catch (e) {} };
+// setup code = base64url JSON { repo, teams: [{ id, name, key }], apiBase? }
+const parseSetupCode = (code) => { const o = JSON.parse(new TextDecoder().decode(b64dec(code.trim()))); if (!o || !Array.isArray(o.teams) || !o.repo) throw new Error('bad code'); return o; };
+const teamLink = (t) => `${ANALYSIS_URL}#t=${encodeURIComponent(t.id)}&k=${t.key}`;
+
+const GH = (cfg) => {
+  const base = cfg.apiBase || 'https://api.github.com';
+  const url = (path) => `${base}/repos/${cfg.repo}/contents/${path}`;
+  const headers = { Authorization: `Bearer ${cfg.token}`, Accept: 'application/vnd.github+json' };
+  const fail = async (r) => { const j = await r.json().catch(() => ({})); const e = new Error(r.status === 401 ? 'The GitHub key was rejected — check it in upload settings.' : r.status === 403 || r.status === 404 ? 'The GitHub key does not have access to the analysis repo.' : (j.message || `GitHub error ${r.status}`)); e.status = r.status; throw e; };
+  return {
+    async get(path) {
+      const r = await fetch(url(path), { headers, cache: 'no-store' });
+      if (r.status === 404) return null;
+      if (!r.ok) await fail(r);
+      const j = await r.json();
+      return { sha: j.sha, text: j.content ? atob(j.content.replace(/\s/g, '')) : null };
+    },
+    async put(path, text, sha, message) {
+      const r = await fetch(url(path), { method: 'PUT', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ message, content: btoa(text), ...(sha ? { sha } : {}) }) });
+      if (!r.ok) await fail(r);
+      return r.json();
+    },
+    async del(path, sha, message) {
+      const r = await fetch(url(path), { method: 'DELETE', headers: { ...headers, 'Content-Type': 'application/json' }, body: JSON.stringify({ message, sha }) });
+      if (!r.ok && r.status !== 404) await fail(r);
+    },
+  };
+};
+const gamePts = (st = {}) => (st['2ptMade'] || 0) * 2 + (st['3ptMade'] || 0) * 3 + (st.FTMade || 0);
+const prepGameForUpload = (g) => {
+  const c = JSON.parse(JSON.stringify(g));
+  (c.gameLog || []).forEach(e => { delete e.undo; delete e.prePossState; });
+  delete c.possessions; delete c.isSample;
+  return c;
+};
+const gameFileName = (g) => `g${String(g.id).replace(/[^\w-]/g, '')}.enc`;
+// read-modify-write of the team's encrypted manifest, retried if two uploads cross
+const updateManifest = async (gh, team, change, message) => {
+  const path = `data/${team.id}/manifest.enc`;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const cur = await gh.get(path);
+    const man = cur ? await NCrypt.open(cur.text, team.key) : { naffle: 1, team: { id: team.id, name: team.name }, aliases: {}, games: [] };
+    change(man);
+    man.updated = Date.now();
+    try { await gh.put(path, await NCrypt.seal(man, team.key), cur && cur.sha, message); return man; }
+    catch (e) { if (e.status !== 409 && e.status !== 422) throw e; }
+  }
+  throw new Error('Could not update the team list — please try again.');
+};
+const uploadGames = async (cfg, team, games, onProgress = () => {}) => {
+  const gh = GH(cfg), entries = [];
+  for (let i = 0; i < games.length; i++) {
+    const g = games[i], file = gameFileName(g), path = `data/${team.id}/${file}`;
+    onProgress(i, games.length);
+    const existing = await gh.get(path);
+    await gh.put(path, await NCrypt.seal(prepGameForUpload(g), team.key), existing && existing.sha, `${existing ? 'Update' : 'Add'} game ${g.date} vs ${(g.opponentName || '').trim()}`);
+    entries.push({ id: String(g.id), file, date: g.date, opp: String(g.opponentName || 'Opponent').trim(), us: (g.players || []).reduce((t, p) => t + gamePts(p.stats), 0) + gamePts((g.team || {}).stats), them: gamePts((g.opponent || {}).stats), updated: Date.now() });
+  }
+  onProgress(games.length, games.length);
+  return updateManifest(gh, team, man => { const ids = new Set(entries.map(e => e.id)); man.games = man.games.filter(x => !ids.has(x.id)).concat(entries); }, `${team.name}: ${entries.length} game${entries.length === 1 ? '' : 's'} uploaded`);
+};
+
+// ---------- Game helpers ----------
+const pts = (st = {}) => (st['2ptMade'] || 0) * 2 + (st['3ptMade'] || 0) * 3 + (st.FTMade || 0);
+const teamScore = (g) => g.players.reduce((t, p) => t + pts(p.stats), 0);
+const oppScore = (g) => pts((g.opponent || {}).stats);
+const firstLogTime = (g) => { const ts = (g.gameLog || []).map(e => e.time).filter(Boolean); return ts.length ? Math.min(...ts) : 0; };
+const gameOrder = (a, b) => String(a.date || '').localeCompare(String(b.date || '')) || firstLogTime(a) - firstLogTime(b) || (a.id || 0) - (b.id || 0);
+const shotCount = (g) => g.players.reduce((t, p) => t + (p.shotChart || []).length, 0);
+const fmtDate = (d) => {
+  if (!d) return '';
+  const dt = new Date(`${d}T12:00:00`);
+  return isNaN(dt) ? d : dt.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+};
+// Players are matched across games by name (jersey numbers can change); merges map one name onto another
+const nameKey = (name) => String(name || '').trim().toLowerCase().replace(/\s+/g, ' ');
+const playerKey = (team, name) => { let k = nameKey(name); const al = (team && team.aliases) || {}; let n = 0; while (al[k] && n++ < 10) k = al[k]; return k; };
+
+// Clean an imported game so every later calculation can trust it
+const cleanGame = (g) => ({
+  ...g,
+  teamName: String(g.teamName || '').trim(),
+  opponentName: String(g.opponentName || 'Opponent').trim(),
+  location: String(g.location || '').trim(),
+  numPeriods: g.numPeriods || 4,
+  minutesPerPeriod: g.minutesPerPeriod || 10,
+  maxPeriod: Math.max(g.maxPeriod || 1, ...(g.gameLog || []).map(e => e.period || 1)),
+  players: (g.players || []).map(p => ({ ...p, name: String(p.name || '').trim(), number: String(p.number ?? '').trim(), stats: p.stats || {}, periodStats: p.periodStats || {}, shotChart: p.shotChart || [] })),
+  opponent: { ...(g.opponent || {}), stats: (g.opponent && g.opponent.stats) || {}, periodStats: (g.opponent && g.opponent.periodStats) || {} },
+  team: g.team ? { stats: g.team.stats || {}, periodStats: g.team.periodStats || {} } : null,
+  gameLog: g.gameLog || [],
+  rotations: g.rotations || [],
+});
+const isGame = (g) => g && typeof g === 'object' && g.id !== undefined && Array.isArray(g.players) && g.opponent;
+
+const parseGameFile = async (file) => {
+  const text = await file.text();
+  let data;
+  try { data = JSON.parse(text); } catch (e) { throw new Error(`"${file.name}" isn't a Naffle game file (it couldn't be read as JSON).`); }
+  const list = Array.isArray(data) ? data : [data];
+  return { games: list.filter(isGame).map(cleanGame), invalid: list.filter(x => !isGame(x)).length };
+};
+
+// ---------- Court geometry (same v6 FIBA floor as Naffle Stats) ----------
+const COURT = (() => {
+  const U = 50 / 15; // court units per metre (court is 50 units wide)
+  const KEY_HALF = 2.45 * U, KEY_LEN = 5.8 * U, HOOP = 1.575 * U, BOARD = 1.2 * U, BOARD_HALF = 0.9 * U;
+  const ARC_R = 6.75 * U, CORNER = 0.9 * U, FT_R = 1.8 * U, RIM_R = 0.225 * U, CROP = 35.5;
+  const KEY_HALF_S = 9.25, CORNER_S = 3.75, HOOP_S = 2.4, V = 1.35;
+  const across = [[0, 0], [KEY_HALF, KEY_HALF_S], [25 - CORNER, 25 - CORNER_S], [25, 25]];
+  const lerp = (v, pts, from, to) => {
+    for (let i = 1; i < pts.length; i++) {
+      const a = pts[i - 1], b = pts[i];
+      if (v <= b[from] || i === pts.length - 1) return a[to] + (v - a[from]) * (b[to] - a[to]) / (b[from] - a[from]);
+    }
+    return v;
+  };
+  const warpA = (a) => { const d = a - 25; return 25 + Math.sign(d) * lerp(Math.abs(d), across, 0, 1); };
+  const unwarpA = (sx) => { const d = sx - 25; return 25 + Math.sign(d) * lerp(Math.abs(d), across, 1, 0); };
+  const warpL = (l) => (l <= HOOP ? l * HOOP_S / HOOP : HOOP_S + (l - HOOP)) * V;
+  const unwarpL = (sy) => { const t = sy / V; return t <= HOOP_S ? t * HOOP / HOOP_S : HOOP + (t - HOOP_S); };
+  const H = warpL(CROP);
+  const pt = (l, a) => `${warpA(a).toFixed(2)},${warpL(l).toFixed(2)}`;
+  const pts = (list) => list.map(([l, a]) => pt(l, a)).join(' ');
+  const seg = (l1, a1, l2, a2, n = 24) => Array.from({ length: n + 1 }, (_, i) => [l1 + (l2 - l1) * i / n, a1 + (a2 - a1) * i / n]);
+  const tMax = Math.asin((25 - CORNER) / ARC_R);
+  const arc3 = Array.from({ length: 121 }, (_, i) => { const t = -tMax + 2 * tMax * i / 120; return [HOOP + ARC_R * Math.cos(t), 25 + ARC_R * Math.sin(t)]; });
+  const [ftX, ftY] = [warpA(25), warpL(KEY_LEN)];
+  const ftR = FT_R * KEY_HALF_S / KEY_HALF;
+  return {
+    H,
+    viewBox: `0 0 50 ${H.toFixed(2)}`,
+    aspect: `50 / ${H.toFixed(2)}`,
+    lines: [
+      { points: pts([[0, 25 - KEY_HALF], [KEY_LEN, 25 - KEY_HALF], ...seg(KEY_LEN, 25 - KEY_HALF, KEY_LEN, 25 + KEY_HALF), [0, 25 + KEY_HALF]]) },
+      { points: pts([[0, CORNER], ...arc3, [0, 50 - CORNER]]) },
+      { points: pts([[BOARD, 25 - BOARD_HALF], [BOARD, 25 + BOARD_HALF]]), width: 0.5 },
+    ],
+    ftDashed: `M ${(ftX - ftR).toFixed(2)} ${ftY.toFixed(2)} A ${ftR.toFixed(2)} ${ftR.toFixed(2)} 0 0 1 ${(ftX + ftR).toFixed(2)} ${ftY.toFixed(2)}`,
+    ftSolid: `M ${(ftX - ftR).toFixed(2)} ${ftY.toFixed(2)} A ${ftR.toFixed(2)} ${ftR.toFixed(2)} 0 0 0 ${(ftX + ftR).toFixed(2)} ${ftY.toFixed(2)}`,
+    rim: { cx: warpA(25), cy: warpL(HOOP), r: RIM_R },
+    // Stored shot → screen position; shots beyond the crop sit on the bottom edge
+    shotPos: (shot) => {
+      const l = shot.x * 0.5, a = shot.y * 0.5;
+      const clipped = l > CROP - 1.2;
+      return { sx: warpA(a), sy: clipped ? H - 1.4 : warpL(l), clipped };
+    },
+    // Tap position (fractions of the court's width/height) → stored shot coordinates
+    fromTap: (fx, fy) => ({ x: unwarpL(fy * H) * 2, y: unwarpA(fx * 50) * 2 }),
+    // Real-court measurements of a stored shot (court units are 0.3 m)
+    zone: (shot) => {
+      const l = shot.x * 0.5, a = shot.y * 0.5;
+      if (shot.is3pt) return l <= HOOP + Math.sqrt(ARC_R ** 2 - (25 - CORNER) ** 2) ? 'Corner 3' : 'Above-the-break 3';
+      return Math.abs(a - 25) <= KEY_HALF && l <= KEY_LEN ? 'Paint' : 'Mid-range';
+    },
+    feet: (shot) => {
+      const l = shot.x * 0.5, a = shot.y * 0.5, ft = 0.3 * 3.28084;
+      return { dist: Math.hypot(l - HOOP, a - 25) * ft, fromBaseline: l * ft, fromLeft: a * ft };
+    },
+  };
+})();
+const CourtLines = () => (
+  <>
+    <rect x="0" y="0" width="50" height={COURT.H} fill="#CD853F"/>
+    <rect x="0.15" y="0.15" width="49.7" height={COURT.H + 1} fill="none" stroke="#fff" strokeWidth="0.4"/>
+    {COURT.lines.map((l, i) => <polyline key={i} points={l.points} fill="none" stroke="#fff" strokeWidth={l.width || 0.3}/>)}
+    <path d={COURT.ftDashed} fill="none" stroke="#fff" strokeWidth="0.3" strokeDasharray="0.8 0.6"/>
+    <path d={COURT.ftSolid} fill="none" stroke="#fff" strokeWidth="0.3"/>
+    <circle cx={COURT.rim.cx} cy={COURT.rim.cy} r={COURT.rim.r} fill="none" stroke="#fff" strokeWidth="0.3"/>
+    <line x1="0" y1={COURT.H - 0.15} x2="50" y2={COURT.H - 0.15} stroke="#fff" strokeWidth="0.25" strokeDasharray="1 0.8"/>
+  </>
+);
+
+// ---------- Shot zones: 5 three-point, 4 mid-range, 3 in the key ----------
+// Real court units (1 unit = 0.3 m, court 50 wide); l = distance from the baseline, a = across (25 = middle)
+const ZG = (() => {
+  const U = 50 / 15, HOOP = 1.575 * U, KEY_HALF = 2.45 * U, KEY_LEN = 5.8 * U, ARC_R = 6.75 * U, CORNER = 0.9 * U;
+  const CORNER_L = HOOP + Math.sqrt(ARC_R ** 2 - (25 - CORNER) ** 2);    // corner-3 straight line meets the arc
+  const CUT_L = 3.5 * U;                                               // one cut-off line for corner 3s, baselines and blocks: 3.5 m from the baseline
+  const TOP_DEG = Math.atan2(KEY_HALF, KEY_LEN - HOOP) * 180 / Math.PI; // hoop → free-throw-line corners of the key
+  const beyondArc = (l, a) => (l <= CORNER_L ? Math.abs(a - 25) >= 25 - CORNER : Math.hypot(l - HOOP, a - 25) >= ARC_R);
+  // the shot's recorded value (2 or 3) decides 2PT vs 3PT; its location decides which zone
+  const zoneAt = (l, a, is3) => {
+    const side = a < 25 ? 'L' : 'R';
+    if (is3) {
+      if (l <= CUT_L) return side + 'C3';
+      return Math.atan2(Math.abs(a - 25), l - HOOP) * 180 / Math.PI <= TOP_DEG ? 'T3' : side + 'W3';
+    }
+    if (Math.abs(a - 25) <= KEY_HALF && l <= KEY_LEN) return l <= CUT_L ? side + 'BLK' : 'UK';
+    return l <= CUT_L ? side + 'BL' : side + 'EL';
+  };
+  return { beyondArc, zoneAt };
+})();
+const shotZone = (s) => ZG.zoneAt(s.x * 0.5, s.y * 0.5, !!s.is3pt);
+const ZONES = [
+  { id: 'LC3', label: 'Left Corner 3', group: '3PT' }, { id: 'LW3', label: 'Left Wing 3', group: '3PT' }, { id: 'T3', label: 'Top 3', group: '3PT' },
+  { id: 'RW3', label: 'Right Wing 3', group: '3PT' }, { id: 'RC3', label: 'Right Corner 3', group: '3PT' },
+  { id: 'LBL', label: 'Left Baseline', group: 'Mid' }, { id: 'LEL', label: 'Left Elbow', group: 'Mid' },
+  { id: 'REL', label: 'Right Elbow', group: 'Mid' }, { id: 'RBL', label: 'Right Baseline', group: 'Mid' },
+  { id: 'LBLK', label: 'Left Block', group: 'Key' }, { id: 'RBLK', label: 'Right Block', group: 'Key' }, { id: 'UK', label: 'Upper Key', group: 'Key' },
+];
+const GRADES = ['A', 'B', 'C'];
+const PLAY_TYPES = [{ id: 'Transition', label: 'Transition' }, { id: 'HalfCourt', label: '½ Court' }, { id: '2ndChance', label: '2nd Chance' }];
+
+// ---------- Calculation engine ----------
+const n0 = (v) => (typeof v === 'number' && isFinite(v) ? v : 0);
+const addInto = (acc, st) => { Object.entries(st || {}).forEach(([k, v]) => { if (typeof v === 'number') acc[k] = (acc[k] || 0) + v; }); return acc; };
+const div = (a, b) => (b > 0 ? a / b : null);
+const usagePlays = (st, lostJB = 0) => n0(st['2ptMade']) + n0(st['2ptMiss']) + n0(st['3ptMade']) + n0(st['3ptMiss'])
+  + 0.44 * (n0(st.FTMade) + n0(st.FTMiss)) + n0(st.LiveTO) + n0(st.DeadTO) + lostJB;
+const lostJumpBalls = (game) => {
+  const out = { total: 0 };
+  (game.gameLog || []).forEach(e => {
+    if (e.statType !== 'ConcedeJB' || typeof e.playerIndex !== 'number') return;
+    const lost = e.jbPossTeam ? e.jbPossTeam === 'them' : (e.text || '').endsWith(`Possession to ${game.opponentName}`);
+    if (lost) { out[e.playerIndex] = (out[e.playerIndex] || 0) + 1; out.total++; }
+  });
+  return out;
+};
+
+// Counting stats derived from the raw box score (the same for a player, the team or the opponent)
+const derive = (st) => {
+  const fg2m = n0(st['2ptMade']), fg2a = fg2m + n0(st['2ptMiss']), fg3m = n0(st['3ptMade']), fg3a = fg3m + n0(st['3ptMiss']);
+  const ftm = n0(st.FTMade), fta = ftm + n0(st.FTMiss);
+  return {
+    pts: fg2m * 2 + fg3m * 3 + ftm, fgm: fg2m + fg3m, fga: fg2a + fg3a, fg2m, fg2a, fg3m, fg3a, ftm, fta,
+    oreb: n0(st.OffReb), dreb: n0(st.DefReb), reb: n0(st.OffReb) + n0(st.DefReb), ast: n0(st.Ast), stl: n0(st.Stl), blk: n0(st.Blk),
+    liveTo: n0(st.LiveTO), deadTo: n0(st.DeadTO), to: n0(st.LiveTO) + n0(st.DeadTO), pf: n0(st.Foul),
+    forceJb: n0(st.ForceJB), concedeJb: n0(st.ConcedeJB),
+  };
+};
+// Rates and percentages computed from (summed) counting stats — always from totals, never averaged percentages
+const rates = (c) => ({
+  fgPct: div(c.fgm, c.fga), fg2Pct: div(c.fg2m, c.fg2a), fg3Pct: div(c.fg3m, c.fg3a), ftPct: div(c.ftm, c.fta),
+  efgPct: div(c.fgm + 0.5 * c.fg3m, c.fga), tsPct: div(c.pts, 2 * (c.fga + 0.44 * c.fta)),
+  ftRate: div(c.fta, c.fga), astTo: div(c.ast, c.to), threeRate: div(c.fg3a, c.fga),
+});
+
+// One game → team line, opponent line and each player's line (players keyed by their merged name)
+const analyseGame = (g, team) => {
+  const T = [...g.players, ...(g.team ? [g.team] : [])].reduce((acc, p) => addInto(acc, p.stats), {});
+  const O = g.opponent.stats || {};
+  const tc = derive(T), oc = derive(O);
+  const pp = Object.values(g.periodPoss || {});
+  const offPoss = pp.reduce((t, p) => t + n0(p.offPoss), 0), defPoss = pp.reduce((t, p) => t + n0(p.defPoss), 0);
+  const perQ = Math.max(1, (g.numPeriods || 4) / 4);
+  const shots = g.players.flatMap((p, i) => (p.shotChart || []).map(s => ({ ...s, pkey: playerKey(team, p.name), gameKey: g.key, zone: shotZone(s), q: (s.period || 1) > (g.numPeriods || 4) ? 'OT' : Math.ceil((s.period || 1) / perQ) })));
+  const catPts = (cat, ftKey) => shots.filter(s => s.made && s.category === cat).reduce((t, s) => t + (s.is3pt ? 3 : 2), 0) + n0(T[ftKey]);
+  const hasShots = shots.length > 0;
+  const ljb = lostJumpBalls(g);
+  const teamPlays = usagePlays(T, ljb.total);
+  const rotPossAll = g.rotations.reduce((t, r) => t + n0(r.offPoss) + n0(r.defPoss), 0);
+  const teamLine = {
+    ...tc, ...rates(tc), offPoss, defPoss, poss: offPoss + defPoss,
+    // ratings use the real final score (older games' possession points can be a few off the score)
+    ortg: div(100 * tc.pts, offPoss), drtg: div(100 * oc.pts, defPoss),
+    orebPct: div(tc.oreb, tc.oreb + oc.dreb), drebPct: div(tc.dreb, tc.dreb + oc.oreb),
+    tovPct: div(100 * tc.to, offPoss), astPct: div(tc.ast, tc.fgm),
+    transPts: hasShots ? catPts('Transition', 'FTMade_T') : null, halfPts: hasShots ? catPts('HalfCourt', 'FTMade_H') : null, secPts: hasShots ? catPts('2ndChance', 'FTMade_2C') : null,
+    oppTransPts: O.transPts ?? null, oppHalfPts: O.halfCourtPts ?? null, oppSecPts: O.secChancePts ?? null,
+  };
+  teamLine.net = teamLine.ortg !== null && teamLine.drtg !== null ? teamLine.ortg - teamLine.drtg : null;
+  const oppLine = { ...oc, ...rates(oc), ortg: teamLine.drtg, drtg: teamLine.ortg };
+  const players = {};
+  g.players.forEach((p, i) => {
+    const key = playerKey(team, p.name);
+    const on = g.rotations.filter(r => (r.players || []).includes(i));
+    const onOff = on.reduce((t, r) => t + n0(r.offPoss), 0), onDef = on.reduce((t, r) => t + n0(r.defPoss), 0);
+    const onPts = on.reduce((t, r) => t + n0(r.offPoints), 0), onOpp = on.reduce((t, r) => t + n0(r.defPoints), 0);
+    const c = derive(p.stats);
+    const played = onOff + onDef > 0 || Object.keys(p.stats || {}).some(k => k !== 'poss' && k !== 'plusMinus' && n0(p.stats[k]) > 0);
+    players[key] = {
+      key, name: p.name, number: p.number, played, ...c, pm: n0(p.stats.plusMinus),
+      onOff, onDef, poss: onOff + onDef, onPts, onOpp, plays: usagePlays(p.stats, ljb[i] || 0),
+      usg: onOff + onDef > 0 && teamPlays > 0 && rotPossAll > 0 ? 100 * usagePlays(p.stats, ljb[i] || 0) * rotPossAll / (onOff + onDef) / teamPlays : null,
+    };
+  });
+  return { key: g.key, game: g, date: g.date, opp: g.opponentName, us: tc.pts, them: oc.pts, result: tc.pts > oc.pts ? 'W' : tc.pts < oc.pts ? 'L' : 'T',
+    team: teamLine, opponent: oppLine, players, shots, hasShots, teamPlays, rotPossAll };
+};
+
+// Season totals for a set of game lines; per-game and per-100-possession views are built from these totals
+const COUNT_KEYS = ['pts', 'fgm', 'fga', 'fg2m', 'fg2a', 'fg3m', 'fg3a', 'ftm', 'fta', 'oreb', 'dreb', 'reb', 'ast', 'stl', 'blk', 'liveTo', 'deadTo', 'to', 'pf', 'forceJb', 'concedeJb'];
+const sumLines = (lines, extra = []) => {
+  const t = { gp: lines.length };
+  [...COUNT_KEYS, ...extra].forEach(k => { t[k] = lines.reduce((s, l) => s + n0(l[k]), 0); });
+  return t;
+};
+const seasonTeam = (gameLines) => {
+  const t = sumLines(gameLines.map(g => g.team), ['offPoss', 'defPoss', 'poss']);
+  const o = sumLines(gameLines.map(g => g.opponent));
+  const withShots = gameLines.filter(g => g.hasShots);
+  const sumK = (k, src = 'team') => withShots.reduce((s, g) => s + n0(g[src][k]), 0);
+  return {
+    ...t, ...rates(t), w: gameLines.filter(g => g.result === 'W').length, l: gameLines.filter(g => g.result === 'L').length,
+    ortg: div(100 * t.pts, t.offPoss), drtg: div(100 * o.pts, t.defPoss), net: t.offPoss && t.defPoss ? 100 * t.pts / t.offPoss - 100 * o.pts / t.defPoss : null,
+    orebPct: div(t.oreb, t.oreb + o.dreb), drebPct: div(t.dreb, t.dreb + o.oreb), tovPct: div(100 * t.to, t.offPoss), astPct: div(t.ast, t.fgm),
+    transPts: sumK('transPts'), halfPts: sumK('halfPts'), secPts: sumK('secPts'), shotGames: withShots.length,
+    opp: { ...o, ...rates(o) },
+  };
+};
+const seasonPlayer = (gameLines, key) => {
+  const lines = gameLines.map(g => g.players[key]).filter(p => p && p.played);
+  const t = sumLines(lines, ['pm', 'onOff', 'onDef', 'poss', 'onPts', 'onOpp', 'plays']);
+  // usage over the season: her plays vs the team's plays, scaled by her share of possessions in those games
+  let teamPlays = 0, teamPoss = 0;
+  gameLines.forEach(g => { const p = g.players[key]; if (p && p.played && p.poss > 0) { teamPlays += g.teamPlays; teamPoss += g.rotPossAll; } });
+  const kept = [...lines].reverse().find(l => nameKey(l.name) === key) || lines[lines.length - 1];
+  return { ...t, ...rates(t), key, name: kept ? kept.name : key, number: lines.length ? lines[lines.length - 1].number : '',
+    usg: t.poss > 0 && teamPlays > 0 ? 100 * t.plays * teamPoss / t.poss / teamPlays : null,
+    onOrtg: div(100 * t.onPts, t.onOff), onDrtg: div(100 * t.onOpp, t.onDef) };
+};
+// per game: total ÷ games; per 100 possessions: total ÷ possessions (ours + theirs) × 100
+const perGame = (t, k) => div(t[k], t.gp);
+const per100 = (t, k) => div(100 * t[k], t.poss);
+
+// On/off: team ratings with her on the court vs off it, in the games she played
+const onOff = (gameLines, key) => {
+  let on = { op: 0, dp: 0, pts: 0, opp: 0 }, all = { op: 0, dp: 0, pts: 0, opp: 0 };
+  gameLines.forEach(g => {
+    const p = g.players[key]; if (!p || !p.played) return;
+    on.op += p.onOff; on.dp += p.onDef; on.pts += p.onPts; on.opp += p.onOpp;
+    g.game.rotations.forEach(r => { all.op += n0(r.offPoss); all.dp += n0(r.defPoss); all.pts += n0(r.offPoints); all.opp += n0(r.defPoints); });
+  });
+  const off = { op: all.op - on.op, dp: all.dp - on.dp, pts: all.pts - on.pts, opp: all.opp - on.opp };
+  const r = (x) => ({ poss: x.op + x.dp, ortg: div(100 * x.pts, x.op), drtg: div(100 * x.opp, x.dp), net: x.op && x.dp ? 100 * x.pts / x.op - 100 * x.opp / x.dp : null });
+  const a = r(on), b = r(off);
+  return { on: a, off: b, diff: a.net !== null && b.net !== null ? a.net - b.net : null };
+};
+
+// Lineups (all five) and pairs (any two together), summed over every rotation stint
+const lineupStats = (gameLines) => {
+  const fives = {}, pairs = {};
+  const add = (map, key, members, r) => {
+    const x = map[key] = map[key] || { key, members, op: 0, dp: 0, pts: 0, opp: 0, games: new Set() };
+    x.op += n0(r.offPoss); x.dp += n0(r.defPoss); x.pts += n0(r.offPoints); x.opp += n0(r.defPoints);
+  };
+  gameLines.forEach(gl => {
+    const g = gl.game;
+    g.rotations.forEach(r => {
+      const keys = (r.players || []).map(i => g.players[i] && playerKey(gl.teamRef, g.players[i].name)).filter(Boolean).sort();
+      if (keys.length !== 5) return;
+      add(fives, keys.join('|'), keys, r); fives[keys.join('|')].games.add(gl.key);
+      for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) { const k = `${keys[i]}|${keys[j]}`; add(pairs, k, [keys[i], keys[j]], r); pairs[k].games.add(gl.key); }
+    });
+  });
+  const fin = (x) => ({ ...x, games: x.games.size, poss: x.op + x.dp, ortg: div(100 * x.pts, x.op), drtg: div(100 * x.opp, x.dp),
+    net: x.op && x.dp ? 100 * x.pts / x.op - 100 * x.opp / x.dp : null, margin: x.pts - x.opp });
+  return { fives: Object.values(fives).map(fin), pairs: Object.values(pairs).map(fin) };
+};
+
+// Shot buckets: made/attempts, FG%, points per shot
+const bucket = (shots) => {
+  const a = shots.length, m = shots.filter(s => s.made).length, p = shots.filter(s => s.made).reduce((t, s) => t + (s.is3pt ? 3 : 2), 0);
+  return { m, a, pct: div(m, a), pps: div(p, a), pts: p };
+};
+// Expected FG% for each zone and each A/B/C grade, from every charted shot in every team on this device.
+// Small samples are steadied with youth-basketball starting values (worth 25 shots) so one hot game can't set the bar.
+const PRIOR_N = 25;
+const PRIOR = { LC3: 0.18, LW3: 0.18, T3: 0.2, RW3: 0.18, RC3: 0.18, LBL: 0.25, LEL: 0.24, REL: 0.24, RBL: 0.25, LBLK: 0.4, RBLK: 0.4, UK: 0.27, A: 0.42, B: 0.3, C: 0.18 };
+const buildExpected = (allShots) => {
+  const out = { zone: {}, grade: {}, n: allShots.length };
+  const exp = (list, prior) => { const b = bucket(list); return { pct: (b.m + prior * PRIOR_N) / (b.a + PRIOR_N), shots: b.a }; };
+  ZONES.forEach(z => { out.zone[z.id] = exp(allShots.filter(s => s.zone === z.id), PRIOR[z.id]); });
+  GRADES.forEach(gr => { out.grade[gr] = exp(allShots.filter(s => s.quality === gr), PRIOR[gr]); });
+  return out;
+};
+// Actual vs expected for any set of shots: by zone, by grade, and expected makes from each shot's zone
+const shotProfile = (shots, expected) => {
+  const zones = ZONES.map(z => { const b = bucket(shots.filter(s => s.zone === z.id)); const e = expected.zone[z.id].pct; return { ...z, ...b, exp: e, diff: b.a ? b.pct - e : null }; });
+  const grades = GRADES.map(gr => { const b = bucket(shots.filter(s => s.quality === gr)); const e = expected.grade[gr].pct; return { grade: gr, ...b, share: div(b.a, shots.length), exp: e, diff: b.a ? b.pct - e : null }; });
+  const xMakes = shots.reduce((t, s) => t + expected.zone[s.zone].pct, 0);
+  const xPts = shots.reduce((t, s) => t + expected.zone[s.zone].pct * (s.is3pt ? 3 : 2), 0);
+  const all = bucket(shots);
+  return { all, zones, grades, xPct: div(xMakes, shots.length), xPts, ptsVsExp: all.pts - xPts };
+};
+
+// Trend for a game-by-game series: rolling average, straight-line slope and a plain-English verdict
+const trend = (values, higherIsBetter = true) => {
+  const pts = values.map((v, i) => [i, v]).filter(([, v]) => v !== null && v !== undefined && isFinite(v));
+  const rolling = values.map((_, i) => { const w = values.slice(Math.max(0, i - 2), i + 1).filter(v => v !== null && isFinite(v)); return w.length ? w.reduce((a, b) => a + b, 0) / w.length : null; });
+  if (pts.length < 4) return { rolling, slope: null, verdict: 'Not enough games', dir: 0 };
+  const n = pts.length, mx = pts.reduce((t, p) => t + p[0], 0) / n, my = pts.reduce((t, p) => t + p[1], 0) / n;
+  const sxx = pts.reduce((t, p) => t + (p[0] - mx) ** 2, 0), sxy = pts.reduce((t, p) => t + (p[0] - mx) * (p[1] - my), 0);
+  const slope = sxy / sxx;
+  const sd = Math.sqrt(pts.reduce((t, p) => t + (p[1] - my) ** 2, 0) / (n - 1)) || 1;
+  // change across the whole span, measured in game-to-game spreads; small moves are "steady"
+  const change = slope * (pts[n - 1][0] - pts[0][0]) / sd;
+  const good = higherIsBetter ? change : -change;
+  const dir = Math.abs(change) < 0.6 ? 0 : good > 0 ? 1 : -1;
+  return { rolling, slope, change, dir, verdict: dir === 0 ? 'Steady' : dir > 0 ? 'Improving' : 'Declining' };
+};
+
+// Everything the analysis screens need for one team, computed once per change
+const buildAnalysis = (team, games, allTeamShots) => {
+  const gameLines = [...games].sort(gameOrder).map(g => ({ ...analyseGame(g, team), teamRef: team }));
+  const keys = [...new Set(gameLines.flatMap(g => Object.keys(g.players)))];
+  const players = keys.map(k => seasonPlayer(gameLines, k)).filter(p => p.gp > 0);
+  players.forEach(p => { p.name = (team.displayNames && team.displayNames[p.key]) || p.name; });
+  const shots = gameLines.flatMap(g => g.shots);
+  const expected = buildExpected(allTeamShots || shots);
+  expected.selfOnly = !allTeamShots || allTeamShots.length <= shots.length;
+  return { gameLines, season: seasonTeam(gameLines), players, shots, expected, lineups: lineupStats(gameLines) };
+};
+
+// ---------- Icons ----------
+const Icon = ({ d, size = 18, fill = 'none' }) => <svg width={size} height={size} viewBox="0 0 24 24" fill={fill} stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
+const Sun = (p) => <Icon {...p} d={<><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></>} />;
+const Moon = (p) => <Icon {...p} d={<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>} />;
+const Plus = (p) => <Icon {...p} d={<path d="M12 5v14M5 12h14"/>} />;
+const Upload = (p) => <Icon {...p} d={<><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M17 8l-5-5-5 5"/><path d="M12 3v12"/></>} />;
+const Trash = (p) => <Icon {...p} d={<><path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></>} />;
+const Pencil = (p) => <Icon {...p} d={<><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></>} />;
+const Back = (p) => <Icon {...p} d={<path d="M15 18l-6-6 6-6"/>} />;
+const Users = (p) => <Icon {...p} d={<><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></>} />;
+
+// ---------- Shared UI ----------
+const Modal = ({ title, onClose, children, theme, wide }) => (
+  <div className="fixed inset-0 bg-black/75 flex items-center justify-center z-50 p-4" onClick={onClose}>
+    <div className={`${theme.card} ${theme.text} rounded-xl shadow-2xl w-full ${wide ? 'max-w-lg' : 'max-w-md'} max-h-[88vh] overflow-y-auto`} onClick={e => e.stopPropagation()}>
+      <div className={`flex items-center justify-between p-4 border-b ${theme.border}`}>
+        <h2 className="text-base font-bold">{title}</h2>
+        <button onClick={onClose} className="p-1 rounded hover:bg-gray-500/20 text-lg leading-none" aria-label="Close">✕</button>
+      </div>
+      <div className="p-4">{children}</div>
+    </div>
+  </div>
+);
+
+const Header = ({ theme, darkMode, setDarkMode, left }) => (
+  <div className="flex items-center justify-between gap-2 mb-4">
+    <div className="flex items-center gap-2 min-w-0">
+      {left}
+      <img src={LOGO_HORIZ} alt="Naffle" className="h-6 sm:h-7 flex-shrink-0" />
+      <span className="text-base sm:text-lg font-black tracking-wide text-orange-500">ANALYSIS</span>
+    </div>
+    <button onClick={() => setDarkMode(d => !d)} className={`p-2 rounded-full ${theme.card} flex-shrink-0`} title="Light / dark">{darkMode ? <Sun /> : <Moon />}</button>
+  </div>
+);
+
+// ---------- Home: team databases ----------
+const HomeScreen = ({ theme, teams, gameCounts, onOpen, onCreate, onRename, onDelete }) => {
+  const [creating, setCreating] = useState(false);
+  const [name, setName] = useState('');
+  const [renaming, setRenaming] = useState(null);
+  const [deleting, setDeleting] = useState(null);
+  const submit = () => { const n = name.trim(); if (!n) return; onCreate(n); setName(''); setCreating(false); };
+  return (
+    <>
+      <div className="rounded-2xl p-5 mb-4 text-white bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 shadow-lg">
+        <h1 className="text-2xl font-black">Analyse files on this device</h1>
+        <p className="text-sm opacity-90 mt-1">Create a team, import its Naffle Stats game files, then dig into game-by-game trends, shot zones, lineups and player development. Everything stays on this device.</p>
+      </div>
+      <div className="flex items-center justify-between mb-2">
+        <h2 className="text-lg font-bold">Teams on this device</h2>
+        <button onClick={() => setCreating(true)} className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 rounded-lg text-sm font-bold flex items-center gap-1"><Plus size={16} /> New team</button>
+      </div>
+      {teams.length === 0 ? (
+        <div className={`${theme.card} rounded-xl p-6 text-center`}>
+          <p className="font-semibold mb-1">No teams yet</p>
+          <p className={`text-sm ${theme.textMuted}`}>Start by creating a team, e.g. "U12 Collingwood 2026". Each team keeps its own games and players.</p>
+        </div>
+      ) : (
+        <div className="grid gap-2 sm:grid-cols-2">
+          {teams.map(t => (
+            <div key={t.id} className={`${theme.card} rounded-xl shadow p-4 flex items-center gap-3`}>
+              <button onClick={() => onOpen(t.id)} className="flex-1 min-w-0 text-left">
+                <div className="font-bold truncate">{t.name}</div>
+                <div className={`text-xs ${theme.textMuted}`}>{gameCounts[t.id] || 0} game{gameCounts[t.id] === 1 ? '' : 's'}</div>
+              </button>
+              <button onClick={() => { setRenaming(t); setName(t.name); }} className={`p-2 rounded-lg ${theme.subtle}`} title="Rename"><Pencil size={16} /></button>
+              <button onClick={() => setDeleting(t)} className={`p-2 rounded-lg ${theme.subtle} text-red-400`} title="Delete team"><Trash size={16} /></button>
+              <button onClick={() => onOpen(t.id)} className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 rounded-lg text-sm font-bold">Open</button>
+            </div>
+          ))}
+        </div>
+      )}
+      <p className={`text-xs mt-4 ${theme.textMuted}`}>Teams and games are saved only on this device, separately from the Naffle Stats app. Nothing is uploaded.</p>
+
+      {creating && (
+        <Modal title="New team" theme={theme} onClose={() => setCreating(false)}>
+          <input autoFocus value={name} onChange={e => setName(e.target.value)} onKeyDown={e => e.key === 'Enter' && submit()} placeholder="Team name, e.g. U12 Collingwood 2026" className={`w-full p-3 rounded-lg border ${theme.input}`} />
+          <button disabled={!name.trim()} onClick={submit} className="w-full mt-3 bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-bold py-3 rounded-lg">Create team</button>
+        </Modal>
+      )}
+      {renaming && (
+        <Modal title="Rename team" theme={theme} onClose={() => setRenaming(null)}>
+          <input autoFocus value={name} onChange={e => setName(e.target.value)} className={`w-full p-3 rounded-lg border ${theme.input}`} />
+          <button disabled={!name.trim()} onClick={() => { onRename(renaming, name.trim()); setRenaming(null); setName(''); }} className="w-full mt-3 bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-bold py-3 rounded-lg">Save</button>
+        </Modal>
+      )}
+      {deleting && (
+        <Modal title="Delete team?" theme={theme} onClose={() => setDeleting(null)}>
+          <p className="text-sm">This permanently removes <b>{deleting.name}</b> and its {gameCounts[deleting.id] || 0} imported games from this device. Your original game files aren't affected.</p>
+          <div className="flex gap-2 mt-4">
+            <button onClick={() => setDeleting(null)} className={`flex-1 py-3 rounded-lg ${theme.subtle}`}>Cancel</button>
+            <button onClick={() => { onDelete(deleting); setDeleting(null); }} className="flex-1 py-3 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold">Delete</button>
+          </div>
+        </Modal>
+      )}
+    </>
+  );
+};
+
+// ---------- Team: games, import, players ----------
+const TeamScreen = ({ onOpen, theme, team, games, onImport, onDeleteGame, onSaveTeam, importBusy, canImport = true, canEdit = true, importLabel = 'Import games', emptyText, note, onOpenGame, onAnalyseSubset }) => {
+  const fileRef = React.useRef(null);
+  const [q, setQ] = useState('');
+  const [deleting, setDeleting] = useState(null);
+  const [mergeOpen, setMergeOpen] = useState(false);
+  const sorted = [...games].sort(gameOrder);
+
+  // roster across games (merged names combined)
+  const roster = {};
+  sorted.forEach(g => g.players.forEach(p => {
+    const k = playerKey(team, p.name);
+    const r = roster[k] = roster[k] || { key: k, names: new Set(), numbers: new Set(), games: 0, lastNumber: '' };
+    r.names.add(p.name); r.numbers.add(p.number); r.games++; r.lastNumber = p.number;
+  }));
+  const players = Object.values(roster).sort((a, b) => b.games - a.games || (parseInt(a.lastNumber) || 0) - (parseInt(b.lastNumber) || 0));
+  const displayName = (r) => (team.displayNames && team.displayNames[r.key]) || [...r.names].find(n => nameKey(n) === r.key) || [...r.names].pop();
+  const wins = sorted.filter(g => teamScore(g) > oppScore(g)).length;
+
+  return (
+    <>
+      <div className="rounded-2xl p-5 mb-4 text-white bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 shadow-lg">
+        <div className="text-xs font-semibold opacity-90">Team</div>
+        <h1 className="text-2xl font-black break-words">{team.name}</h1>
+        <div className="flex flex-wrap gap-2 mt-3 text-sm">
+          <span className="bg-black/25 rounded-lg px-3 py-1"><b>{sorted.length}</b> games</span>
+          {sorted.length > 0 && <span className="bg-black/25 rounded-lg px-3 py-1"><b>{wins}–{sorted.length - wins}</b> record</span>}
+          <span className="bg-black/25 rounded-lg px-3 py-1"><b>{players.length}</b> players</span>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-2 gap-2 mb-4">
+        <button disabled={!sorted.length} onClick={() => onOpen('team')} className={`${theme.card} rounded-xl shadow p-4 text-left hover:ring-2 hover:ring-orange-500/60 disabled:opacity-50`}>
+          <div className="font-bold">Team Analysis</div><div className={`text-xs ${theme.textMuted}`}>Game log, trends, shots, lineups</div>
+        </button>
+        <button disabled={!sorted.length} onClick={() => onOpen('players')} className={`${theme.card} rounded-xl shadow p-4 text-left hover:ring-2 hover:ring-orange-500/60 disabled:opacity-50`}>
+          <div className="font-bold">Player Analysis</div><div className={`text-xs ${theme.textMuted}`}>Season averages, profiles, development</div>
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-2 mb-2">
+        <h2 className="text-lg font-bold mr-auto">Games</h2>
+        {sorted.length > 0 && <input value={q} onChange={e => setQ(e.target.value)} placeholder="Search opponent…" aria-label="Search opponent" className={`flex-1 min-w-[140px] max-w-xs p-2 rounded-lg border text-sm ${theme.input}`} />}
+        {canImport && <button onClick={() => fileRef.current && fileRef.current.click()} disabled={importBusy} className="bg-teal-700 hover:bg-teal-600 disabled:opacity-50 text-white px-3 py-2 rounded-lg text-sm font-bold flex items-center gap-1 whitespace-nowrap"><Upload size={16} /> {importBusy || importLabel}</button>}
+        <input ref={fileRef} type="file" multiple accept=".json,.txt,application/json,text/plain" className="hidden" onChange={e => { const f = [...(e.target.files || [])]; e.target.value = ''; if (f.length) onImport(f); }} />
+      </div>
+      {note && <p className={`text-xs mb-2 ${theme.textMuted}`}>{note}</p>}
+      {(() => {
+        const qq = q.trim().toLowerCase();
+        const shown = qq ? sorted.filter(g => String(g.opponentName || '').toLowerCase().includes(qq)) : sorted;
+        if (!sorted.length) return (
+          <div className={`${theme.card} rounded-xl p-6 text-center`}>
+            <p className="font-semibold mb-1">No games yet</p>
+            <p className={`text-sm ${theme.textMuted}`}>{emptyText || 'Export games from Naffle Stats (home screen → Export) and import the file here. You can import several files at once.'}</p>
+          </div>
+        );
+        return (
+          <>
+            {qq && (shown.length ? (
+              <div className="mb-2 rounded-xl p-3 bg-teal-700/20 flex flex-wrap items-center justify-between gap-2 text-sm">
+                <span><b>{shown.length}</b> game{shown.length === 1 ? '' : 's'} vs "{q.trim()}" · {shown.filter(g => teamScore(g) > oppScore(g)).length}–{shown.filter(g => teamScore(g) < oppScore(g)).length}</span>
+                <button onClick={() => onAnalyseSubset(shown.map(g => g.key), q.trim())} className="bg-teal-700 hover:bg-teal-600 text-white px-3 py-1.5 rounded-lg font-bold">Analyse {shown.length === 1 ? 'this game' : `these ${shown.length} games`}</button>
+              </div>
+            ) : <p className={`text-sm mb-2 ${theme.textMuted}`}>No games vs "{q.trim()}".</p>)}
+            <div className={`${theme.card} rounded-xl shadow divide-y ${theme.divide}`}>
+              {shown.map(g => {
+                const i = sorted.indexOf(g);
+                const us = teamScore(g), them = oppScore(g), res = us > them ? 'W' : us < them ? 'L' : 'T';
+                return (
+                  <div key={g.key} className="flex items-center gap-1 pr-2">
+                    <button onClick={() => onOpenGame(g.key)} className="flex-1 min-w-0 flex items-center gap-3 p-3 text-left hover:bg-orange-500/10 rounded-lg" title="Open box score">
+                      <div className={`w-7 text-center text-xs font-bold ${theme.textMuted}`}>{i + 1}</div>
+                      <div className="flex-1 min-w-0">
+                        <div className="font-semibold truncate">vs {g.opponentName}</div>
+                        <div className={`text-xs ${theme.textMuted} truncate`}>{fmtDate(g.date)}{g.location ? ` · ${g.location}` : ''}{shotCount(g) === 0 ? ' · no shot chart' : ''}</div>
+                      </div>
+                      <div className={`text-sm font-black whitespace-nowrap ${res === 'W' ? 'text-green-500' : res === 'L' ? 'text-red-400' : ''}`}>{res} {us}–{them}</div>
+                      <span className={`${theme.textMuted}`} aria-hidden="true">›</span>
+                    </button>
+                    {canEdit && <button onClick={() => setDeleting(g)} className={`p-2 rounded-lg ${theme.subtle} text-red-400`} title="Remove game"><Trash size={15} /></button>}
+                  </div>
+                );
+              })}
+            </div>
+          </>
+        );
+      })()}
+
+      {players.length > 0 && (
+        <>
+          <div className="flex items-center justify-between mt-5 mb-2">
+            <h2 className="text-lg font-bold">Players</h2>
+            {canEdit && <button onClick={() => setMergeOpen(true)} className={`px-3 py-2 rounded-lg text-sm font-semibold flex items-center gap-1 ${theme.subtle}`}><Users size={16} /> Merge players</button>}
+          </div>
+          <div className="grid gap-1.5 sm:grid-cols-2">
+            {players.map(r => (
+              <div key={r.key} className={`${theme.card} rounded-lg p-3 flex items-center justify-between gap-2`}>
+                <div className="min-w-0">
+                  <div className="font-semibold truncate">#{r.lastNumber} {displayName(r)}</div>
+                  {(r.names.size > 1 || r.numbers.size > 1) && <div className={`text-[11px] ${theme.textMuted} truncate`}>Also recorded as {[...r.names].filter(n => n !== displayName(r)).concat([...r.numbers].filter(n => n !== r.lastNumber).map(n => `#${n}`)).join(', ')}</div>}
+                </div>
+                <div className={`text-xs ${theme.textMuted} whitespace-nowrap`}>{r.games} game{r.games === 1 ? '' : 's'}</div>
+              </div>
+            ))}
+          </div>
+          <p className={`text-xs mt-2 ${theme.textMuted}`}>Players are matched across games by name, so a changed jersey number doesn't split her stats.{canEdit ? ' If the same player was typed two different ways, use Merge players.' : ''}</p>
+        </>
+      )}
+
+      {deleting && (
+        <Modal title="Remove game?" theme={theme} onClose={() => setDeleting(null)}>
+          <p className="text-sm">Remove <b>vs {deleting.opponentName}</b> ({fmtDate(deleting.date)}) from {team.name}? You can import it again later.</p>
+          <div className="flex gap-2 mt-4">
+            <button onClick={() => setDeleting(null)} className={`flex-1 py-3 rounded-lg ${theme.subtle}`}>Cancel</button>
+            <button onClick={() => { onDeleteGame(deleting); setDeleting(null); }} className="flex-1 py-3 rounded-lg bg-red-600 hover:bg-red-700 text-white font-bold">Remove</button>
+          </div>
+        </Modal>
+      )}
+      {mergeOpen && <MergeModal theme={theme} team={team} players={players} displayName={displayName} onClose={() => setMergeOpen(false)} onSaveTeam={onSaveTeam} />}
+    </>
+  );
+};
+
+const MergeModal = ({ theme, team, players, displayName, onClose, onSaveTeam }) => {
+  const [from, setFrom] = useState('');
+  const [into, setInto] = useState('');
+  const merges = Object.entries(team.aliases || {});
+  const nameOf = (k) => { const r = players.find(p => p.key === k); return r ? `#${r.lastNumber} ${displayName(r)}` : k; };
+  const doMerge = () => {
+    if (!from || !into || from === into) return;
+    onSaveTeam({ ...team, aliases: { ...(team.aliases || {}), [from]: into } });
+    setFrom(''); setInto('');
+  };
+  const undo = (k) => { const a = { ...(team.aliases || {}) }; delete a[k]; onSaveTeam({ ...team, aliases: a }); };
+  const sel = `w-full p-2.5 rounded-lg border ${theme.input}`;
+  return (
+    <Modal title="Merge players" theme={theme} onClose={onClose}>
+      <p className={`text-sm mb-3 ${theme.textMuted}`}>Use this when the same player was entered two ways (e.g. "Ellie" and "Elle"). Her stats are combined under the name you keep.</p>
+      <label className="text-xs font-semibold">Player to merge</label>
+      <select value={from} onChange={e => setFrom(e.target.value)} className={`${sel} mb-3`}>
+        <option value="">Choose…</option>
+        {players.map(p => <option key={p.key} value={p.key}>#{p.lastNumber} {displayName(p)} ({p.games} games)</option>)}
+      </select>
+      <label className="text-xs font-semibold">Combine into (name kept)</label>
+      <select value={into} onChange={e => setInto(e.target.value)} className={sel}>
+        <option value="">Choose…</option>
+        {players.filter(p => p.key !== from).map(p => <option key={p.key} value={p.key}>#{p.lastNumber} {displayName(p)} ({p.games} games)</option>)}
+      </select>
+      <button disabled={!from || !into} onClick={doMerge} className="w-full mt-3 bg-orange-600 hover:bg-orange-700 disabled:opacity-40 text-white font-bold py-3 rounded-lg">Merge</button>
+      {merges.length > 0 && (
+        <div className="mt-4">
+          <div className="text-xs font-semibold mb-1">Merged so far</div>
+          {merges.map(([a, b]) => (
+            <div key={a} className={`flex items-center justify-between text-sm py-1.5 border-t ${theme.border}`}>
+              <span className="truncate">"{a}" → {nameOf(b)}</span>
+              <button onClick={() => undo(a)} className="text-orange-500 text-xs font-semibold">Undo</button>
+            </div>
+          ))}
+        </div>
+      )}
+    </Modal>
+  );
+};
+
+const ImportSummary = ({ theme, summary, onClose }) => (
+  <Modal title={summary.uploaded ? 'Upload complete' : 'Import complete'} theme={theme} onClose={onClose}>
+    <div className="grid grid-cols-2 gap-2 mb-3">
+      <div className="rounded-lg p-3 bg-green-600/20"><div className="text-2xl font-black text-green-500">{summary.added}</div><div className="text-xs">{summary.uploaded ? 'games uploaded' : 'games added'}</div></div>
+      <div className={`rounded-lg p-3 ${theme.subtle}`}><div className="text-2xl font-black">{summary.duplicates}</div><div className="text-xs">already in this team</div></div>
+    </div>
+    <ul className="text-sm space-y-1">
+      {summary.uploaded && summary.added > 0 && <li>• Coaches will see {summary.added === 1 ? 'it' : 'them'} in about a minute</li>}
+      {summary.newPlayers > 0 && <li>• {summary.newPlayers} new player{summary.newPlayers === 1 ? '' : 's'} added to the roster</li>}
+      {summary.noShots > 0 && <li>• {summary.noShots} game{summary.noShots === 1 ? '' : 's'} without a shot chart (shot stats will skip {summary.noShots === 1 ? 'it' : 'them'})</li>}
+      {summary.otherTeams.length > 0 && <li className="text-amber-500">• Heads up: some games were recorded for {summary.otherTeams.map(n => `"${n}"`).join(', ')}. If that's a different team, remove them and import into its own team.</li>}
+      {summary.invalid > 0 && <li className="text-amber-500">• {summary.invalid} item{summary.invalid === 1 ? '' : 's'} skipped because {summary.invalid === 1 ? "it wasn't" : "they weren't"} a game</li>}
+      {summary.errors.map((e, i) => <li key={i} className="text-red-400">• {e}</li>)}
+    </ul>
+    <button onClick={onClose} className="w-full mt-4 bg-orange-600 hover:bg-orange-700 text-white font-bold py-3 rounded-lg">Done</button>
+  </Modal>
+);
+
+// ---------- Stat definitions for the team game log and trends ----------
+// count: a counting stat, shown per game or per 100 possessions; rate: a %, ratio or rating (never rescaled)
+const PCT = 'pct', RTG = 'rtg', RATIO = 'ratio', CNT = 'count';
+const TEAM_STATS = [
+  { group: 'Scoring', id: 'pts', label: 'Points', short: 'PTS', kind: CNT, get: r => r.t.pts, help: 'Points we scored.' },
+  { group: 'Scoring', id: 'opp', label: 'Points allowed', short: 'OPP', kind: CNT, hib: false, get: r => r.o.pts, help: 'Points the opponent scored. Lower is better.' },
+  { group: 'Scoring', id: 'margin', label: 'Margin', short: '+/-', kind: CNT, signed: true, get: r => r.t.pts - r.o.pts, help: 'Points scored minus points allowed.' },
+  { group: 'Ratings', id: 'ortg', label: 'Offensive rating', short: 'ORtg', kind: RTG, get: r => r.t.ortg, help: 'Points we score per 100 of our possessions. The fairest measure of offence because it ignores how fast the game was.' },
+  { group: 'Ratings', id: 'drtg', label: 'Defensive rating', short: 'DRtg', kind: RTG, hib: false, get: r => r.t.drtg, help: 'Points the opponent scores per 100 of their possessions. Lower is better.' },
+  { group: 'Ratings', id: 'net', label: 'Net rating', short: 'Net', kind: RTG, signed: true, get: r => r.t.net, help: 'Offensive rating minus defensive rating: how many points better than the opponent we are per 100 possessions.' },
+  { group: 'Ratings', id: 'possG', label: 'Possessions', short: 'Poss', kind: RTG, neutral: true, get: r => r.t.offPoss / (r.gp || 1), dec: 1, help: 'Our offensive possessions per game. More possessions = a faster game.' },
+  { group: 'Shooting', id: 'fgm', label: 'Field goals made', short: 'FGM', kind: CNT, get: r => r.t.fgm, help: 'Made 2s and 3s.' },
+  { group: 'Shooting', id: 'fga', label: 'Field goal attempts', short: 'FGA', kind: CNT, neutral: true, get: r => r.t.fga, help: 'Shots taken (2s and 3s).' },
+  { group: 'Shooting', id: 'fgPct', label: 'Field goal %', short: 'FG%', kind: PCT, get: r => r.t.fgPct, help: 'Share of 2s and 3s that go in.' },
+  { group: 'Shooting', id: 'fg2Pct', label: '2-point %', short: '2P%', kind: PCT, get: r => r.t.fg2Pct, help: 'Share of 2-point shots that go in.' },
+  { group: 'Shooting', id: 'fg3m', label: '3s made', short: '3PM', kind: CNT, get: r => r.t.fg3m, help: 'Made 3-point shots.' },
+  { group: 'Shooting', id: 'fg3a', label: '3-point attempts', short: '3PA', kind: CNT, neutral: true, get: r => r.t.fg3a, help: '3-point shots taken.' },
+  { group: 'Shooting', id: 'fg3Pct', label: '3-point %', short: '3P%', kind: PCT, get: r => r.t.fg3Pct, help: 'Share of 3-point shots that go in.' },
+  { group: 'Shooting', id: 'ftm', label: 'Free throws made', short: 'FTM', kind: CNT, get: r => r.t.ftm, help: 'Made free throws.' },
+  { group: 'Shooting', id: 'fta', label: 'Free throw attempts', short: 'FTA', kind: CNT, get: r => r.t.fta, help: 'Free throws taken. More attempts usually means we are attacking the basket.' },
+  { group: 'Shooting', id: 'ftPct', label: 'Free throw %', short: 'FT%', kind: PCT, get: r => r.t.ftPct, help: 'Share of free throws that go in.' },
+  { group: 'Shooting', id: 'efgPct', label: 'Effective FG %', short: 'eFG%', kind: PCT, get: r => r.t.efgPct, help: 'Field goal % with 3s worth 1.5 times a 2, so it shows how many points our shots are really worth.' },
+  { group: 'Shooting', id: 'tsPct', label: 'True shooting %', short: 'TS%', kind: PCT, get: r => r.t.tsPct, help: 'Scoring efficiency including free throws: points per shooting chance.' },
+  { group: 'Shooting', id: 'ftRate', label: 'Free throw rate', short: 'FTr', kind: RATIO, get: r => r.t.ftRate, help: 'Free throw attempts per field goal attempt. Higher means more trips to the line.' },
+  { group: 'Ball', id: 'ast', label: 'Assists', short: 'AST', kind: CNT, get: r => r.t.ast, help: 'Passes that led directly to a basket.' },
+  { group: 'Ball', id: 'astPct', label: 'Assisted baskets', short: 'AST%', kind: PCT, get: r => r.t.astPct, help: 'Share of our made baskets that came from an assist: a measure of ball movement.' },
+  { group: 'Ball', id: 'to', label: 'Turnovers', short: 'TO', kind: CNT, hib: false, get: r => r.t.to, help: 'Possessions lost without a shot. Lower is better.' },
+  { group: 'Ball', id: 'liveTo', label: 'Live turnovers', short: 'Live', kind: CNT, hib: false, get: r => r.t.liveTo, help: 'Turnovers where the opponent took the ball while play continued (steals, bad passes caught). These often lead to easy baskets.' },
+  { group: 'Ball', id: 'deadTo', label: 'Dead turnovers', short: 'Dead', kind: CNT, hib: false, get: r => r.t.deadTo, help: 'Turnovers that stop play (travels, out of bounds, violations).' },
+  { group: 'Ball', id: 'tovPct', label: 'Turnover rate', short: 'TOV%', kind: PCT, hib: false, pctIsWhole: true, get: r => r.t.tovPct, help: 'Share of our possessions that end in a turnover. Lower is better.' },
+  { group: 'Ball', id: 'astTo', label: 'Assists per turnover', short: 'A/TO', kind: RATIO, dec: 1, get: r => r.t.astTo, help: 'Assists for every turnover. Above 1.0 is good decision-making.' },
+  { group: 'Rebounds', id: 'oreb', label: 'Offensive rebounds', short: 'OREB', kind: CNT, get: r => r.t.oreb, help: 'Our own missed shots we got back.' },
+  { group: 'Rebounds', id: 'dreb', label: 'Defensive rebounds', short: 'DREB', kind: CNT, get: r => r.t.dreb, help: 'Opponent misses we rebounded.' },
+  { group: 'Rebounds', id: 'reb', label: 'Rebounds', short: 'REB', kind: CNT, get: r => r.t.reb, help: 'All rebounds.' },
+  { group: 'Rebounds', id: 'orebPct', label: 'Offensive rebound %', short: 'OREB%', kind: PCT, get: r => r.t.orebPct, help: 'Share of our misses that we rebounded. Rewards crashing the glass.' },
+  { group: 'Rebounds', id: 'drebPct', label: 'Defensive rebound %', short: 'DREB%', kind: PCT, get: r => r.t.drebPct, help: 'Share of opponent misses we rebounded. Rewards boxing out.' },
+  { group: 'Defence', id: 'stl', label: 'Steals', short: 'STL', kind: CNT, get: r => r.t.stl, help: 'Steals.' },
+  { group: 'Defence', id: 'blk', label: 'Blocks', short: 'BLK', kind: CNT, get: r => r.t.blk, help: 'Blocked shots.' },
+  { group: 'Defence', id: 'pf', label: 'Fouls', short: 'PF', kind: CNT, hib: false, get: r => r.t.pf, help: 'Personal fouls. Lower is better.' },
+  { group: 'Defence', id: 'oppFgPct', label: 'Opponent FG %', short: 'Opp FG%', kind: PCT, hib: false, get: r => r.o.fgPct, help: 'Share of opponent shots that go in. Lower is better.' },
+  { group: 'Defence', id: 'oppTo', label: 'Opponent turnovers', short: 'Opp TO', kind: CNT, get: r => r.o.to, help: 'Turnovers we forced.' },
+  { group: 'Defence', id: 'oppOreb', label: 'Opponent off. rebounds', short: 'Opp OREB', kind: CNT, hib: false, get: r => r.o.oreb, help: 'Second chances we gave up. Lower is better.' },
+  { group: 'Play type', id: 'transPts', label: 'Transition points', short: 'Trans', kind: CNT, shotOnly: true, get: r => r.t.transPts, help: 'Points from fast breaks, before the defence was set. Skips games without a shot chart.' },
+  { group: 'Play type', id: 'halfPts', label: 'Half-court points', short: '½ Ct', kind: CNT, shotOnly: true, get: r => r.t.halfPts, help: 'Points against a set defence. Skips games without a shot chart.' },
+  { group: 'Play type', id: 'secPts', label: '2nd chance points', short: '2nd Ch', kind: CNT, shotOnly: true, get: r => r.t.secPts, help: 'Points after an offensive rebound. Skips games without a shot chart.' },
+  { group: 'Jump balls', id: 'forceJb', label: 'Forced jump balls', short: 'F JB', kind: CNT, get: r => r.t.forceJb, help: 'Held balls we forced.' },
+  { group: 'Jump balls', id: 'concedeJb', label: 'Conceded jump balls', short: 'C JB', kind: CNT, hib: false, get: r => r.t.concedeJb, help: 'Times we were tied up holding the ball. Lower is better.' },
+];
+const TREND_KEYS = ['pts', 'opp', 'net', 'ortg', 'drtg', 'efgPct', 'fg3a', 'fg3Pct', 'tovPct', 'orebPct', 'drebPct', 'astPct', 'ftPct', 'transPts'];
+
+// A "row" is one game, the season, or a stretch of games, in one shape the stat definitions can read
+const gameRow = (gl) => ({ t: gl.team, o: gl.opponent, gp: 1, poss: gl.team.poss, shotGp: gl.hasShots ? 1 : 0, shotPoss: gl.hasShots ? gl.team.poss : 0 });
+const seasonRow = (gameLines) => {
+  const s = seasonTeam(gameLines);
+  const shotLines = gameLines.filter(g => g.hasShots);
+  return { t: s, o: s.opp, gp: s.gp, poss: s.poss, shotGp: shotLines.length, shotPoss: shotLines.reduce((t, g) => t + g.team.poss, 0) };
+};
+// value of a stat for a row in the chosen view: per game (÷ games) or per 100 possessions (÷ possessions × 100)
+const statValue = (def, row, mode) => {
+  const v = def.get(row);
+  if (v === null || v === undefined || !isFinite(v)) return null;
+  if (def.kind !== CNT) return v;
+  const gp = def.shotOnly ? row.shotGp : row.gp, poss = def.shotOnly ? row.shotPoss : row.poss;
+  if (mode === 'per100') return poss > 0 ? (100 * v) / poss : null;
+  return gp > 0 ? v / gp : null;
+};
+const fmtStat = (def, v, single = false) => {
+  if (v === null || v === undefined || !isFinite(v)) return '–';
+  if (def.kind === PCT) return (def.pctIsWhole ? v : v * 100).toFixed(def.dec ?? 0);
+  if (def.kind === RATIO) return v.toFixed(def.dec ?? 2);
+  if (def.kind === RTG) return (def.signed && v > 0 ? '+' : '') + v.toFixed(def.dec ?? 1);
+  const s = single && Number.isInteger(v) ? String(v) : v.toFixed(1);
+  return def.signed && v > 0 ? `+${s}` : s;
+};
+const unit = (def) => (def.kind === PCT ? '%' : '');
+
+// ---------- Charts ----------
+const chartColors = (dark) => ({ main: dark ? '#f2700f' : '#ea580c', roll: dark ? '#10a99a' : '#0d9488', grid: dark ? '#374151' : '#e5e7eb', axis: dark ? '#9ca3af' : '#6b7280', avg: dark ? '#d1d5db' : '#4b5563', surface: dark ? '#1f2937' : '#ffffff' });
+const niceTicks = (lo, hi, n = 4) => {
+  if (lo === hi) { lo -= 1; hi += 1; }
+  const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || raw;
+  const start = Math.floor(lo / step) * step, out = [];
+  for (let v = start; v <= hi + step * 0.001; v += step) out.push(Math.round(v * 1e6) / 1e6);
+  return out;
+};
+
+const TrendBadge = ({ tr, small }) => {
+  const cfg = tr.dir > 0 ? ['▲', 'Improving', 'bg-green-600/20 text-green-500'] : tr.dir < 0 ? ['▼', 'Declining', 'bg-red-600/20 text-red-400'] : tr.slope === null ? ['·', 'Too few games', 'bg-gray-500/20 text-gray-400'] : ['▬', 'Steady', 'bg-gray-500/20 text-gray-400'];
+  return <span className={`inline-flex items-center gap-1 rounded-full font-bold whitespace-nowrap ${small ? 'text-[10px] px-1.5 py-0.5' : 'text-xs px-2 py-1'} ${cfg[2]}`}><span aria-hidden="true">{cfg[0]}</span>{cfg[1]}</span>;
+};
+
+// Game-by-game line, 3-game rolling average and the season average, with a hover/tap crosshair
+const LineChart = ({ values, labels, avg, rolling, def, darkMode, height = 230 }) => {
+  const [hover, setHover] = useState(null);
+  const ref = React.useRef(null), wrap = React.useRef(null);
+  // draw at the real on-screen width so text stays readable on phones
+  const [boxW, setBoxW] = useState(640);
+  useEffect(() => {
+    if (!wrap.current) return;
+    const ro = new ResizeObserver(([e]) => setBoxW(Math.max(260, Math.round(e.contentRect.width))));
+    ro.observe(wrap.current); return () => ro.disconnect();
+  }, []);
+  const C = chartColors(darkMode);
+  const W = boxW, H = boxW < 480 ? Math.round(height * 0.85) : height, L = 40, R = 10, T = 18, B = 26;
+  const pts = values.map((v, i) => [i, v]).filter(([, v]) => v !== null);
+  const all = [...pts.map(p => p[1]), ...(rolling || []).filter(v => v !== null), ...(avg !== null ? [avg] : [])];
+  let lo = Math.min(...all), hi = Math.max(...all);
+  const padY = (hi - lo || Math.abs(hi) || 1) * 0.12; lo -= padY; hi += padY;
+  if (def.kind === CNT && !def.signed && lo < 0) lo = 0;
+  const ticks = niceTicks(lo, hi); lo = Math.min(lo, ticks[0]); hi = Math.max(hi, ticks[ticks.length - 1]);
+  const n = values.length;
+  const x = (i) => L + (n <= 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (n - 1));
+  const y = (v) => T + (H - T - B) * (1 - (v - lo) / (hi - lo || 1));
+  const path = (arr) => arr.map((v, i) => [i, v]).filter(([, v]) => v !== null).map(([i, v], k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+  const tickFmt = (v) => (def.kind === PCT ? `${(def.pctIsWhole ? v : v * 100).toFixed(0)}%` : def.kind === RATIO ? v.toFixed(1) : Number.isInteger(v) ? v : v.toFixed(1));
+  const move = (e) => {
+    const r = ref.current.getBoundingClientRect();
+    const px = ((e.clientX - r.left) / r.width) * W;
+    const i = Math.max(0, Math.min(n - 1, Math.round(((px - L) / (W - L - R)) * (n - 1))));
+    setHover(i);
+  };
+  const hv = hover !== null ? values[hover] : null;
+  return (
+    <div ref={wrap} className="relative select-none">
+      <div className="min-h-[40px] text-xs leading-snug mb-1">
+        {hover === null ? <span className="opacity-60">Tap or hover a game on the chart for its details</span> : (
+          <>
+            <div><b>G{hover + 1} · {labels[hover].title}</b> <span className="opacity-70">{labels[hover].sub}</span></div>
+            <div><span style={{ color: C.main }}>●</span> <b>{fmtStat(def, hv, true)}{hv !== null ? unit(def) : ''}</b>{rolling && rolling[hover] !== null && <span className="ml-3"><span style={{ color: C.roll }}>●</span> 3-game avg {fmtStat(def, rolling[hover])}{unit(def)}</span>}</div>
+          </>
+        )}
+      </div>
+      <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto touch-none" onPointerMove={move} onPointerDown={move} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(null); }} role="img" aria-label={`${def.label} by game`}>
+        {ticks.map(t => <g key={t}><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={C.grid} strokeWidth="1" /><text x={L - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill={C.axis}>{tickFmt(t)}</text></g>)}
+        {labels.map((l, i) => (n <= Math.max(8, Math.floor(W / 28)) || i % 2 === 0 || i === n - 1) && <text key={i} x={x(i)} y={H - 10} textAnchor="middle" fontSize="11" fill={C.axis}>{i + 1}</text>)}
+        {avg !== null && <><line x1={L} x2={W - R} y1={y(avg)} y2={y(avg)} stroke={C.avg} strokeWidth="1.5" strokeDasharray="5 4" /><text x={W - R} y={y(avg) - 5} textAnchor="end" fontSize="11" fontWeight="700" fill={C.avg}>Season {fmtStat(def, avg)}{unit(def)}</text></>}
+        {rolling && <path d={path(rolling)} fill="none" stroke={C.roll} strokeWidth="2" strokeLinejoin="round" />}
+        <path d={path(values)} fill="none" stroke={C.main} strokeWidth="2" strokeLinejoin="round" />
+        {pts.map(([i, v]) => <circle key={i} cx={x(i)} cy={y(v)} r={hover === i ? 6 : 4} fill={C.main} stroke={C.surface} strokeWidth="2" />)}
+        {hover !== null && <line x1={x(hover)} x2={x(hover)} y1={T} y2={H - B} stroke={C.axis} strokeWidth="1" strokeDasharray="3 3" />}
+      </svg>
+    </div>
+  );
+};
+
+const Sparkline = ({ values, darkMode }) => {
+  const C = chartColors(darkMode), W = 120, H = 34;
+  const p = values.map((v, i) => [i, v]).filter(([, v]) => v !== null);
+  if (p.length < 2) return <div className="h-[34px]" />;
+  const lo = Math.min(...p.map(q => q[1])), hi = Math.max(...p.map(q => q[1]));
+  const x = (i) => 3 + (i * (W - 6)) / (values.length - 1), y = (v) => 4 + (H - 8) * (1 - (v - lo) / (hi - lo || 1));
+  const last = p[p.length - 1];
+  return <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="w-full h-[34px] overflow-visible" aria-hidden="true"><path d={p.map(([i, v], k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')} fill="none" stroke={C.main} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" /><path d={`M${x(last[0]).toFixed(1)},${y(last[1]).toFixed(1)}h0`} stroke={C.main} strokeWidth="7" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg>;
+};
+
+const Segmented = ({ options, value, onChange, theme }) => (
+  <div className={`inline-flex max-w-full overflow-x-auto no-scrollbar rounded-lg p-0.5 ${theme.darkMode ? 'bg-gray-700' : 'bg-gray-200'}`} role="tablist">
+    {options.map(([v, l]) => <button key={v} role="tab" aria-selected={value === v} onClick={() => onChange(v)} className={`px-3 py-1.5 rounded-md text-xs sm:text-sm font-semibold whitespace-nowrap ${value === v ? 'bg-orange-600 text-white shadow' : theme.textMuted}`}>{l}</button>)}
+  </div>
+);
+
+// ---------- Player stat definitions ----------
+const PLAYER_STATS = [
+  { group: 'Playing time', id: 'possG', label: 'Possessions on court', short: 'Poss', kind: RTG, neutral: true, dec: 0, get: r => r.p.poss / (r.gp || 1), help: 'Possessions she was on the court for (ours plus theirs), per game. About 2 possessions is a minute of play.' },
+  { group: 'Playing time', id: 'usg', label: 'Usage rate', short: 'USG%', kind: RTG, neutral: true, dec: 0, get: r => r.p.usg, help: 'Share of team plays she finished while on court (shots, free-throw trips, turnovers). With five players, 20% is an even share.' },
+  { group: 'Scoring', id: 'pts', label: 'Points', short: 'PTS', kind: CNT, get: r => r.p.pts, help: 'Points scored.' },
+  { group: 'Shooting', id: 'fgm', label: 'Field goals made', short: 'FGM', kind: CNT, get: r => r.p.fgm, help: 'Made 2s and 3s.' },
+  { group: 'Shooting', id: 'fga', label: 'Field goal attempts', short: 'FGA', kind: CNT, neutral: true, get: r => r.p.fga, help: 'Shots taken (2s and 3s).' },
+  { group: 'Shooting', id: 'fgPct', label: 'Field goal %', short: 'FG%', kind: PCT, get: r => r.p.fgPct, help: 'Share of her 2s and 3s that go in.' },
+  { group: 'Shooting', id: 'fg3m', label: '3s made', short: '3PM', kind: CNT, get: r => r.p.fg3m, help: 'Made 3-point shots.' },
+  { group: 'Shooting', id: 'fg3a', label: '3-point attempts', short: '3PA', kind: CNT, neutral: true, get: r => r.p.fg3a, help: '3-point shots taken.' },
+  { group: 'Shooting', id: 'fg3Pct', label: '3-point %', short: '3P%', kind: PCT, get: r => r.p.fg3Pct, help: 'Share of her 3-point shots that go in.' },
+  { group: 'Shooting', id: 'ftm', label: 'Free throws made', short: 'FTM', kind: CNT, get: r => r.p.ftm, help: 'Made free throws.' },
+  { group: 'Shooting', id: 'fta', label: 'Free throw attempts', short: 'FTA', kind: CNT, get: r => r.p.fta, help: 'Free throws taken — a sign of attacking the basket.' },
+  { group: 'Shooting', id: 'ftPct', label: 'Free throw %', short: 'FT%', kind: PCT, get: r => r.p.ftPct, help: 'Share of her free throws that go in.' },
+  { group: 'Shooting', id: 'efgPct', label: 'Effective FG %', short: 'eFG%', kind: PCT, get: r => r.p.efgPct, help: 'Field goal % with 3s worth 1.5 times a 2.' },
+  { group: 'Shooting', id: 'tsPct', label: 'True shooting %', short: 'TS%', kind: PCT, get: r => r.p.tsPct, help: 'Scoring efficiency including free throws: points per shooting chance.' },
+  { group: 'Ball', id: 'ast', label: 'Assists', short: 'AST', kind: CNT, get: r => r.p.ast, help: 'Passes that led directly to a basket.' },
+  { group: 'Ball', id: 'to', label: 'Turnovers', short: 'TO', kind: CNT, hib: false, get: r => r.p.to, help: 'Possessions she lost without a shot. Lower is better.' },
+  { group: 'Ball', id: 'astTo', label: 'Assists per turnover', short: 'A/TO', kind: RATIO, dec: 1, get: r => r.p.astTo, help: 'Assists for every turnover. Above 1.0 is good decision-making.' },
+  { group: 'Rebounds', id: 'oreb', label: 'Offensive rebounds', short: 'OREB', kind: CNT, get: r => r.p.oreb, help: 'Rebounds of our own misses.' },
+  { group: 'Rebounds', id: 'dreb', label: 'Defensive rebounds', short: 'DREB', kind: CNT, get: r => r.p.dreb, help: 'Rebounds of opponent misses.' },
+  { group: 'Rebounds', id: 'reb', label: 'Rebounds', short: 'REB', kind: CNT, get: r => r.p.reb, help: 'All rebounds.' },
+  { group: 'Defence', id: 'stl', label: 'Steals', short: 'STL', kind: CNT, get: r => r.p.stl, help: 'Steals.' },
+  { group: 'Defence', id: 'blk', label: 'Blocks', short: 'BLK', kind: CNT, get: r => r.p.blk, help: 'Blocked shots.' },
+  { group: 'Defence', id: 'pf', label: 'Fouls', short: 'PF', kind: CNT, hib: false, get: r => r.p.pf, help: 'Personal fouls. Lower is better.' },
+  { group: 'Impact', id: 'pm', label: 'Plus / minus', short: '+/-', kind: CNT, signed: true, get: r => r.p.pm, help: 'Points scored minus points allowed while she was on court.' },
+  { group: 'Impact', id: 'onNet', label: 'On-court net rating', short: 'On Net', kind: RTG, signed: true, dec: 0, get: r => r.p.onNet, help: 'Team points scored minus allowed per 100 possessions while she was on court.' },
+  { group: 'Jump balls', id: 'forceJb', label: 'Forced jump balls', short: 'F JB', kind: CNT, get: r => r.p.forceJb, help: 'Held balls she forced on defence.' },
+  { group: 'Jump balls', id: 'concedeJb', label: 'Conceded jump balls', short: 'C JB', kind: CNT, hib: false, get: r => r.p.concedeJb, help: 'Times she was tied up holding the ball. Lower is better.' },
+];
+const PLAYER_TREND_KEYS = ['pts', 'reb', 'ast', 'to', 'efgPct', 'tsPct', 'fg3a', 'fg3Pct', 'ftPct', 'usg', 'stl', 'oreb', 'pm', 'onNet'];
+const ROSTER_KEYS = ['possG', 'pts', 'reb', 'oreb', 'ast', 'stl', 'blk', 'to', 'pf', 'fgPct', 'fg3Pct', 'ftPct', 'efgPct', 'tsPct', 'usg', 'pm', 'onNet'];
+const pDef = (id) => PLAYER_STATS.find(d => d.id === id);
+
+const onNetOf = (op, dp, pts, opp) => (op > 0 && dp > 0 ? (100 * pts) / op - (100 * opp) / dp : null);
+const playerGameRow = (gl, key) => {
+  const p = gl.players[key];
+  if (!p || !p.played) return null;
+  return { p: { ...p, ...rates(p), onNet: onNetOf(p.onOff, p.onDef, p.onPts, p.onOpp) }, gp: 1, poss: p.poss };
+};
+const playerSeasonRow = (gameLines, key) => {
+  const s = seasonPlayer(gameLines, key);
+  return { p: { ...s, onNet: onNetOf(s.onOff, s.onDef, s.onPts, s.onOpp) }, gp: s.gp, poss: s.poss };
+};
+const gameLabel = (gl) => ({ title: `vs ${gl.opp}`, sub: `${fmtDate(gl.date)} · ${gl.result} ${gl.us}–${gl.them}` });
+
+// ---------- Shared analysis widgets ----------
+const Card = ({ theme, title, right, children, className = '' }) => (
+  <div className={`${theme.card} rounded-xl shadow p-3 sm:p-4 ${className}`}>
+    {(title || right) && <div className="flex items-center justify-between gap-2 mb-2"><h3 className="font-bold">{title}</h3>{right}</div>}
+    {children}
+  </div>
+);
+const Tile = ({ theme, label, value, sub, tone }) => (
+  <div className={`${theme.card} rounded-xl shadow p-3`}>
+    <div className={`text-[11px] font-semibold ${theme.textMuted}`}>{label}</div>
+    <div className={`text-xl font-black leading-tight ${tone === 'good' ? 'text-green-500' : tone === 'bad' ? 'text-red-400' : ''}`}>{value}</div>
+    {sub && <div className={`text-[11px] ${theme.textMuted}`}>{sub}</div>}
+  </div>
+);
+const Select = ({ theme, value, onChange, children, label }) => (
+  <label className="flex flex-col gap-0.5 min-w-0">
+    <span className={`text-[10px] font-semibold uppercase tracking-wide ${theme.textMuted}`}>{label}</span>
+    <select value={value} onChange={e => onChange(e.target.value)} className={`p-2 rounded-lg border text-sm max-w-full ${theme.input}`}>{children}</select>
+  </label>
+);
+const pctTxt = (v, d = 0) => (v === null || v === undefined || !isFinite(v) ? '–' : `${(100 * v).toFixed(d)}%`);
+const signed = (v, d = 1) => {
+  if (v === null || v === undefined || !isFinite(v)) return '–';
+  const t = v.toFixed(d);
+  return Number(t) === 0 ? (0).toFixed(d) : `${v > 0 ? '+' : ''}${t}`;
+};
+const toneOf = (v, cut = 0) => (v === null || v === undefined ? '' : v > cut ? 'text-green-500' : v < -cut ? 'text-red-400' : '');
+
+// Chart popup for any stat over any set of game rows
+const StatChartModal = ({ def, rows, labels, season, mode, theme, darkMode, onClose, subject = 'team' }) => {
+  const values = rows.map(r => statValue(def, r, mode));
+  const tr = trend(values, def.hib !== false);
+  const avg = statValue(def, season, mode);
+  const last3 = values.slice(-3).filter(v => v !== null);
+  const l3 = last3.length ? last3.reduce((a, b) => a + b, 0) / last3.length : null;
+  const better = def.neutral ? null : l3 === null || avg === null ? null : (def.hib === false ? l3 < avg : l3 > avg);
+  const real = values.filter(q => q !== null);
+  const best = real.length ? (def.hib === false ? Math.min(...real) : Math.max(...real)) : null;
+  const C = chartColors(darkMode);
+  return (
+    <Modal title={def.label} theme={theme} onClose={onClose} wide>
+      <div className="flex flex-wrap items-center gap-2 mb-2">
+        {!def.neutral && <TrendBadge tr={tr} />}
+        <span className={`text-xs ${theme.textMuted}`}>{def.kind === CNT ? (mode === 'per100' ? 'Per 100 possessions' : 'Per game') : def.kind === PCT ? 'Percentage' : def.kind === RTG ? 'Rating' : 'Ratio'}{def.hib === false ? ' · lower is better' : ''}</span>
+      </div>
+      <div className="grid grid-cols-3 gap-2 mb-3 text-center">
+        <div className={`rounded-lg p-2 ${theme.inset}`}><div className="text-lg font-black">{fmtStat(def, avg)}{avg !== null ? unit(def) : ''}</div><div className={`text-[11px] ${theme.textMuted}`}>Season</div></div>
+        <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${better === true ? 'text-green-500' : better === false ? 'text-red-400' : ''}`}>{fmtStat(def, l3)}{l3 !== null ? unit(def) : ''}</div><div className={`text-[11px] ${theme.textMuted}`}>Last 3 games</div></div>
+        <div className={`rounded-lg p-2 ${theme.inset}`}><div className="text-lg font-black">{best === null ? '–' : `${fmtStat(def, best, true)}${unit(def)}`}</div><div className={`text-[11px] ${theme.textMuted}`}>{def.neutral ? 'Highest' : 'Best game'}</div></div>
+      </div>
+      <LineChart values={values} labels={labels} avg={avg} rolling={tr.rolling} def={def} darkMode={darkMode} />
+      <div className={`flex flex-wrap gap-x-4 gap-y-1 text-xs mt-1 ${theme.textMuted}`}>
+        <span><span style={{ color: C.main }}>●━</span> Each game</span>
+        <span><span style={{ color: C.roll }}>━━</span> 3-game average</span>
+        <span>┄ Season average</span>
+        <span>{subject === 'player' ? 'Numbers along the bottom are her games, oldest to newest' : 'Numbers along the bottom are games, oldest to newest'}</span>
+      </div>
+      <p className="text-sm mt-3">{def.help}</p>
+      {def.kind === CNT && mode === 'per100' && <p className={`text-xs mt-1 ${theme.textMuted}`}>{subject === 'player' ? 'Per 100 possessions she was on court (50 ours and 50 theirs), so playing time doesn\'t hide her rate.' : 'Per 100 possessions = per 50 of ours and 50 of theirs, so fast and slow games compare fairly.'}</p>}
+    </Modal>
+  );
+};
+
+// Box-score style table: one row per game, season and last-5 rows at the bottom
+const StatTable = ({ defs, rows, metas, season, last5, mode, theme, darkMode, onPick, heat }) => {
+  const openGame = React.useContext(GameOpenCtx);
+  const groups = [];
+  defs.forEach(d => { const g = groups[groups.length - 1]; if (g && g.name === d.group) g.n++; else groups.push({ name: d.group, n: 1 }); });
+  const colStats = defs.map(d => {
+    const v = rows.map(r => statValue(d, r, mode)).filter(x => x !== null);
+    const m = v.reduce((a, b) => a + b, 0) / (v.length || 1), sd = Math.sqrt(v.reduce((a, b) => a + (b - m) ** 2, 0) / Math.max(1, v.length - 1));
+    return { m, sd };
+  });
+  const tint = (d, i, v) => {
+    if (!heat || d.neutral || v === null || !colStats[i].sd) return '';
+    const z = ((v - colStats[i].m) / colStats[i].sd) * (d.hib === false ? -1 : 1);
+    if (z >= 1) return darkMode ? 'bg-green-500/25' : 'bg-green-200';
+    if (z >= 0.5) return darkMode ? 'bg-green-500/10' : 'bg-green-50';
+    if (z <= -1) return darkMode ? 'bg-red-500/25' : 'bg-red-200';
+    if (z <= -0.5) return darkMode ? 'bg-red-500/10' : 'bg-red-50';
+    return '';
+  };
+  const stick = `sticky left-0 z-10 ${theme.card}`, cellB = `border-b ${theme.border}`;
+  const gb = (i) => (i === 0 || defs[i - 1].group !== defs[i].group ? `border-l ${theme.border}` : '');
+  return (
+    <div className={`${theme.card} rounded-xl shadow overflow-x-auto`}>
+      <table className="text-xs sm:text-sm border-separate border-spacing-0 tabular-nums">
+        <thead>
+          <tr>
+            <th className={`${stick} ${cellB}`}></th>
+            {groups.map(g => <th key={g.name} colSpan={g.n} className={`px-2 pt-2 pb-1 text-[10px] uppercase tracking-wider font-bold text-left ${theme.textMuted} border-l ${theme.border} ${cellB}`}>{g.name}</th>)}
+          </tr>
+          <tr>
+            <th className={`${stick} ${cellB} text-left px-2 py-2 font-bold`}>Game</th>
+            {defs.map((d, i) => <th key={d.id} className={`px-2 py-2 ${cellB} ${gb(i)}`}><button onClick={() => onPick(d)} title={`${d.label} — tap for chart`} className="font-bold whitespace-nowrap text-orange-500 hover:underline underline-offset-2">{d.short}</button></th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r, gi) => {
+            const m = metas[gi];
+            return (
+              <tr key={m.key}>
+                <td className={`${stick} ${cellB} px-2 py-1.5 whitespace-nowrap`}>
+                  <button onClick={() => openGame(m.key)} className="text-left" title="Open this game">
+                    <div className="flex items-center gap-1.5">
+                      <span className={`w-5 text-[10px] ${theme.textMuted}`}>{m.idx}</span>
+                      <span className={`w-4 font-black ${m.result === 'W' ? 'text-green-500' : m.result === 'L' ? 'text-red-400' : ''}`}>{m.result}</span>
+                      <span className="max-w-[92px] sm:max-w-[150px] truncate font-semibold underline decoration-dotted underline-offset-2" title={m.title}>{m.title}</span>
+                    </div>
+                    <div className={`text-[10px] pl-6 ${theme.textMuted}`}>{m.sub}</div>
+                  </button>
+                </td>
+                {defs.map((d, i) => { const v = statValue(d, r, mode); return <td key={d.id} className={`px-2 py-1.5 text-center ${cellB} ${tint(d, i, v)} ${gb(i)}`}>{fmtStat(d, v, mode !== 'per100')}</td>; })}
+              </tr>
+            );
+          })}
+          {[['Season', season, 'bg-orange-600/15'], ...(last5 ? [['Last 5', last5, '']] : [])].map(([label, row, bg]) => (
+            <tr key={label} className="font-bold">
+              <td className={`${stick} px-2 py-2 whitespace-nowrap ${cellB}`}><div className={`rounded px-1 -mx-1 ${bg}`}>{label}{label === 'Season' ? ` (${row.gp})` : ''}</div><div className={`text-[10px] font-normal ${theme.textMuted}`}>{mode === 'per100' ? 'per 100 poss' : 'per game'}</div></td>
+              {defs.map((d, i) => <td key={d.id} className={`px-2 py-2 text-center ${cellB} ${bg} ${gb(i)}`}>{fmtStat(d, statValue(d, row, mode))}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+};
+
+const TrendsGrid = ({ defs, rows, season, mode, theme, darkMode, onPick, who = 'team' }) => {
+  const cards = defs.map(d => {
+    const values = rows.map(r => statValue(d, r, mode));
+    const tr = trend(values, d.hib !== false);
+    const l3 = values.slice(-3).filter(v => v !== null);
+    return { d, values, tr, avg: statValue(d, season, mode), l3: l3.length ? l3.reduce((a, b) => a + b, 0) / l3.length : null };
+  });
+  const up = cards.filter(c => !c.d.neutral && c.tr.dir > 0), down = cards.filter(c => !c.d.neutral && c.tr.dir < 0);
+  return (
+    <>
+      <Card theme={theme} title="Season so far" className="mb-3 text-sm">
+        {up.length > 0 && <p><span className="text-green-500 font-bold">▲ Improving:</span> {up.map(c => c.d.label).join(', ')}</p>}
+        {down.length > 0 && <p><span className="text-red-400 font-bold">▼ Declining:</span> {down.map(c => c.d.label).join(', ')}</p>}
+        {!up.length && !down.length && <p className={theme.textMuted}>No clear trends yet — everything is holding steady.</p>}
+        <p className={`text-xs mt-1 ${theme.textMuted}`}>A trend needs at least 4 games and a change larger than {who === 'player' ? 'her' : 'the'} usual game-to-game ups and downs.</p>
+      </Card>
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
+        {cards.map(c => (
+          <button key={c.d.id} onClick={() => onPick(c.d)} className={`${theme.card} rounded-xl shadow p-3 text-left hover:ring-2 hover:ring-orange-500/60`}>
+            <div className="flex items-start justify-between gap-1">
+              <div className="text-xs font-semibold leading-tight">{c.d.label}</div>
+              {!c.d.neutral && <TrendBadge tr={c.tr} small />}
+            </div>
+            <div className="flex items-baseline gap-1.5 mt-1">
+              <span className="text-xl font-black">{fmtStat(c.d, c.avg)}{c.avg !== null ? unit(c.d) : ''}</span>
+              <span className={`text-[11px] ${theme.textMuted}`}>season</span>
+            </div>
+            <Sparkline values={c.values} darkMode={darkMode} />
+            <div className={`text-[11px] ${theme.textMuted}`}>Last 3: <b className={theme.text}>{fmtStat(c.d, c.l3)}{c.l3 !== null ? unit(c.d) : ''}</b></div>
+          </button>
+        ))}
+      </div>
+    </>
+  );
+};
+
+// ---------- Shot analysis (Step 5) ----------
+// Zone map drawn once: each zone as runs of small rectangles, its outline, and a label spot
+const ZONE_MAP = (() => {
+  let cache = null;
+  return () => {
+    if (cache) return cache;
+    const N = 160, M = Math.round((N * COURT.H) / 50), cw = 50 / N, ch = COURT.H / M;
+    const grid = [];
+    for (let j = 0; j < M; j++) {
+      grid[j] = [];
+      for (let i = 0; i < N; i++) { const s = COURT.fromTap((i + 0.5) / N, (j + 0.5) / M); const l = s.x / 2, a = s.y / 2; grid[j][i] = ZG.zoneAt(l, a, ZG.beyondArc(l, a)); }
+    }
+    const runs = [], cent = {};
+    for (let j = 0; j < M; j++) {
+      let start = 0;
+      for (let i = 1; i <= N; i++) {
+        if (i === N || grid[j][i] !== grid[j][start]) { runs.push({ z: grid[j][start], x: start * cw, y: j * ch, w: (i - start) * cw + 0.03, h: ch + 0.03 }); start = i; }
+      }
+      for (let i = 0; i < N; i++) { const c = cent[grid[j][i]] = cent[grid[j][i]] || { x: 0, y: 0, n: 0 }; c.x += (i + 0.5) * cw; c.y += (j + 0.5) * ch; c.n++; }
+    }
+    let d = '';
+    for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) {
+      if (i < N - 1 && grid[j][i] !== grid[j][i + 1]) d += `M${((i + 1) * cw).toFixed(2)} ${(j * ch).toFixed(2)}v${ch.toFixed(3)}`;
+      if (j < M - 1 && grid[j][i] !== grid[j + 1][i]) d += `M${(i * cw).toFixed(2)} ${((j + 1) * ch).toFixed(2)}h${cw.toFixed(3)}`;
+    }
+    Object.keys(cent).forEach(k => { cent[k] = { x: cent[k].x / cent[k].n, y: cent[k].y / cent[k].n }; });
+    cache = { runs, cent, edges: d };
+    return cache;
+  };
+})();
+const zoneFill = (z, color = 'exp') => {
+  if (!z || z.a < 4) return { fill: '#6b7280', op: 0.3 };
+  if (color === 'pps') return { fill: '#7c3aed', op: 0.12 + 0.75 * Math.max(0, Math.min(1, (z.pps - 0.3) / 0.8)) };
+  if (Math.abs(z.diff) < 0.02) return { fill: '#ffffff', op: 0.75 };
+  const t = Math.max(-1, Math.min(1, z.diff / 0.12));
+  return { fill: t > 0 ? '#16a34a' : '#dc2626', op: 0.35 + 0.5 * Math.abs(t) };
+};
+const CourtMarkings = () => (
+  <>
+    <rect x="0.15" y="0.15" width="49.7" height={COURT.H + 1} fill="none" stroke="#fff" strokeWidth="0.4" />
+    {COURT.lines.map((l, i) => <polyline key={i} points={l.points} fill="none" stroke="#fff" strokeWidth={l.width || 0.3} />)}
+    <path d={COURT.ftDashed} fill="none" stroke="#fff" strokeWidth="0.3" strokeDasharray="0.8 0.6" />
+    <path d={COURT.ftSolid} fill="none" stroke="#fff" strokeWidth="0.3" />
+    <circle cx={COURT.rim.cx} cy={COURT.rim.cy} r={COURT.rim.r} fill="none" stroke="#fff" strokeWidth="0.3" />
+  </>
+);
+const ShotCourt = ({ shots, profile, view, color = 'exp' }) => {
+  const map = ZONE_MAP();
+  const byZone = Object.fromEntries(profile.zones.map(z => [z.id, z]));
+  const txt = { fill: '#fff', stroke: '#000', strokeWidth: 0.35, paintOrder: 'stroke', textAnchor: 'middle', fontWeight: 800 };
+  return (
+    <svg viewBox={COURT.viewBox} className="w-full h-auto rounded-lg" role="img" aria-label={view === 'zones' ? 'Shot zones compared with expected' : 'Shot chart'}>
+      <rect x="0" y="0" width="50" height={COURT.H} fill="#CD853F" />
+      {view === 'zones' && map.runs.map((r, i) => { const f = zoneFill(byZone[r.z], color); return <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} fill={f.fill} fillOpacity={f.op} />; })}
+      <path d={map.edges} stroke="#111" strokeOpacity={view === 'zones' ? 0.7 : 0.35} strokeWidth="0.2" fill="none" />
+      <CourtMarkings />
+      {view === 'dots' && shots.map((s, i) => {
+        const p = COURT.shotPos(s);
+        return s.made
+          ? <circle key={i} cx={p.sx} cy={p.sy} r="0.62" fill="#22c55e" stroke="#052e16" strokeWidth="0.15" />
+          : <g key={i} stroke="#ef4444" strokeWidth="0.32" strokeLinecap="round"><line x1={p.sx - 0.5} y1={p.sy - 0.5} x2={p.sx + 0.5} y2={p.sy + 0.5} /><line x1={p.sx - 0.5} y1={p.sy + 0.5} x2={p.sx + 0.5} y2={p.sy - 0.5} /></g>;
+      })}
+      {view === 'zones' && ZONES.map(zd => {
+        const z = byZone[zd.id], c = map.cent[zd.id];
+        if (!c) return null;
+        const corner = zd.id.endsWith('C3');
+        const cy = zd.id === 'T3' ? c.y + 1.5 : c.y;
+        if (corner || !z.a) return <text key={zd.id} x={c.x} y={cy} fontSize="1.25" {...txt} fillOpacity={z.a ? 1 : 0.7}>{z.m}/{z.a}</text>;
+        return (
+          <g key={zd.id}>
+            <text x={c.x} y={cy - 0.9} fontSize="2" {...txt}>{z.a ? pctTxt(z.pct) : '–'}</text>
+            <text x={c.x} y={cy + 0.9} fontSize="1.35" {...txt} fontWeight="600">{z.m}/{z.a}</text>
+            {z.a >= 4 && <text x={c.x} y={cy + 2.5} fontSize="1.25" {...txt} fontWeight="700">{color === 'pps' ? `${z.pps.toFixed(2)} pts` : `${signed(100 * z.diff, 0)} vs exp`}</text>}
+          </g>
+        );
+      })}
+    </svg>
+  );
+};
+
+const quarterOf = (s) => s.q;
+const ShotAnalysis = ({ A, theme, darkMode, fixedPlayer, fixedGame }) => {
+  const [player, setPlayer] = useState('all');
+  const [q, setQ] = useState('all');
+  const [result, setResult] = useState('all');
+  const [type, setType] = useState('all');
+  const [grade, setGrade] = useState('all');
+  const [games, setGames] = useState('all');
+  const [view, setView] = useState('zones');
+  const who = fixedPlayer || player;
+  // with only this team's shots on the device, the whole team always matches "expected", so show points per shot instead
+  const [colorPick, setColorPick] = useState(null);
+  const color = colorPick || (A.expected.selfOnly && who === 'all' ? 'pps' : 'exp');
+  const shotGames = A.gameLines.filter(g => g.hasShots);
+  const gameSet = fixedGame ? new Set([fixedGame]) : games === 'all' ? null : games === 'last5' ? new Set(shotGames.slice(-5).map(g => g.key)) : games === 'last3' ? new Set(shotGames.slice(-3).map(g => g.key)) : new Set([games]);
+  const base = A.shots.filter(s => (who === 'all' || s.pkey === who) && (!gameSet || gameSet.has(s.gameKey)) && (q === 'all' || String(quarterOf(s)) === q) && (type === 'all' || s.category === type) && (grade === 'all' || s.quality === grade));
+  const shots = base.filter(s => result === 'all' || (result === 'made' ? s.made : !s.made));
+  // FG% comparisons ignore the made/missed filter (a "made only" view would always be 100%)
+  const prof = shotProfile(base, A.expected);
+  const teamProf = shotProfile(A.shots, A.expected);
+  const roster = A.players.filter(p => A.shots.some(s => s.pkey === p.key));
+  const making = prof.all.a ? prof.all.pct - prof.xPct : null;
+  const aShare = prof.grades[0].share;
+  const types = PLAY_TYPES.map(t => ({ ...t, ...bucket(base.filter(s => s.category === t.id)) }));
+  const anyFilter = player !== 'all' || q !== 'all' || result !== 'all' || type !== 'all' || grade !== 'all' || games !== 'all';
+  const noShotGames = fixedGame ? 0 : A.gameLines.length - shotGames.length;
+  return (
+    <>
+      <Card theme={theme} className="mb-3">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+          {!fixedPlayer && <Select theme={theme} label="Player" value={player} onChange={setPlayer}><option value="all">Whole team</option>{roster.map(p => <option key={p.key} value={p.key}>#{p.number} {p.name}</option>)}</Select>}
+          {!fixedGame && <Select theme={theme} label="Games" value={games} onChange={setGames}><option value="all">All games</option><option value="last5">Last 5 games</option><option value="last3">Last 3 games</option>{shotGames.map((g, i) => <option key={g.key} value={g.key}>{fmtDate(g.date)} vs {g.opp}</option>)}</Select>}
+          <Select theme={theme} label="Quarter" value={q} onChange={setQ}><option value="all">All</option>{[1, 2, 3, 4].map(n => <option key={n} value={n}>Q{n}</option>)}<option value="OT">Overtime</option></Select>
+          <Select theme={theme} label="Play type" value={type} onChange={setType}><option value="all">All</option>{PLAY_TYPES.map(t => <option key={t.id} value={t.id}>{t.label}</option>)}</Select>
+          <Select theme={theme} label="Grade" value={grade} onChange={setGrade}><option value="all">All</option>{GRADES.map(g => <option key={g} value={g}>{g}-grade</option>)}</Select>
+          <Select theme={theme} label="Result" value={result} onChange={setResult}><option value="all">Made + missed</option><option value="made">Made only</option><option value="missed">Missed only</option></Select>
+        </div>
+        {anyFilter && <button onClick={() => { setPlayer('all'); setQ('all'); setResult('all'); setType('all'); setGrade('all'); setGames('all'); }} className="mt-2 text-xs font-semibold text-orange-500">Clear filters</button>}
+      </Card>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-2 mb-3">
+        <Tile theme={theme} label="Shots" value={`${prof.all.m}/${prof.all.a}`} sub={`${pctTxt(prof.all.pct)} FG · ${prof.all.pps === null ? '–' : prof.all.pps.toFixed(2)} pts per shot`} />
+        <Tile theme={theme} label="Shot making" value={making === null ? '–' : `${signed(100 * making, 0)}%`} tone={making === null ? '' : making > 0.01 ? 'good' : making < -0.01 ? 'bad' : ''} sub={`${pctTxt(prof.all.pct)} actual vs ${pctTxt(prof.xPct)} expected`} />
+        <Tile theme={theme} label="Points vs expected" value={prof.all.a ? signed(prof.ptsVsExp, 1) : '–'} tone={prof.ptsVsExp > 1 ? 'good' : prof.ptsVsExp < -1 ? 'bad' : ''} sub={`${prof.all.pts} scored vs ${prof.xPts.toFixed(1)} expected`} />
+        <Tile theme={theme} label="Shot selection" value={pctTxt(aShare)} sub={`A-grade shots${who !== 'all' ? ` · team ${pctTxt(teamProf.grades[0].share)}` : ''}`} />
+      </div>
+      <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-3">
+        <Card theme={theme} title={view === 'dots' ? 'Every shot' : color === 'pps' ? 'Points per shot by zone' : 'Zones vs expected'} right={<Segmented theme={theme} value={view} onChange={setView} options={[['zones', 'Zones'], ['dots', 'Dots']]} />}>
+          <ShotCourt shots={shots} profile={prof} view={view} color={color} />
+          {view === 'zones' ? (
+            <div className={`mt-2 text-xs ${theme.textMuted}`}>
+              <div className="flex items-center gap-2 mb-1.5"><span className="font-semibold">Colour by</span><Segmented theme={theme} value={color} onChange={setColorPick} options={[['exp', 'vs expected'], ['pps', 'Points per shot']]} /></div>
+              {color === 'exp'
+                ? <div className="flex items-center gap-2"><span>Colder</span><span className="flex-1 h-2.5 rounded" style={{ background: 'linear-gradient(90deg,#dc2626,#f3b0b0,#ffffff,#a7dcb7,#16a34a)' }} /><span>Hotter than expected</span></div>
+                : <div className="flex items-center gap-2"><span>0.3</span><span className="flex-1 h-2.5 rounded" style={{ background: 'linear-gradient(90deg,rgba(124,58,237,.12),rgba(124,58,237,.87))' }} /><span>1.1+ points per shot</span></div>}
+              <p className="mt-1">{color === 'exp' ? 'Each zone shows FG%, makes/attempts and the gap to expected.' : 'Darker = more points per shot (the small number in each zone): the zones that pay off best.'} Faded grey = fewer than 4 shots.</p>
+              {color === 'exp' && A.expected.selfOnly && who === 'all' && <p className="mt-1 text-amber-500">Expected is currently built from this team's own shots, so the whole team sits near expected. Import other teams' games to compare against a wider baseline.</p>}
+            </div>
+          ) : <p className={`mt-2 text-xs ${theme.textMuted}`}><span className="text-green-500 font-bold">●</span> made · <span className="text-red-400 font-bold">✕</span> missed · {shots.length} shots shown</p>}
+          {noShotGames > 0 && <p className={`mt-1 text-xs ${theme.textMuted}`}>{noShotGames} game{noShotGames === 1 ? '' : 's'} without a shot chart {noShotGames === 1 ? 'is' : 'are'} not included.</p>}
+        </Card>
+        <div className="space-y-3 min-w-0">
+          <Card theme={theme} title="By zone">
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs sm:text-sm tabular-nums">
+                <thead><tr className={theme.textMuted}><th className="text-left font-semibold py-1">Zone</th><th className="font-semibold">FG</th><th className="font-semibold">FG%</th><th className="font-semibold">Exp</th><th className="font-semibold">+/-</th><th className="font-semibold">Share</th><th className="font-semibold">Pts/shot</th></tr></thead>
+                <tbody>
+                  {['Key', 'Mid', '3PT'].map(grp => (
+                    <React.Fragment key={grp}>
+                      <tr><td colSpan="7" className={`pt-2 text-[10px] uppercase tracking-wider font-bold ${theme.textMuted}`}>{grp === 'Key' ? 'In the key' : grp === 'Mid' ? 'Mid-range' : 'Three-point'}</td></tr>
+                      {prof.zones.filter(z => z.group === grp).map(z => (
+                        <tr key={z.id} className={`border-t ${theme.border}`}>
+                          <td className="py-1 whitespace-nowrap">{z.label}</td>
+                          <td className="text-center">{z.m}/{z.a}</td>
+                          <td className="text-center">{z.a ? pctTxt(z.pct) : '–'}</td>
+                          <td className={`text-center ${theme.textMuted}`}>{pctTxt(z.exp)}</td>
+                          <td className={`text-center font-bold ${z.a >= 4 ? toneOf(z.diff, 0.02) : theme.textMuted}`}>{z.a ? signed(100 * z.diff, 0) : '–'}</td>
+                          <td className="text-center">{pctTxt(prof.all.a ? z.a / prof.all.a : null)}</td>
+                          <td className="text-center">{z.pps === null ? '–' : z.pps.toFixed(2)}</td>
+                        </tr>
+                      ))}
+                    </React.Fragment>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+          <Card theme={theme} title="By shot grade">
+            <div className="grid grid-cols-3 gap-2">
+              {prof.grades.map(g => (
+                <div key={g.grade} className={`rounded-lg p-2 ${theme.inset}`}>
+                  <div className="text-lg font-black leading-tight">{g.grade}<span className={`ml-1 text-xs font-normal ${theme.textMuted}`}>{pctTxt(g.share)} of shots</span></div>
+                  <div className="text-sm"><b>{g.m}/{g.a}</b> <span className="whitespace-nowrap">{g.a ? pctTxt(g.pct) : '–'}</span></div>
+                  <div className={`text-xs ${theme.textMuted}`}>exp {pctTxt(g.exp)} <b className={g.a >= 4 ? toneOf(g.diff, 0.02) : ''}>{g.a ? signed(100 * g.diff, 0) : ''}</b></div>
+                </div>
+              ))}
+            </div>
+            <p className={`text-xs mt-2 ${theme.textMuted}`}>Grades are the A/B/C shot quality tapped in Naffle Stats. More A-grade shots = better shot selection; beating "exp" = better shot making.</p>
+          </Card>
+          <Card theme={theme} title="By play type">
+            <div className="grid grid-cols-3 gap-2">
+              {types.map(t => <div key={t.id} className={`rounded-lg p-2 ${theme.inset}`}><div className="text-xs font-bold">{t.label}</div><div className="text-sm"><b>{t.m}/{t.a}</b> <span className="whitespace-nowrap">{t.a ? pctTxt(t.pct) : '–'}</span></div><div className={`text-xs ${theme.textMuted}`}>{t.pps === null ? '–' : t.pps.toFixed(2)} pts/shot · {pctTxt(prof.all.a ? t.a / prof.all.a : null)} of shots</div></div>)}
+            </div>
+          </Card>
+        </div>
+      </div>
+      <p className={`text-xs mt-3 ${theme.textMuted}`}>Expected FG% comes from every charted shot on this device ({A.expected.n} shots, all teams), steadied with typical youth values so small samples can't set the bar. It sharpens as you import more games.</p>
+    </>
+  );
+};
+
+// ---------- Lineups (Step 6) ----------
+const nameMap = (A) => Object.fromEntries(A.players.map(p => [p.key, { name: p.name, number: p.number }]));
+const LineupRow = ({ x, names, theme, focusKey, rank }) => (
+  <div className={`py-2 border-t ${theme.border} first:border-t-0`}>
+    <div className="flex items-start gap-2">
+      {rank !== undefined && <span className={`w-5 text-xs font-bold pt-0.5 ${theme.textMuted}`}>{rank}</span>}
+      <div className="flex-1 min-w-0">
+        <div className="flex flex-wrap gap-1">
+          {x.members.map(k => <span key={k} className={`text-xs px-1.5 py-0.5 rounded font-semibold ${k === focusKey ? 'bg-orange-600 text-white' : theme.inset}`}>{names[k] ? `#${names[k].number} ${names[k].name}` : k}</span>)}
+        </div>
+        <div className={`text-xs mt-1 ${theme.textMuted}`}>{x.poss} poss · {x.games} game{x.games === 1 ? '' : 's'} · ORtg {x.ortg === null ? '–' : x.ortg.toFixed(0)} · DRtg {x.drtg === null ? '–' : x.drtg.toFixed(0)} · {x.margin > 0 ? '+' : ''}{x.margin} pts</div>
+      </div>
+      <div className={`text-right font-black ${toneOf(x.net, 0.5)}`}>{signed(x.net, 1)}<div className={`text-[10px] font-normal ${theme.textMuted}`}>net</div></div>
+    </div>
+  </div>
+);
+const MIN_FIVES = [10, 20, 30, 50], MIN_PAIRS = [30, 60, 100, 150];
+const LineupsView = ({ A, theme, focusKey }) => {
+  const [minF, setMinF] = useState(30);
+  const [minP, setMinP] = useState(60);
+  const [fiveView, setFiveView] = useState('best');
+  const names = nameMap(A);
+  const has = (x) => !focusKey || x.members.includes(focusKey);
+  const fives = A.lineups.fives.filter(has), pairs = A.lineups.pairs.filter(has);
+  const fq = fives.filter(f => f.poss >= minF && f.net !== null), pq = pairs.filter(p => p.poss >= minP && p.net !== null);
+  const fiveList = fiveView === 'used' ? [...fives].sort((a, b) => b.poss - a.poss).slice(0, 8) : [...fq].sort((a, b) => (fiveView === 'best' ? b.net - a.net : a.net - b.net)).slice(0, 8);
+  const pBest = [...pq].sort((a, b) => b.net - a.net).slice(0, 6), pWorst = [...pq].sort((a, b) => a.net - b.net).filter(p => !pBest.includes(p)).slice(0, 6);
+  const oo = focusKey ? [] : A.players.map(p => ({ p, ...onOff(A.gameLines, p.key) })).filter(r => r.on.poss > 0).sort((a, b) => (b.diff ?? -999) - (a.diff ?? -999));
+  const minSel = (val, set, opts) => <select value={val} onChange={e => set(Number(e.target.value))} className={`p-1.5 rounded-lg border text-xs ${theme.input}`}>{opts.map(o => <option key={o} value={o}>{o}+ poss</option>)}</select>;
+  return (
+    <div className="grid lg:grid-cols-2 gap-3">
+      <Card theme={theme} title={focusKey ? 'Her 5-player lineups' : '5-player lineups'} right={fiveView !== 'used' && minSel(minF, setMinF, MIN_FIVES)} className="lg:row-span-2">
+        <Segmented theme={theme} value={fiveView} onChange={setFiveView} options={[['best', 'Best'], ['worst', 'Worst'], ['used', 'Most used']]} />
+        <div className="mt-2">
+          {fiveList.length ? fiveList.map((x, i) => <LineupRow key={x.key} x={x} names={names} theme={theme} focusKey={focusKey} rank={i + 1} />) : <p className={`text-sm py-3 ${theme.textMuted}`}>No lineup has played {minF}+ possessions together yet. Try a lower minimum.</p>}
+        </div>
+        <p className={`text-xs mt-2 ${theme.textMuted}`}>Net = points scored minus allowed per 100 possessions with those five on court. Small samples swing wildly, so raise the minimum to see lineups you can trust.</p>
+      </Card>
+      <Card theme={theme} title={focusKey ? 'Her best partners' : 'Best 2-player pairs'} right={minSel(minP, setMinP, MIN_PAIRS)}>
+        {pBest.length ? pBest.map((x, i) => <LineupRow key={x.key} x={x} names={names} theme={theme} focusKey={focusKey} rank={i + 1} />) : <p className={`text-sm py-3 ${theme.textMuted}`}>No pairs with {minP}+ possessions yet.</p>}
+      </Card>
+      <Card theme={theme} title={focusKey ? 'Her toughest partnerships' : 'Worst 2-player pairs'}>
+        {pWorst.length ? pWorst.map((x, i) => <LineupRow key={x.key} x={x} names={names} theme={theme} focusKey={focusKey} rank={i + 1} />) : <p className={`text-sm py-3 ${theme.textMuted}`}>Not enough pairs yet.</p>}
+        <p className={`text-xs mt-2 ${theme.textMuted}`}>Pairs count every possession two players shared the court, whoever the other three were.</p>
+      </Card>
+      {!focusKey && (
+        <Card theme={theme} title="On / off court" className="lg:col-span-2">
+          <div className="overflow-x-auto">
+            <table className="w-full text-xs sm:text-sm tabular-nums">
+              <thead><tr className={theme.textMuted}><th className="text-left font-semibold py-1">Player</th><th className="font-semibold">Poss on</th><th className="font-semibold">Net on</th><th className="font-semibold">Net off</th><th className="font-semibold">Difference</th></tr></thead>
+              <tbody>{oo.map(r => (
+                <tr key={r.p.key} className={`border-t ${theme.border}`}>
+                  <td className="py-1.5 whitespace-nowrap">#{r.p.number} {r.p.name}</td>
+                  <td className="text-center">{r.on.poss}</td>
+                  <td className={`text-center ${toneOf(r.on.net, 0.5)}`}>{signed(r.on.net)}</td>
+                  <td className={`text-center ${toneOf(r.off.net, 0.5)}`}>{r.off.poss >= 20 ? signed(r.off.net) : '–'}</td>
+                  <td className={`text-center font-bold ${toneOf(r.diff, 0.5)}`}>{r.off.poss >= 20 ? signed(r.diff) : '–'}</td>
+                </tr>
+              ))}</tbody>
+            </table>
+          </div>
+          <p className={`text-xs mt-2 ${theme.textMuted}`}>How the team does per 100 possessions with each player on the court vs on the bench, in the games she played. A big positive difference often points to a quiet difference-maker. "–" = under 20 possessions off court.</p>
+        </Card>
+      )}
+    </div>
+  );
+};
+
+const GameOpenCtx = React.createContext(() => {});
+const SubsetBanner = ({ subset, theme }) => subset ? (
+  <div className="mb-3 rounded-xl p-3 bg-teal-700 text-white text-sm flex flex-wrap items-center justify-between gap-2">
+    <span>Showing <b>{subset.count}</b> game{subset.count === 1 ? '' : 's'} vs <b>"{subset.label}"</b> only</span>
+    <button onClick={subset.onClear} className="bg-white/20 hover:bg-white/30 rounded-lg px-3 py-1 font-semibold">Show all games</button>
+  </div>
+) : null;
+// ---------- Team strengths & focus areas ----------
+const quarterKey = (g, period) => { const perQ = Math.max(1, (g.numPeriods || 4) / 4); return period > (g.numPeriods || 4) ? 'OT' : `Q${Math.ceil(period / perQ)}`; };
+const quarterSplits = (gameLines) => {
+  const q = {};
+  gameLines.forEach(gl => {
+    const g = gl.game;
+    const ps = new Set([...Object.keys(g.opponent.periodStats || {}), ...g.players.flatMap(p => Object.keys(p.periodStats || {}))]);
+    ps.forEach(pn => {
+      const n = Number(pn), k = quarterKey(g, n);
+      const us = derive([...g.players, ...(g.team ? [g.team] : [])].reduce((acc, p) => addInto(acc, (p.periodStats || {})[n] || {}), {})).pts;
+      const them = derive((g.opponent.periodStats || {})[n] || {}).pts;
+      const x = q[k] = q[k] || { k, us: 0, them: 0, games: new Set() };
+      x.us += us; x.them += them; x.games.add(gl.key);
+    });
+  });
+  return ['Q1', 'Q2', 'Q3', 'Q4', 'OT'].filter(k => q[k]).map(k => ({ ...q[k], games: q[k].games.size, diff: q[k].us - q[k].them }));
+};
+const teamInsights = (A) => {
+  const strengths = [], focus = [];
+  const S = A.season, O = S.opp;
+  if (!S.gp) return { strengths, focus };
+  const add = (good, title, detail, w) => (good ? strengths : focus).push({ title, detail, w });
+  const d1 = S.efgPct - O.efgPct;
+  if (Math.abs(d1) >= 0.03) add(d1 > 0, 'Shooting efficiency', `eFG% ${pctTxt(S.efgPct)} vs ${pctTxt(O.efgPct)} for opponents`, 1.3);
+  const oppTov = S.defPoss ? (100 * O.to) / S.defPoss : null;
+  if (oppTov !== null && Math.abs(S.tovPct - oppTov) >= 3) add(S.tovPct < oppTov, 'Turnovers', `${S.tovPct.toFixed(0)}% of our possessions end in a turnover vs ${oppTov.toFixed(0)}% of opponents'`, 1.3);
+  else if (S.tovPct >= 25) add(false, 'Turnovers', `${S.tovPct.toFixed(0)}% of possessions end in a turnover — about ${(S.to / S.gp).toFixed(0)} a game`, 1.1);
+  const oppOreb = 1 - S.drebPct;
+  if (Math.abs(S.orebPct - oppOreb) >= 0.05) add(S.orebPct > oppOreb, 'Offensive rebounding', `We get back ${pctTxt(S.orebPct)} of our misses; opponents get ${pctTxt(oppOreb)} of theirs`, 1.1);
+  if (S.drebPct <= 0.5) add(false, 'Defensive rebounding', `Only ${pctTxt(S.drebPct)} of opponent misses rebounded — box out`, 1);
+  const oFtr = O.fga ? O.fta / O.fga : null;
+  if (oFtr !== null && S.ftRate !== null && Math.abs(S.ftRate - oFtr) >= 0.08) add(S.ftRate > oFtr, 'Getting to the line', `${(S.fta / S.gp).toFixed(1)} free throws a game vs ${(O.fta / S.gp).toFixed(1)} for opponents`, 0.8);
+  if (S.fta >= 20 && (S.ftPct >= 0.65 || S.ftPct <= 0.45)) add(S.ftPct >= 0.65, 'Free throws', `${S.ftm}/${S.fta} (${pctTxt(S.ftPct)})`, 0.8);
+  if (S.astPct !== null && (S.astPct >= 0.55 || S.astPct <= 0.35)) add(S.astPct >= 0.55, 'Ball movement', `${pctTxt(S.astPct)} of baskets come from an assist`, 0.8);
+  if (A.shots.length >= 40) {
+    const pr = shotProfile(A.shots, A.expected);
+    const aS = pr.grades[0].share;
+    if (aS >= 0.6 || aS <= 0.45) add(aS >= 0.6, 'Shot selection', `${pctTxt(aS)} of shots are A-grade`, 0.9);
+    const tr = bucket(A.shots.filter(s => s.category === 'Transition')), hc = bucket(A.shots.filter(s => s.category === 'HalfCourt'));
+    if (tr.a >= 15 && hc.a >= 15 && tr.pps - hc.pps >= 0.1) add(true, 'Transition offence', `${tr.pps.toFixed(2)} points per shot in transition vs ${hc.pps.toFixed(2)} in the half court — push the pace`, 1);
+    if (tr.a >= 15 && hc.a >= 15 && hc.pps < 0.6) add(false, 'Half-court offence', `${hc.pps.toFixed(2)} points per shot against a set defence (${pctTxt(hc.pct)} FG)`, 0.9);
+    const zs = pr.zones.filter(z => z.a >= 8 && z.a / pr.all.a >= 0.05);
+    const best = [...zs].sort((a, b) => b.pps - a.pps)[0], worst = [...zs].sort((a, b) => a.pps - b.pps)[0];
+    if (best && best.pps >= 0.8) add(true, `Best spot: ${best.label}`, `${best.m}/${best.a} · ${best.pps.toFixed(2)} points per shot`, 0.7);
+    if (worst && worst.pps <= 0.45) add(false, `Low-value shots: ${worst.label}`, `${pctTxt(worst.a / pr.all.a)} of our shots, only ${worst.pps.toFixed(2)} points per shot`, 0.8);
+  }
+  const qs = quarterSplits(A.gameLines).filter(q => q.k !== 'OT');
+  if (qs.length >= 4) {
+    const b = [...qs].sort((a, c) => c.diff - a.diff)[0], w = [...qs].sort((a, c) => a.diff - c.diff)[0];
+    if (b.diff > 0) add(true, `Strongest quarter: ${b.k}`, `Outscore opponents ${b.us}–${b.them} in ${b.k}s (${b.diff > 0 ? '+' : ''}${b.diff})`, 0.7);
+    if (w.diff < 0) add(false, `Weakest quarter: ${w.k}`, `Outscored ${w.us}–${w.them} in ${w.k}s (${w.diff})`, 0.9);
+  }
+  const rows = A.gameLines.map(gameRow);
+  TREND_KEYS.map(k => TEAM_STATS.find(d => d.id === k)).filter(d => !d.neutral).forEach(d => {
+    const t = trend(rows.map(r => statValue(d, r, 'game')), d.hib !== false);
+    if (t.dir) add(t.dir > 0, `${d.label} ${t.dir > 0 ? 'improving' : 'slipping'}`, t.dir > 0 ? 'Clear improvement over the season' : 'Worse in recent games than earlier', 0.5);
+  });
+  const top = (l) => l.sort((a, b) => b.w - a.w).slice(0, 5);
+  return { strengths: top(strengths), focus: top(focus) };
+};
+
+const InsightCards = ({ ins, theme, emptyGood, emptyFocus }) => (
+  <>
+    <Card theme={theme} title="Strengths">
+      {ins.strengths.length ? <ul className="space-y-2">{ins.strengths.map(x => <li key={x.title} className="flex gap-2"><span className="text-green-500 font-black">▲</span><div><div className="font-semibold text-sm">{x.title}</div><div className={`text-xs ${theme.textMuted}`}>{x.detail}</div></div></li>)}</ul> : <p className={`text-sm ${theme.textMuted}`}>{emptyGood}</p>}
+    </Card>
+    <Card theme={theme} title="Focus areas">
+      {ins.focus.length ? <ul className="space-y-2">{ins.focus.map(x => <li key={x.title} className="flex gap-2"><span className="text-amber-500 font-black">●</span><div><div className="font-semibold text-sm">{x.title}</div><div className={`text-xs ${theme.textMuted}`}>{x.detail}</div></div></li>)}</ul> : <p className={`text-sm ${theme.textMuted}`}>{emptyFocus}</p>}
+    </Card>
+  </>
+);
+
+// Scouting summary of the opponent(s) in a filtered set of games
+const OpponentScouting = ({ A, theme, label }) => {
+  const S = A.season, O = S.opp, gp = S.gp;
+  const sumOpp = (k) => { const l = A.gameLines.filter(g => g.team[k] !== null && g.team[k] !== undefined); return l.length ? (l.reduce((t, g) => t + g.team[k], 0) / l.length).toFixed(1) : '–'; };
+  const items = [
+    ['Points', (O.pts / gp).toFixed(1)], ['FG%', pctTxt(O.fgPct)], ['3-pointers', `${(O.fg3m / gp).toFixed(1)}/${(O.fg3a / gp).toFixed(1)} (${pctTxt(O.fg3Pct)})`],
+    ['Free throws', `${(O.ftm / gp).toFixed(1)}/${(O.fta / gp).toFixed(1)}`], ['Turnovers', (O.to / gp).toFixed(1)], ['Off. rebounds', (O.oreb / gp).toFixed(1)],
+    ['Transition pts', sumOpp('oppTransPts')], ['2nd chance pts', sumOpp('oppSecPts')], ['Fouls', (O.pf / gp).toFixed(1)],
+  ];
+  return (
+    <Card theme={theme} title={`Opponent scouting: ${label}`} className="lg:col-span-2">
+      <p className={`text-xs mb-2 ${theme.textMuted}`}>Their numbers per game against us · we went {S.w}–{S.l} in these {gp} game{gp === 1 ? '' : 's'}.</p>
+      <div className="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2">
+        {items.map(([l, v]) => <div key={l} className={`rounded-lg p-2 ${theme.inset}`}><div className="text-base font-black">{v}</div><div className={`text-[11px] ${theme.textMuted}`}>{l}</div></div>)}
+      </div>
+    </Card>
+  );
+};
+
+// ---------- Single game view: box score, summary, rotations, game log, shots ----------
+const periodLabel = (n, numPeriods) => {
+  const reg = numPeriods || 4;
+  if (n > reg) return `OT${n - reg}`;
+  if (numPeriods === 2) return n === 1 ? '1st Half' : '2nd Half';
+  if (numPeriods === 4) return `Q${n}`;
+  return `P${n}`;
+};
+// running score, lead changes and largest leads from the log (oldest first)
+const gameFlow = (g) => {
+  const log = [...(g.gameLog || [])].sort((a, b) => (a.time || 0) - (b.time || 0));
+  let us = 0, them = 0, leadChanges = 0, ties = 0, last = 0, bigUs = 0, bigThem = 0;
+  const entries = log.map(e => {
+    const v = e.statType === '2ptMade' ? 2 : e.statType === '3ptMade' ? 3 : e.statType === 'FTMade' ? 1 : 0;
+    if (v) {
+      if (e.playerIndex === 'opponent') them += v; else us += v;
+      const lead = Math.sign(us - them);
+      if (lead !== 0 && last !== 0 && lead !== last) leadChanges++;
+      if (lead === 0) ties++;
+      if (lead !== 0) last = lead;
+      bigUs = Math.max(bigUs, us - them); bigThem = Math.max(bigThem, them - us);
+    }
+    return { ...e, pts: v, us, them };
+  });
+  return { entries, leadChanges, ties, bigUs, bigThem };
+};
+
+const GameView = ({ gl, A, team, theme, darkMode, onClose }) => {
+  const [tab, setTab] = useState('box');
+  const [period, setPeriod] = useState('all');
+  const [logFilter, setLogFilter] = useState('all');
+  const [logPlayer, setLogPlayer] = useState('all');
+  const g = gl.game;
+  useEffect(() => { const prev = document.body.style.overflow; document.body.style.overflow = 'hidden'; return () => { document.body.style.overflow = prev; }; }, []);
+  const periods = Array.from({ length: g.maxPeriod || g.numPeriods || 4 }, (_, i) => i + 1);
+  const statsFor = (ent) => (period === 'all' ? ent.stats || {} : (ent.periodStats || {})[period] || {});
+  const teamEnts = [...g.players, ...(g.team ? [g.team] : [])];
+  const T = derive(teamEnts.reduce((acc, p) => addInto(acc, statsFor(p)), {})), O = derive(statsFor(g.opponent));
+  const flow = gameFlow(g);
+  const pp = (n) => derive(teamEnts.reduce((acc, p) => addInto(acc, (p.periodStats || {})[n] || {}), {})).pts;
+  const op = (n) => derive((g.opponent.periodStats || {})[n] || {}).pts;
+  const names = nameMap(A);
+  const line = (c) => `${c.fgm}-${c.fga}`;
+  const cellB = `border-b ${theme.border}`;
+  const stick = `sticky left-0 z-10 ${theme.card}`;
+
+  const box = (
+    <>
+      <div className="flex flex-wrap gap-1.5 mb-2">
+        {[['all', 'Full game'], ...periods.map(n => [String(n), periodLabel(n, g.numPeriods)])].map(([v, l]) => <button key={v} onClick={() => setPeriod(v)} className={`px-2.5 py-1 rounded-md text-xs font-semibold ${period === v ? 'bg-orange-600 text-white' : theme.subtle}`}>{l}</button>)}
+      </div>
+      <div className={`${theme.card} rounded-xl shadow overflow-x-auto`}>
+        <table className="text-xs sm:text-sm border-separate border-spacing-0 tabular-nums w-full">
+          <thead><tr className={theme.textMuted}>
+            {['Player', 'PTS', 'FG', '3PT', 'FT', 'OREB', 'DREB', 'REB', 'AST', 'STL', 'BLK', 'TO', 'PF', ...(period === 'all' ? ['+/-', 'Poss', 'USG%', 'On Net'] : [])].map((h, i) => <th key={h} className={`px-2 py-2 font-bold ${cellB} ${i === 0 ? `${stick} text-left` : ''}`}>{h}</th>)}
+          </tr></thead>
+          <tbody>
+            {g.players.map((p, i) => {
+              const c = derive(statsFor(p)), pl = gl.players[playerKey(team, p.name)];
+              if (period === 'all' && pl && !pl.played) return null;
+              const onNet = pl ? onNetOf(pl.onOff, pl.onDef, pl.onPts, pl.onOpp) : null;
+              return (
+                <tr key={i}>
+                  <td className={`${stick} px-2 py-1.5 whitespace-nowrap ${cellB}`}><span className={`inline-block w-7 text-xs ${theme.textMuted}`}>#{p.number}</span><span className="font-semibold">{names[playerKey(team, p.name)] ? names[playerKey(team, p.name)].name : p.name}</span></td>
+                  {[c.pts, line(c), `${c.fg3m}-${c.fg3a}`, `${c.ftm}-${c.fta}`, c.oreb, c.dreb, c.reb, c.ast, c.stl, c.blk, c.to, c.pf].map((v, k) => <td key={k} className={`px-2 py-1.5 text-center whitespace-nowrap ${cellB} ${k === 0 ? 'font-bold' : ''}`}>{v}</td>)}
+                  {period === 'all' && <>
+                    <td className={`px-2 py-1.5 text-center ${cellB} ${toneOf(pl && pl.pm)}`}>{pl ? (pl.pm > 0 ? `+${pl.pm}` : pl.pm) : ''}</td>
+                    <td className={`px-2 py-1.5 text-center ${cellB}`}>{pl ? pl.poss : ''}</td>
+                    <td className={`px-2 py-1.5 text-center ${cellB}`}>{pl && pl.usg !== null ? pl.usg.toFixed(0) : '–'}</td>
+                    <td className={`px-2 py-1.5 text-center ${cellB} ${toneOf(onNet, 0.5)}`}>{signed(onNet, 0)}</td>
+                  </>}
+                </tr>
+              );
+            })}
+            {[[team.name || g.teamName, T, 'bg-orange-600/15'], [g.opponentName, O, '']].map(([n, c, bg]) => (
+              <tr key={n} className="font-bold">
+                <td className={`${stick} px-2 py-2 whitespace-nowrap ${cellB}`}><div className={`rounded px-1 -mx-1 truncate max-w-[150px] ${bg}`}>{n}</div></td>
+                {[c.pts, line(c), `${c.fg3m}-${c.fg3a}`, `${c.ftm}-${c.fta}`, c.oreb, c.dreb, c.reb, c.ast, c.stl, c.blk, c.to, c.pf].map((v, k) => <td key={k} className={`px-2 py-2 text-center whitespace-nowrap ${cellB} ${bg}`}>{v}</td>)}
+                {period === 'all' && <td colSpan="4" className={`${cellB} ${bg}`}></td>}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={`text-xs mt-2 ${theme.textMuted}`}>Shooting shown as made-attempted. Poss = possessions on court (ours + theirs). On Net = team points per 100 possessions scored minus allowed while she played.</p>
+    </>
+  );
+
+  const rT = rates(T), rO = rates(O);
+  const sumRows = [
+    ['Points', T.pts, O.pts], ['Field goals', `${T.fgm}/${T.fga} (${pctTxt(rT.fgPct)})`, `${O.fgm}/${O.fga} (${pctTxt(rO.fgPct)})`],
+    ['3-pointers', `${T.fg3m}/${T.fg3a} (${pctTxt(rT.fg3Pct)})`, `${O.fg3m}/${O.fg3a} (${pctTxt(rO.fg3Pct)})`],
+    ['Free throws', `${T.ftm}/${T.fta} (${pctTxt(rT.ftPct)})`, `${O.ftm}/${O.fta} (${pctTxt(rO.ftPct)})`],
+    ['Effective FG %', pctTxt(rT.efgPct), pctTxt(rO.efgPct)],
+    ['Offensive rebounds', T.oreb, O.oreb], ['Defensive rebounds', T.dreb, O.dreb], ['Total rebounds', T.reb, O.reb],
+    ['Assists', T.ast, O.ast], ['Steals', T.stl, O.stl], ['Blocks', T.blk, O.blk],
+    ['Turnovers (live / dead)', `${T.to} (${T.liveTo} / ${T.deadTo})`, `${O.to} (${O.liveTo} / ${O.deadTo})`], ['Fouls', T.pf, O.pf],
+    ...(period === 'all' ? [
+      ['Transition points', gl.team.transPts ?? '–', gl.team.oppTransPts ?? '–'], ['Half-court points', gl.team.halfPts ?? '–', gl.team.oppHalfPts ?? '–'], ['2nd chance points', gl.team.secPts ?? '–', gl.team.oppSecPts ?? '–'],
+      ['Largest lead', flow.bigUs, flow.bigThem], ['Lead changes', flow.leadChanges, flow.leadChanges], ['Times tied', flow.ties, flow.ties],
+      ['Possessions', gl.team.offPoss, gl.team.defPoss],
+      ['Offensive rating', gl.team.ortg === null ? '–' : gl.team.ortg.toFixed(1), gl.team.drtg === null ? '–' : gl.team.drtg.toFixed(1)],
+      ['Net rating', signed(gl.team.net), signed(gl.team.net === null ? null : -gl.team.net)],
+    ] : []),
+  ];
+  const summary = (
+    <>
+      <div className="flex flex-wrap gap-1.5 mb-2">
+        {[['all', 'Full game'], ...periods.map(n => [String(n), periodLabel(n, g.numPeriods)])].map(([v, l]) => <button key={v} onClick={() => setPeriod(v)} className={`px-2.5 py-1 rounded-md text-xs font-semibold ${period === v ? 'bg-orange-600 text-white' : theme.subtle}`}>{l}</button>)}
+      </div>
+      <Card theme={theme}>
+        <table className="w-full text-sm tabular-nums">
+          <thead><tr className={theme.textMuted}><th className="text-left font-semibold py-1"></th><th className="font-bold text-orange-500 truncate max-w-[110px]">{team.name || g.teamName}</th><th className="font-bold truncate max-w-[110px]">{g.opponentName}</th></tr></thead>
+          <tbody>{sumRows.map(([l, a, b]) => <tr key={l} className={`border-t ${theme.border}`}><td className="py-1.5">{l}</td><td className="text-center font-semibold">{a}</td><td className="text-center">{b}</td></tr>)}</tbody>
+        </table>
+      </Card>
+    </>
+  );
+
+  const stints = [...(g.rotations || [])].map(r => {
+    const keys = (r.players || []).map(i => g.players[i] && playerKey(team, g.players[i].name)).filter(Boolean);
+    return { keys, op: n0(r.offPoss), dp: n0(r.defPoss), pts: n0(r.offPoints), opp: n0(r.defPoints), net: onNetOf(n0(r.offPoss), n0(r.defPoss), n0(r.offPoints), n0(r.defPoints)) };
+  }).sort((a, b) => (b.op + b.dp) - (a.op + a.dp));
+  const playersOn = g.players.map(p => gl.players[playerKey(team, p.name)]).filter(p => p && p.poss > 0).sort((a, b) => b.poss - a.poss);
+  const maxPoss = Math.max(1, ...playersOn.map(p => p.poss));
+  const rotations = (
+    <div className="grid lg:grid-cols-2 gap-3">
+      <Card theme={theme} title="Lineups used">
+        {stints.map((x, i) => (
+          <div key={i} className={`py-2 border-t ${theme.border} first:border-t-0 flex items-start gap-2`}>
+            <div className="flex-1 min-w-0">
+              <div className="flex flex-wrap gap-1">{x.keys.map(k => <span key={k} className={`text-xs px-1.5 py-0.5 rounded font-semibold ${theme.inset}`}>{names[k] ? `#${names[k].number} ${names[k].name}` : k}</span>)}</div>
+              <div className={`text-xs mt-1 ${theme.textMuted}`}>{x.op + x.dp} poss · scored {x.pts} · allowed {x.opp}</div>
+            </div>
+            <div className={`text-right font-black ${toneOf(x.pts - x.opp)}`}>{x.pts - x.opp > 0 ? '+' : ''}{x.pts - x.opp}<div className={`text-[10px] font-normal ${theme.textMuted}`}>pts</div></div>
+          </div>
+        ))}
+      </Card>
+      <Card theme={theme} title="Possessions on court">
+        {playersOn.map(p => (
+          <div key={p.key} className="flex items-center gap-2 py-1">
+            <span className="w-28 truncate text-sm">#{p.number} {names[p.key] ? names[p.key].name : p.name}</span>
+            <span className={`flex-1 h-3 rounded ${theme.inset}`}><span className="block h-3 rounded bg-orange-500" style={{ width: `${(100 * p.poss) / maxPoss}%` }} /></span>
+            <span className="w-10 text-right text-sm tabular-nums">{p.poss}</span>
+            <span className={`w-10 text-right text-xs font-bold ${toneOf(p.pm)}`}>{p.pm > 0 ? '+' : ''}{p.pm}</span>
+          </div>
+        ))}
+        <p className={`text-xs mt-2 ${theme.textMuted}`}>Bar = possessions on court (ours + theirs); right = plus/minus.</p>
+      </Card>
+    </div>
+  );
+
+  const pidx = logPlayer === 'all' ? null : Number(logPlayer);
+  const subHas = (e, i) => e.statType === 'Sub' && new RegExp(`#${g.players[i].number}\\b[^,]*${(g.players[i].name || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`).test(e.text || '');
+  const logEntries = flow.entries.filter(e => e.statType !== 'possChange' && (logFilter === 'all' || e.pts || e.statType === 'endPeriod') && (pidx === null || e.playerIndex === pidx || e.statType === 'endPeriod' || subHas(e, pidx)));
+  const gameLog = (
+    <>
+      <div className="flex flex-wrap items-end gap-2 mb-2">
+        <Segmented theme={theme} value={logFilter} onChange={setLogFilter} options={[['all', 'All plays'], ['scoring', 'Scoring plays']]} />
+        <select value={logPlayer} onChange={e => setLogPlayer(e.target.value)} className={`p-2 rounded-lg border text-sm ${theme.input}`}><option value="all">All players</option>{g.players.map((p, i) => <option key={i} value={i}>#{p.number} {p.name}</option>)}</select>
+      </div>
+      <Card theme={theme}>
+        <div className="divide-y divide-gray-500/20">
+          {logEntries.map((e, i) => e.statType === 'endPeriod'
+            ? <div key={i} className="py-1.5 text-xs font-bold uppercase tracking-wide text-orange-500">End of {periodLabel(e.period || 1, g.numPeriods)} · {e.us}–{e.them}</div>
+            : (
+              <div key={i} className="py-1.5 flex gap-2 text-sm">
+                <span className={`w-12 flex-shrink-0 tabular-nums font-bold ${e.pts ? (e.playerIndex === 'opponent' ? 'text-red-400' : 'text-green-500') : theme.textMuted}`}>{e.us}–{e.them}</span>
+                <span className={`w-9 flex-shrink-0 text-xs pt-0.5 ${theme.textMuted}`}>{periodLabel(e.period || 1, g.numPeriods)}</span>
+                <span className={`min-w-0 ${e.pts ? 'font-semibold' : ''}`}>{e.text}</span>
+              </div>
+            ))}
+          {!logEntries.length && <p className={`py-3 text-sm ${theme.textMuted}`}>No plays match.</p>}
+        </div>
+      </Card>
+    </>
+  );
+
+  return (
+    <div className={`fixed inset-0 z-40 overflow-y-auto ${theme.bg} ${theme.text}`}>
+      <div className="max-w-6xl mx-auto p-3 sm:p-4">
+        <button onClick={onClose} className="text-sm font-semibold text-orange-500 mb-2">← Back</button>
+        <div className="rounded-2xl p-4 mb-3 text-white bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 shadow-lg">
+          <div className="text-xs opacity-90">{fmtDate(g.date)}{g.location ? ` · ${g.location}` : ''}</div>
+          <div className="flex items-center justify-between gap-3 mt-1">
+            <h1 className="text-xl sm:text-2xl font-black min-w-0">vs {g.opponentName}</h1>
+            <div className="text-right"><div className="text-2xl sm:text-3xl font-black whitespace-nowrap">{gl.us}–{gl.them}</div><div className="text-xs font-bold opacity-90">{gl.result === 'W' ? 'WIN' : gl.result === 'L' ? 'LOSS' : 'TIE'}</div></div>
+          </div>
+          <div className="overflow-x-auto mt-2">
+            <table className="text-xs tabular-nums w-full">
+              <thead><tr className="opacity-80">{[''].concat(periods.map(n => periodLabel(n, g.numPeriods))).concat(['T']).map((h, i) => <th key={i} className={`px-1.5 font-semibold ${i ? 'text-center' : 'text-left'}`}>{h}</th>)}</tr></thead>
+              <tbody>
+                <tr><td className="px-1.5 font-bold truncate max-w-[100px]">{team.name || g.teamName}</td>{periods.map(n => <td key={n} className="px-1.5 text-center">{pp(n)}</td>)}<td className="px-1.5 text-center font-black">{gl.us}</td></tr>
+                <tr><td className="px-1.5 font-bold truncate max-w-[100px]">{g.opponentName}</td>{periods.map(n => <td key={n} className="px-1.5 text-center">{op(n)}</td>)}<td className="px-1.5 text-center font-black">{gl.them}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+        <div className="mb-3"><Segmented theme={theme} value={tab} onChange={setTab} options={[['box', 'Box Score'], ['summary', 'Summary'], ['rotations', 'Rotations'], ['log', 'Game Log'], ['shots', 'Shots']]} /></div>
+        {tab === 'box' && box}
+        {tab === 'summary' && summary}
+        {tab === 'rotations' && rotations}
+        {tab === 'log' && gameLog}
+        {tab === 'shots' && (gl.hasShots ? <ShotAnalysis A={A} theme={theme} darkMode={darkMode} fixedGame={gl.key} /> : <Card theme={theme}><p className={theme.textMuted}>No shot chart was recorded for this game.</p></Card>)}
+      </div>
+    </div>
+  );
+};
+
+// ---------- Team Analysis (Step 4 + tabs) ----------
+const TeamAnalysis = ({ team, A, theme, darkMode, subset }) => {
+  const [tab, setTab] = useState(() => { try { return localStorage.getItem('analysisTeamTab') || 'overview'; } catch (e) { return 'overview'; } });
+  const [mode, setMode] = useState(() => { try { return localStorage.getItem('analysisMode') || 'game'; } catch (e) { return 'game'; } });
+  const [heat, setHeat] = useState(true);
+  const [pick, setPick] = useState(null);
+  useEffect(() => { try { localStorage.setItem('analysisTeamTab', tab); localStorage.setItem('analysisMode', mode); } catch (e) {} }, [tab, mode]);
+  const S = A.season;
+  const rows = A.gameLines.map(gameRow), season = seasonRow(A.gameLines), last5 = A.gameLines.length > 5 ? seasonRow(A.gameLines.slice(-5)) : null;
+  const metas = A.gameLines.map((g, i) => ({ key: g.key, idx: i + 1, result: g.result, title: g.opp, sub: `${g.us}–${g.them} · ${new Date(`${g.date}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` }));
+  const showMode = tab === 'log' || tab === 'trends';
+  return (
+    <>
+      <div className="mb-3"><div className={`text-xs ${theme.textMuted}`}>{team.name}</div><h1 className="text-xl font-black">Team Analysis</h1></div>
+      <SubsetBanner subset={subset} theme={theme} />
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 mb-4">
+        <Tile theme={theme} label="Record" value={`${S.w}–${S.l}${S.gp - S.w - S.l ? `–${S.gp - S.w - S.l}` : ''}`} sub={`${S.gp} games`} />
+        <Tile theme={theme} label="Points" value={(S.pts / S.gp).toFixed(1)} sub={`allowed ${(S.opp.pts / S.gp).toFixed(1)}`} />
+        <Tile theme={theme} label="Net rating" value={signed(S.net)} sub={`ORtg ${S.ortg.toFixed(1)} · DRtg ${S.drtg.toFixed(1)}`} />
+        <Tile theme={theme} label="eFG%" value={pctTxt(S.efgPct)} sub={`opp ${pctTxt(S.opp.efgPct)}`} />
+        <Tile theme={theme} label="Turnover rate" value={`${S.tovPct.toFixed(0)}%`} sub={`${(S.to / S.gp).toFixed(1)} a game`} />
+        <Tile theme={theme} label="Off. rebound %" value={pctTxt(S.orebPct)} sub={`${(S.oreb / S.gp).toFixed(1)} a game`} />
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <Segmented theme={theme} value={tab} onChange={setTab} options={[['overview', 'Overview'], ['log', 'Game Log'], ['trends', 'Trends'], ['shots', 'Shots'], ['lineups', 'Lineups']]} />
+        {showMode && <Segmented theme={theme} value={mode} onChange={setMode} options={[['game', 'Per game'], ['per100', 'Per 100 poss']]} />}
+      </div>
+      {tab === 'log' && (
+        <>
+          <div className={`flex flex-wrap items-center justify-between gap-2 mb-2 text-xs ${theme.textMuted}`}>
+            <span>Oldest to newest · tap any orange heading for its chart</span>
+            <label className="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={heat} onChange={e => setHeat(e.target.checked)} className="accent-orange-500" /> Highlight better / worse than usual</label>
+          </div>
+          <StatTable defs={TEAM_STATS} rows={rows} metas={metas} season={season} last5={last5} mode={mode} theme={theme} darkMode={darkMode} onPick={setPick} heat={heat} />
+          {heat && <p className={`text-xs mt-2 ${theme.textMuted}`}><span className="inline-block w-3 h-3 rounded-sm align-middle bg-green-500/40 mr-1" />better than our usual game · <span className="inline-block w-3 h-3 rounded-sm align-middle bg-red-500/40 mx-1" />worse than usual (for stats like turnovers, lower counts as better)</p>}
+        </>
+      )}
+      {tab === 'overview' && (
+        <div className="grid lg:grid-cols-2 gap-3">
+          {subset && <OpponentScouting A={A} theme={theme} label={subset.label} />}
+          <InsightCards ins={teamInsights(A)} theme={theme} emptyGood="Nothing stands out yet — more games will tell." emptyFocus="No clear weak spots so far." />
+          <Card theme={theme} title="By quarter" className="lg:col-span-2">
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              {quarterSplits(A.gameLines).map(q => <div key={q.k} className={`rounded-lg p-2 ${theme.inset}`}><div className="text-xs font-bold">{q.k}</div><div className={`text-lg font-black ${toneOf(q.diff)}`}>{q.diff > 0 ? '+' : ''}{q.diff}</div><div className={`text-[11px] ${theme.textMuted}`}>{q.us}–{q.them} over {q.games} game{q.games === 1 ? '' : 's'}</div></div>)}
+            </div>
+            <p className={`text-xs mt-2 ${theme.textMuted}`}>Points scored minus allowed in each quarter, added up across games (games played in 8 short periods count two periods per quarter).</p>
+          </Card>
+        </div>
+      )}
+      {tab === 'trends' && <TrendsGrid defs={TREND_KEYS.map(k => TEAM_STATS.find(d => d.id === k))} rows={rows} season={season} mode={mode} theme={theme} darkMode={darkMode} onPick={setPick} />}
+      {tab === 'shots' && <ShotAnalysis A={A} theme={theme} darkMode={darkMode} />}
+      {tab === 'lineups' && <LineupsView A={A} theme={theme} />}
+      {pick && <StatChartModal def={pick} rows={rows} labels={A.gameLines.map(gameLabel)} season={season} mode={mode} theme={theme} darkMode={darkMode} onClose={() => setPick(null)} />}
+    </>
+  );
+};
+
+// ---------- Player Analysis (Step 7) ----------
+// Plain-English strengths and focus areas from her numbers, compared with teammates and expectations
+const playerInsights = (A, key) => {
+  const strengths = [], focus = [];
+  const me = A.players.find(p => p.key === key);
+  if (!me) return { strengths, focus };
+  const qualified = A.players.filter(p => p.poss >= 100);
+  const rank = (id, lowGood) => {
+    if (me.poss < 100 || qualified.length < 4) return null;
+    const vals = qualified.map(p => ({ k: p.key, v: per100(p, id) })).filter(x => x.v !== null).sort((a, b) => (lowGood ? a.v - b.v : b.v - a.v));
+    const i = vals.findIndex(x => x.k === key);
+    return i < 0 ? null : { pos: i + 1, of: vals.length, v: per100(me, id), avg: vals.reduce((t, x) => t + x.v, 0) / vals.length };
+  };
+  const words = { pts: 'Scoring', reb: 'Rebounding', oreb: 'Offensive rebounding', ast: 'Playmaking (assists)', stl: 'Steals', blk: 'Shot blocking', to: 'Ball security (turnovers)', pf: 'Fouls' };
+  Object.entries(words).forEach(([id, label]) => {
+    const low = id === 'to' || id === 'pf';
+    const r = rank(id, low);
+    if (!r) return;
+    const detail = `${r.v.toFixed(1)} per 100 possessions vs ${r.avg.toFixed(1)} team average · ${r.pos === 1 ? 'best' : `#${r.pos}`} of ${r.of}`;
+    if (r.pos <= Math.max(1, Math.round(r.of / 4)) && (low || r.v > 0)) strengths.push({ title: label, detail, w: 1 - r.pos / r.of });
+    else if (r.pos > r.of - Math.max(1, Math.round(r.of / 4))) focus.push({ title: label, detail, w: r.pos / r.of });
+  });
+  const shots = A.shots.filter(s => s.pkey === key);
+  if (shots.length >= 15) {
+    const pr = shotProfile(shots, A.expected), team = shotProfile(A.shots, A.expected);
+    const mk = pr.all.pct - pr.xPct;
+    if (mk >= 0.04) strengths.push({ title: 'Shot making', detail: `Makes ${pctTxt(pr.all.pct)} of her shots vs ${pctTxt(pr.xPct)} expected from where she shoots`, w: 1.2 });
+    if (mk <= -0.04) focus.push({ title: 'Finishing', detail: `Makes ${pctTxt(pr.all.pct)} of her shots vs ${pctTxt(pr.xPct)} expected from where she shoots — extra finishing reps`, w: 1.2 });
+    const aS = pr.grades[0].share, tA = team.grades[0].share;
+    if (aS - tA >= 0.07) strengths.push({ title: 'Shot selection', detail: `${pctTxt(aS)} of her shots are A-grade vs ${pctTxt(tA)} for the team`, w: 1.1 });
+    if (tA - aS >= 0.07) focus.push({ title: 'Shot selection', detail: `Only ${pctTxt(aS)} of her shots are A-grade vs ${pctTxt(tA)} for the team — look for better looks`, w: 1.1 });
+    const zs = pr.zones.filter(z => z.a >= 8);
+    const hot = [...zs].sort((a, b) => b.diff - a.diff)[0], cold = [...zs].sort((a, b) => a.diff - b.diff)[0];
+    if (hot && hot.diff >= 0.08) strengths.push({ title: `Hot spot: ${hot.label}`, detail: `${hot.m}/${hot.a} (${pctTxt(hot.pct)}) vs ${pctTxt(hot.exp)} expected`, w: 0.9 });
+    if (cold && cold.diff <= -0.08) focus.push({ title: `Cold spot: ${cold.label}`, detail: `${cold.m}/${cold.a} (${pctTxt(cold.pct)}) vs ${pctTxt(cold.exp)} expected`, w: 0.9 });
+  }
+  if (me.fta >= 10) {
+    if (me.ftPct >= 0.6) strengths.push({ title: 'Free throws', detail: `${me.ftm}/${me.fta} (${pctTxt(me.ftPct)})`, w: 0.7 });
+    if (me.ftPct <= 0.35) focus.push({ title: 'Free throws', detail: `${me.ftm}/${me.fta} (${pctTxt(me.ftPct)}) — routine and reps at the line`, w: 0.7 });
+  }
+  const oo = onOff(A.gameLines, key);
+  if (oo.off.poss >= 40 && oo.diff !== null) {
+    if (oo.diff >= 8) strengths.push({ title: 'Team impact', detail: `Team is ${signed(oo.diff)} per 100 possessions better with her on court`, w: 1 });
+    if (oo.diff <= -8) focus.push({ title: 'Team impact', detail: `Team is ${signed(oo.diff)} per 100 possessions with her on court vs off`, w: 0.8 });
+  }
+  const rows = A.gameLines.map(g => playerGameRow(g, key)).filter(Boolean);
+  [['pts', 'Points'], ['tsPct', 'Scoring efficiency'], ['reb', 'Rebounds'], ['to', 'Turnovers']].forEach(([id, label]) => {
+    const d = pDef(id); const tr = trend(rows.map(r => statValue(d, r, 'per100')), d.hib !== false);
+    if (tr.dir > 0) strengths.push({ title: `${label} trending the right way`, detail: 'Clear improvement across her games', w: 0.6 });
+    if (tr.dir < 0) focus.push({ title: `${label} trending the wrong way`, detail: 'Worse across her recent games than earlier', w: 0.6 });
+  });
+  const top = (l) => l.sort((a, b) => b.w - a.w).filter((x, i, arr) => arr.findIndex(y => y.title === x.title) === i).slice(0, 4);
+  return { strengths: top(strengths), focus: top(focus) };
+};
+
+const PlayerProfile = ({ A, pkey, theme, darkMode, mode, setMode, onBack }) => {
+  const [tab, setTab] = useState('overview');
+  const [pick, setPick] = useState(null);
+  const [heat, setHeat] = useState(true);
+  const me = A.players.find(p => p.key === pkey);
+  const myGames = A.gameLines.filter(g => playerGameRow(g, pkey));
+  const rows = myGames.map(g => playerGameRow(g, pkey));
+  const season = playerSeasonRow(A.gameLines, pkey), last5 = myGames.length > 5 ? playerSeasonRow(myGames.slice(-5), pkey) : null;
+  const metas = myGames.map(g => ({ key: g.key, idx: A.gameLines.indexOf(g) + 1, result: g.result, title: g.opp, sub: `#${g.players[pkey].number} · ${new Date(`${g.date}T12:00:00`).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}` }));
+  const ins = playerInsights(A, pkey);
+  const oo = onOff(A.gameLines, pkey);
+  const v = (id) => statValue(pDef(id), season, mode);
+  const showMode = tab === 'log' || tab === 'trends' || tab === 'overview';
+  const big = [['pts', 'Points'], ['reb', 'Rebounds'], ['ast', 'Assists'], ['stl', 'Steals'], ['to', 'Turnovers']];
+  return (
+    <>
+      <button onClick={onBack} className="text-sm font-semibold text-orange-500 mb-2">← All players</button>
+      <div className="rounded-2xl p-4 mb-3 text-white bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 shadow-lg">
+        <div className="flex items-center gap-3">
+          <div className="w-14 h-14 rounded-full bg-black/25 flex items-center justify-center text-2xl font-black flex-shrink-0">{me.number}</div>
+          <div className="min-w-0">
+            <h1 className="text-2xl font-black truncate">{me.name}</h1>
+            <div className="text-sm opacity-90">{me.gp} games · {(me.poss / me.gp).toFixed(0)} possessions a game · usage {me.usg === null ? '–' : `${me.usg.toFixed(0)}%`}</div>
+          </div>
+        </div>
+        <div className="grid grid-cols-5 gap-1 mt-3 text-center">
+          {big.map(([id, l]) => <div key={id} className="bg-black/20 rounded-lg py-1.5"><div className="text-lg font-black leading-tight">{fmtStat(pDef(id), v(id))}</div><div className="text-[10px] opacity-90">{l}</div></div>)}
+        </div>
+        <div className="text-[11px] opacity-90 mt-1 text-right">{mode === 'per100' ? 'per 100 possessions on court' : 'per game'}</div>
+      </div>
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+        <Segmented theme={theme} value={tab} onChange={setTab} options={[['overview', 'Overview'], ['log', 'Game Log'], ['trends', 'Trends'], ['shots', 'Shots'], ['lineups', 'Lineups']]} />
+        {showMode && <Segmented theme={theme} value={mode} onChange={setMode} options={[['game', 'Per game'], ['per100', 'Per 100 poss']]} />}
+      </div>
+      {tab === 'overview' && (
+        <div className="grid lg:grid-cols-2 gap-3">
+          <Card theme={theme} title="Strengths">
+            {ins.strengths.length ? <ul className="space-y-2">{ins.strengths.map(x => <li key={x.title} className="flex gap-2"><span className="text-green-500 font-black">▲</span><div><div className="font-semibold text-sm">{x.title}</div><div className={`text-xs ${theme.textMuted}`}>{x.detail}</div></div></li>)}</ul> : <p className={`text-sm ${theme.textMuted}`}>Nothing stands out yet — more games will tell.</p>}
+          </Card>
+          <Card theme={theme} title="Focus areas">
+            {ins.focus.length ? <ul className="space-y-2">{ins.focus.map(x => <li key={x.title} className="flex gap-2"><span className="text-amber-500 font-black">●</span><div><div className="font-semibold text-sm">{x.title}</div><div className={`text-xs ${theme.textMuted}`}>{x.detail}</div></div></li>)}</ul> : <p className={`text-sm ${theme.textMuted}`}>No clear weak spots in her numbers so far.</p>}
+          </Card>
+          <Card theme={theme} title="Shooting">
+            <div className="grid grid-cols-3 gap-2 text-center">
+              {[['fgPct', 'FG%'], ['fg3Pct', '3P%'], ['ftPct', 'FT%'], ['efgPct', 'eFG%'], ['tsPct', 'TS%'], ['fga', mode === 'per100' ? 'FGA /100' : 'FGA /game']].map(([id, l]) => <div key={id} className={`rounded-lg p-2 ${theme.inset}`}><div className="text-lg font-black">{fmtStat(pDef(id), v(id))}{v(id) !== null ? unit(pDef(id)) : ''}</div><div className={`text-[11px] ${theme.textMuted}`}>{l}</div></div>)}
+            </div>
+            <p className={`text-xs mt-2 ${theme.textMuted}`}>{me.fgm}/{me.fga} FG · {me.fg3m}/{me.fg3a} 3PT · {me.ftm}/{me.fta} FT this season</p>
+          </Card>
+          <Card theme={theme} title="On / off court">
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${toneOf(oo.on.net, 0.5)}`}>{signed(oo.on.net)}</div><div className={`text-[11px] ${theme.textMuted}`}>Net with her on</div></div>
+              <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${toneOf(oo.off.net, 0.5)}`}>{oo.off.poss >= 20 ? signed(oo.off.net) : '–'}</div><div className={`text-[11px] ${theme.textMuted}`}>Net with her off</div></div>
+              <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${toneOf(oo.diff, 0.5)}`}>{oo.off.poss >= 20 ? signed(oo.diff) : '–'}</div><div className={`text-[11px] ${theme.textMuted}`}>Difference</div></div>
+            </div>
+            <p className={`text-xs mt-2 ${theme.textMuted}`}>On court for {oo.on.poss} possessions (ORtg {oo.on.ortg === null ? '–' : oo.on.ortg.toFixed(0)}, DRtg {oo.on.drtg === null ? '–' : oo.on.drtg.toFixed(0)}); off for {oo.off.poss} in the games she played. Plus/minus {me.pm > 0 ? '+' : ''}{me.pm}.</p>
+          </Card>
+        </div>
+      )}
+      {tab === 'log' && (
+        <>
+          <div className={`flex flex-wrap items-center justify-between gap-2 mb-2 text-xs ${theme.textMuted}`}>
+            <span>Her games, oldest to newest · tap any orange heading for its chart</span>
+            <label className="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={heat} onChange={e => setHeat(e.target.checked)} className="accent-orange-500" /> Highlight better / worse than usual</label>
+          </div>
+          <StatTable defs={PLAYER_STATS} rows={rows} metas={metas} season={season} last5={last5} mode={mode} theme={theme} darkMode={darkMode} onPick={setPick} heat={heat} />
+        </>
+      )}
+      {tab === 'trends' && <TrendsGrid defs={PLAYER_TREND_KEYS.map(pDef)} rows={rows} season={season} mode={mode} theme={theme} darkMode={darkMode} onPick={setPick} who="player" />}
+      {tab === 'shots' && <ShotAnalysis A={A} theme={theme} darkMode={darkMode} fixedPlayer={pkey} />}
+      {tab === 'lineups' && <LineupsView A={A} theme={theme} focusKey={pkey} />}
+      {pick && <StatChartModal def={pick} rows={rows} labels={myGames.map(gameLabel)} season={season} mode={mode} theme={theme} darkMode={darkMode} onClose={() => setPick(null)} subject="player" />}
+    </>
+  );
+};
+
+const PlayerAnalysis = ({ team, A, theme, darkMode, subset }) => {
+  const [mode, setMode] = useState(() => { try { return localStorage.getItem('analysisMode') || 'game'; } catch (e) { return 'game'; } });
+  const [sel, setSel] = useState(null);
+  const [sort, setSort] = useState({ id: 'pts', dir: -1 });
+  useEffect(() => { try { localStorage.setItem('analysisMode', mode); } catch (e) {} }, [mode]);
+  useEffect(() => { window.scrollTo(0, 0); }, [sel]);
+  if (sel && A.players.some(p => p.key === sel)) return <PlayerProfile A={A} pkey={sel} theme={theme} darkMode={darkMode} mode={mode} setMode={setMode} onBack={() => setSel(null)} />;
+  const defs = ROSTER_KEYS.map(pDef);
+  const list = A.players.map(p => {
+    const row = playerSeasonRow(A.gameLines, p.key), oo = onOff(A.gameLines, p.key);
+    return { p, row, oo: oo.off.poss >= 20 ? oo.diff : null };
+  });
+  const val = (r, id) => (id === 'gp' ? r.p.gp : id === 'name' ? r.p.name : id === 'onoff' ? r.oo : statValue(pDef(id), r.row, mode));
+  const sorted = [...list].sort((a, b) => {
+    const x = val(a, sort.id), y = val(b, sort.id);
+    if (sort.id === 'name') return sort.dir * String(x).localeCompare(String(y));
+    return sort.dir * ((x ?? -Infinity) - (y ?? -Infinity));
+  });
+  const head = (id, label, title) => <th key={id} className={`px-2 py-2 border-b ${theme.border}`}><button onClick={() => setSort(s => ({ id, dir: s.id === id ? -s.dir : (id === 'name' ? 1 : -1) }))} title={title} className={`font-bold whitespace-nowrap ${sort.id === id ? 'text-orange-500' : ''}`}>{label}{sort.id === id ? (sort.dir < 0 ? ' ▼' : ' ▲') : ''}</button></th>;
+  return (
+    <>
+      <div className="mb-3"><div className={`text-xs ${theme.textMuted}`}>{team.name}</div><h1 className="text-xl font-black">Player Analysis</h1></div>
+      <SubsetBanner subset={subset} theme={theme} />
+      <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span className={`text-xs ${theme.textMuted}`}>Season averages · tap a heading to sort · tap a player for her profile</span>
+        <Segmented theme={theme} value={mode} onChange={setMode} options={[['game', 'Per game'], ['per100', 'Per 100 poss']]} />
+      </div>
+      <div className={`${theme.card} rounded-xl shadow overflow-x-auto`}>
+        <table className="text-xs sm:text-sm border-separate border-spacing-0 tabular-nums w-full">
+          <thead><tr>
+            <th className={`sticky left-0 z-10 ${theme.card} px-2 py-2 border-b ${theme.border} text-left`}><button onClick={() => setSort(s => ({ id: 'name', dir: s.id === 'name' ? -s.dir : 1 }))} className={`font-bold ${sort.id === 'name' ? 'text-orange-500' : ''}`}>Player</button></th>
+            {head('gp', 'GP', 'Games played')}
+            {defs.map(d => head(d.id, d.short, d.label))}
+            {head('onoff', 'On/Off', 'Team net rating with her on court minus off court')}
+          </tr></thead>
+          <tbody>
+            {sorted.map(r => (
+              <tr key={r.p.key} onClick={() => setSel(r.p.key)} className={`cursor-pointer hover:bg-orange-500/10 ${r.p.poss < 60 ? 'opacity-60' : ''}`}>
+                <td className={`sticky left-0 z-10 ${theme.card} px-2 py-2 border-b ${theme.border} whitespace-nowrap`}><span className={`inline-block w-7 text-xs ${theme.textMuted}`}>#{r.p.number}</span><span className="font-semibold text-orange-500">{r.p.name}</span></td>
+                <td className={`px-2 py-2 text-center border-b ${theme.border}`}>{r.p.gp}</td>
+                {defs.map(d => <td key={d.id} className={`px-2 py-2 text-center border-b ${theme.border}`}>{fmtStat(d, statValue(d, r.row, mode))}</td>)}
+                <td className={`px-2 py-2 text-center border-b ${theme.border} font-semibold ${toneOf(r.oo, 0.5)}`}>{signed(r.oo)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className={`text-xs mt-2 ${theme.textMuted}`}>{mode === 'per100' ? 'Per 100 possessions she was on court (50 ours, 50 theirs) — compares players fairly whatever their minutes.' : 'Per game averages over the games each player played.'} Faded rows = under 60 possessions, so treat with care. USG% = share of team plays she finished while on court (20% is an even share).</p>
+    </>
+  );
+};
+
+// ---------- Hosted team databases (coach links) ----------
+const parseHash = () => { const h = new URLSearchParams(location.hash.slice(1)); const t = h.get('t'), k = h.get('k'); return t && k ? { slug: t, key: k } : null; };
+const HOSTED_LINKS = 'analysisHostedTeams';
+const savedLinks = () => { try { return JSON.parse(localStorage.getItem(HOSTED_LINKS) || '[]'); } catch (e) { return []; } };
+const rememberLink = (x) => { try { const l = savedLinks().filter(y => y.slug !== x.slug); l.unshift(x); localStorage.setItem(HOSTED_LINKS, JSON.stringify(l.slice(0, 10))); } catch (e) {} };
+const loadHosted = async ({ slug, key }) => {
+  const base = `data/${encodeURIComponent(slug)}/`;
+  const r = await fetch(`${base}manifest.enc?v=${Date.now()}`, { cache: 'no-store' });
+  if (r.status === 404) return { man: null, games: [], pending: 0 };
+  if (!r.ok) throw new Error(`Couldn't reach the team's data (error ${r.status}). Check your connection and try again.`);
+  let man;
+  try { man = await NCrypt.open(await r.text(), key); } catch (e) { throw new Error("This link can't open the team's data. Ask your team manager for a fresh link."); }
+  const teamId = `hosted:${slug}`;
+  const cached = Object.fromEntries((await DB.games(teamId)).map(x => [x.key, x]));
+  const out = [], toSave = [];
+  let pending = 0;
+  await Promise.all(man.games.map(async e => {
+    const k = `${teamId}:${e.id}`;
+    if (cached[k] && cached[k].updated === e.updated) { out.push({ ...cached[k].game, key: k }); return; }
+    try {
+      const gr = await fetch(`${base}${e.file}?v=${e.updated}`, { cache: 'no-store' });
+      if (!gr.ok) { pending++; if (cached[k]) out.push({ ...cached[k].game, key: k }); return; }
+      const g = cleanGame(await NCrypt.open(await gr.text(), key));
+      toSave.push({ key: k, teamId, game: g, updated: e.updated }); out.push({ ...g, key: k });
+    } catch (err) { pending++; if (cached[k]) out.push({ ...cached[k].game, key: k }); }
+  }));
+  if (toSave.length) await DB.saveGames(toSave);
+  const keep = new Set(man.games.map(e => `${teamId}:${e.id}`));
+  for (const k of Object.keys(cached)) if (!keep.has(k)) await DB.deleteGame(k);
+  return { man, games: out, pending };
+};
+
+const CopyButton = ({ text, theme, label = 'Copy link' }) => {
+  const [done, setDone] = useState(false);
+  const copy = async () => {
+    try { await navigator.clipboard.writeText(text); } catch (e) { const t = document.createElement('textarea'); t.value = text; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); } catch (er) {} t.remove(); }
+    setDone(true); setTimeout(() => setDone(false), 1500);
+  };
+  return <button onClick={copy} className={`px-3 py-2 rounded-lg text-sm font-semibold whitespace-nowrap ${theme.subtle}`}>{done ? 'Copied ✓' : label}</button>;
+};
+
+const HostedHome = ({ theme, links, cfg, onOpenLink, onLocal }) => {
+  const adminTeams = cfg && cfg.token ? cfg.teams : [];
+  const mine = links.filter(l => !adminTeams.some(t => t.id === l.slug));
+  return (
+    <>
+      <div className="rounded-2xl p-5 mb-4 text-white bg-gradient-to-br from-orange-600 via-orange-500 to-amber-500 shadow-lg">
+        <h1 className="text-2xl font-black">Season analysis</h1>
+        <p className="text-sm opacity-90 mt-1">Game-by-game stats, trends, shot zones, lineups and player development for your team — straight from the scorer's tablet.</p>
+      </div>
+      {adminTeams.length > 0 && (
+        <>
+          <h2 className="text-lg font-bold mb-2">Team databases</h2>
+          <div className="grid gap-2 sm:grid-cols-2 mb-2">
+            {adminTeams.map(t => (
+              <div key={t.id} className={`${theme.card} rounded-xl shadow p-4`}>
+                <div className="flex items-center justify-between gap-2">
+                  <div className="font-bold truncate">{t.name}</div>
+                  <button onClick={() => onOpenLink({ slug: t.id, key: t.key, name: t.name })} className="bg-orange-600 hover:bg-orange-700 text-white px-3 py-2 rounded-lg text-sm font-bold">Open</button>
+                </div>
+                <div className="flex items-center gap-2 mt-2"><CopyButton text={teamLink(t)} theme={theme} label="Copy coach link" /><span className={`text-[11px] ${theme.textMuted}`}>Share only with this team's coaches</span></div>
+              </div>
+            ))}
+          </div>
+          <p className={`text-xs mb-4 ${theme.textMuted}`}>You see these because this device has upload access. Anyone with a coach link can view that team; nobody can change anything without upload access.</p>
+        </>
+      )}
+      {mine.length > 0 && (
+        <>
+          <h2 className="text-lg font-bold mb-2">Your teams</h2>
+          <div className="grid gap-2 sm:grid-cols-2 mb-4">
+            {mine.map(l => (
+              <button key={l.slug} onClick={() => onOpenLink(l)} className={`${theme.card} rounded-xl shadow p-4 text-left flex items-center justify-between hover:ring-2 hover:ring-orange-500/60`}>
+                <span className="font-bold truncate">{l.name || l.slug}</span><span className="text-orange-500 font-bold">Open ›</span>
+              </button>
+            ))}
+          </div>
+        </>
+      )}
+      {!adminTeams.length && !mine.length && (
+        <div className={`${theme.card} rounded-xl p-6 text-center mb-4`}>
+          <p className="font-bold mb-1">Coaches: open your team's private link</p>
+          <p className={`text-sm ${theme.textMuted}`}>Your team manager will send you a link that opens your team's games, box scores and breakdowns — nothing to download or import. Once opened, your team appears here next time.</p>
+        </div>
+      )}
+      <div className={`${theme.card} rounded-xl p-4 flex flex-wrap items-center justify-between gap-2`}>
+        <div className="min-w-0"><div className="font-semibold text-sm">Have game files instead?</div><div className={`text-xs ${theme.textMuted}`}>Import Naffle Stats files and analyse them on this device only.</div></div>
+        <button onClick={onLocal} className={`px-3 py-2 rounded-lg text-sm font-semibold ${theme.subtle}`}>Analyse files on this device</button>
+      </div>
+    </>
+  );
+};
+
+// ---------- App ----------
+const App = () => {
+  const [darkMode, setDarkMode] = useState(() => { try { const v = localStorage.getItem('analysisDarkMode'); return v === null ? true : v === 'true'; } catch (e) { return true; } });
   useEffect(() => { try { localStorage.setItem('analysisDarkMode', String(darkMode)); } catch (e) {} }, [darkMode]);
   const theme = {
     bg: darkMode ? 'bg-gray-900' : 'bg-gray-100',
     card: darkMode ? 'bg-gray-800' : 'bg-white',
     text: darkMode ? 'text-gray-100' : 'text-gray-900',
     textMuted: darkMode ? 'text-gray-400' : 'text-gray-500',
+    border: darkMode ? 'border-gray-700' : 'border-gray-200',
+    divide: darkMode ? 'divide-gray-700' : 'divide-gray-200',
+    subtle: darkMode ? 'bg-gray-700 hover:bg-gray-600' : 'bg-gray-100 hover:bg-gray-200',
+    input: darkMode ? 'bg-gray-700 border-gray-600 text-white' : 'bg-white border-gray-300 text-gray-900',
+    inset: darkMode ? 'bg-gray-700/60' : 'bg-gray-100',
+    darkMode,
   };
+  const [mode, setMode] = useState(() => (parseHash() ? 'hosted' : 'home'));
+  const [teams, setTeams] = useState([]);
+  const [gameCounts, setGameCounts] = useState({});
+  const [teamId, setTeamId] = useState(null);
+  const [games, setGames] = useState([]);
+  const [hosted, setHosted] = useState(null);
+  const [summary, setSummary] = useState(null);
+  const [importBusy, setImportBusy] = useState(false);
+  const [error, setError] = useState('');
+  const [view, setView] = useState('overview');
+  const [allShots, setAllShots] = useState(null);
+  const [gameKey, setGameKey] = useState(null);
+  const [subset, setSubset] = useState(null);
+  const [links, setLinks] = useState(savedLinks);
+  const [cfg, setCfg] = useState(uploadConfig);
+
+  const refreshTeams = async () => {
+    const t = (await DB.teams()).sort((a, b) => a.name.localeCompare(b.name));
+    const counts = {};
+    for (const team of t) counts[team.id] = (await DB.games(team.id)).length;
+    setTeams(t); setGameCounts(counts);
+  };
+  const refreshGames = async (id) => setGames((await DB.games(id)).map(r => ({ ...r.game, key: r.key })));
+  const refreshAllShots = async () => setAllShots((await DB.allGames()).flatMap(r => r.game.players.flatMap(p => (p.shotChart || []).map(sh => ({ ...sh, zone: shotZone(sh) })))));
+  useEffect(() => { refreshTeams().catch(e => setError(`Storage unavailable: ${e.message}`)); }, []);
+  useEffect(() => { setView('overview'); setSubset(null); if (teamId) refreshGames(teamId); else setGames([]); }, [teamId]);
+
+  // hosted team from the link in the address bar
+  const openHosted = async (link) => {
+    setError(''); setView('overview'); setSubset(null); setGameKey(null);
+    const conf = uploadConfig(); setCfg(conf);
+    const known = (conf && conf.teams.find(t => t.id === link.slug)) || links.find(l => l.slug === link.slug);
+    setHosted({ slug: link.slug, key: link.key, team: { id: `hosted:${link.slug}`, name: (known && known.name) || link.name || 'Loading…', aliases: {}, hosted: true }, games: [], loading: true });
+    try {
+      const { man, games: list, pending } = await loadHosted(link);
+      const name = (man && man.team && man.team.name) || (known && known.name) || link.slug;
+      setHosted({ slug: link.slug, key: link.key, team: { id: `hosted:${link.slug}`, name, aliases: (man && man.aliases) || {}, hosted: true }, games: list, loading: false, pending, exists: !!man });
+      rememberLink({ slug: link.slug, key: link.key, name }); setLinks(savedLinks());
+      document.title = `${name} · Naffle Analysis`;
+    } catch (e) { setHosted(h => ({ ...h, loading: false, failed: true })); setError(e.message); }
+  };
+  useEffect(() => {
+    const onHash = () => { const l = parseHash(); if (l) { setMode('hosted'); openHosted(l); } };
+    if (parseHash()) openHosted(parseHash());
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+  }, []);
+  const goHome = () => { setMode('home'); setHosted(null); setTeamId(null); setError(''); setCfg(uploadConfig()); document.title = 'Naffle Analysis'; if (location.hash) history.pushState('', document.title, location.pathname + location.search); };
+  const openLink = (l) => { location.hash = `t=${encodeURIComponent(l.slug)}&k=${l.key}`; };
+
+  const team = mode === 'hosted' ? hosted && hosted.team : mode === 'local' ? teams.find(t => t.id === teamId) : null;
+  const activeGames = mode === 'hosted' ? (hosted ? hosted.games : []) : games;
+  useEffect(() => { refreshAllShots().catch(() => {}); }, [activeGames]);
+  const analysisAll = React.useMemo(() => (team && activeGames.length ? buildAnalysis(team, activeGames, allShots && allShots.length ? allShots : null) : null), [team, activeGames, allShots]);
+  const analysis = React.useMemo(() => {
+    if (!subset || !team) return analysisAll;
+    const list = activeGames.filter(g => subset.keys.includes(g.key));
+    return list.length ? buildAnalysis(team, list, allShots && allShots.length ? allShots : null) : analysisAll;
+  }, [subset, analysisAll]);
+  const subsetInfo = subset && analysis !== analysisAll ? { label: subset.label, count: analysis.gameLines.length, onClear: () => setSubset(null) } : null;
+  const adminTeam = mode === 'hosted' && hosted && cfg && cfg.token ? cfg.teams.find(t => t.id === hosted.slug && t.key === hosted.key) : null;
+
+  // ---- local databases
+  const createTeam = async (name) => { const t = { id: `t${Date.now()}`, name, created: Date.now(), aliases: {} }; await DB.saveTeam(t); await refreshTeams(); setTeamId(t.id); };
+  const renameTeam = async (t, name) => { await DB.saveTeam({ ...t, name }); refreshTeams(); };
+  const deleteTeam = async (t) => { await DB.deleteTeam(t.id); if (teamId === t.id) setTeamId(null); refreshTeams(); };
+
+  const readFiles = async (files, existingGames) => {
+    const s = { added: 0, duplicates: 0, invalid: 0, noShots: 0, newPlayers: 0, otherTeams: [], errors: [] };
+    const have = new Set(existingGames.map(g => String(g.id)));
+    const knownPlayers = new Set(existingGames.flatMap(g => g.players.map(p => playerKey(team, p.name))));
+    const teamNames = {};
+    existingGames.forEach(g => { teamNames[g.teamName] = (teamNames[g.teamName] || 0) + 1; });
+    const fresh = [];
+    for (const f of files) {
+      try {
+        const { games: list, invalid } = await parseGameFile(f);
+        s.invalid += invalid;
+        list.forEach(g => {
+          if (have.has(String(g.id))) { s.duplicates++; return; }
+          have.add(String(g.id));
+          if (shotCount(g) === 0) s.noShots++;
+          g.players.forEach(p => { const k = playerKey(team, p.name); if (!knownPlayers.has(k)) { knownPlayers.add(k); s.newPlayers++; } });
+          teamNames[g.teamName] = (teamNames[g.teamName] || 0) + 1;
+          fresh.push(g); s.added++;
+        });
+      } catch (e) { s.errors.push(e.message); }
+    }
+    const names = Object.entries(teamNames).sort((a, b) => b[1] - a[1]);
+    if (names.length > 1) s.otherTeams = names.slice(1).map(([n]) => n);
+    return { s, fresh };
+  };
+  const importFiles = async (files) => {
+    setImportBusy('Importing…');
+    try {
+      const { s, fresh } = await readFiles(files, games);
+      if (fresh.length) await DB.saveGames(fresh.map(g => ({ key: `${teamId}:${g.id}`, teamId, game: g })));
+      await refreshGames(teamId); await refreshTeams();
+      setSummary(s);
+    } catch (e) { setError(`Import failed: ${e.message}`); }
+    setImportBusy(false);
+  };
+  const deleteGame = async (g) => { await DB.deleteGame(g.key); await refreshGames(teamId); refreshTeams(); };
+  const saveTeam = async (t) => { await DB.saveTeam(t); refreshTeams(); };
+
+  // ---- hosted admin (this device has upload access for the team)
+  const uploadFiles = async (files) => {
+    setImportBusy('Reading…'); setError('');
+    try {
+      const { s, fresh } = await readFiles(files, hosted.games);
+      if (fresh.length) {
+        const man = await uploadGames(cfg, adminTeam, fresh, (i, n) => setImportBusy(`Uploading ${Math.min(i + 1, n)}/${n}…`));
+        const teamDb = `hosted:${hosted.slug}`, upd = Object.fromEntries(man.games.map(e => [e.id, e.updated]));
+        const recs = fresh.map(g => ({ key: `${teamDb}:${g.id}`, teamId: teamDb, game: cleanGame(prepGameForUpload(g)), updated: upd[String(g.id)] }));
+        await DB.saveGames(recs);
+        setHosted(h => ({ ...h, exists: true, games: [...h.games, ...recs.map(r => ({ ...r.game, key: r.key }))] }));
+      }
+      setSummary({ ...s, uploaded: true });
+    } catch (e) { setError(`Upload failed: ${e.message}`); }
+    setImportBusy(false);
+  };
+  const removeHostedGame = async (g) => {
+    setError('');
+    try {
+      const gh = GH(cfg), id = String(g.id), path = `data/${adminTeam.id}/${gameFileName(g)}`;
+      await updateManifest(gh, adminTeam, man => { man.games = man.games.filter(x => x.id !== id); }, `${adminTeam.name}: removed game ${g.date} vs ${g.opponentName}`);
+      const cur = await gh.get(path); if (cur) await gh.del(path, cur.sha, `Remove game ${g.date} vs ${g.opponentName}`);
+      await DB.deleteGame(g.key);
+      setHosted(h => ({ ...h, games: h.games.filter(x => x.key !== g.key) }));
+    } catch (e) { setError(`Couldn't remove the game: ${e.message}`); }
+  };
+  const saveHostedTeam = async (t) => {
+    setError('');
+    try {
+      await updateManifest(GH(cfg), adminTeam, man => { man.aliases = t.aliases || {}; }, `${adminTeam.name}: player names merged`);
+      setHosted(h => ({ ...h, team: { ...h.team, aliases: t.aliases || {} } }));
+    } catch (e) { setError(`Couldn't save: ${e.message}`); }
+  };
+
+  const openGl = gameKey && analysisAll ? analysisAll.gameLines.find(g => g.key === gameKey) : null;
+  const inTeam = !!team;
+  const back = () => {
+    if (inTeam && view !== 'overview') return setView('overview');
+    if (mode === 'local' && teamId) return setTeamId(null);
+    goHome();
+  };
+  const teamScreenProps = mode === 'hosted'
+    ? { canImport: !!adminTeam, canEdit: !!adminTeam, importLabel: 'Upload games', onImport: uploadFiles, onDeleteGame: removeHostedGame, onSaveTeam: saveHostedTeam,
+        emptyText: adminTeam ? 'Upload game files here, or use "Upload to Analysis" in Naffle Stats after a game.' : 'No games have been uploaded for this team yet.',
+        note: adminTeam ? 'Upload access on this device · coaches see new games about a minute after upload.' : hosted && hosted.pending ? `${hosted.pending} new game${hosted.pending === 1 ? ' is' : 's are'} still publishing — refresh in a minute.` : null }
+    : { onImport: importFiles, onDeleteGame: deleteGame, onSaveTeam: saveTeam };
+
   return (
-    <div className={`min-h-screen ${theme.bg} ${theme.text}`}>
-      <div className="max-w-6xl mx-auto p-4">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center gap-2">
-            <img src={LOGO_HORIZ} alt="Naffle" className="h-7" />
-            <span className="text-lg font-black tracking-wide text-orange-500">ANALYSIS</span>
-          </div>
-          <button onClick={() => setDarkMode(d => !d)} className={`p-2 rounded-full ${theme.card}`} title="Light / dark">{darkMode ? <Sun /> : <Moon />}</button>
+    <GameOpenCtx.Provider value={setGameKey}>
+      <div className={`min-h-screen ${theme.bg} ${theme.text}`}>
+        <div className="max-w-6xl mx-auto p-3 sm:p-4">
+          <Header theme={theme} darkMode={darkMode} setDarkMode={setDarkMode}
+            left={mode !== 'home' ? <button onClick={back} className={`p-1.5 rounded-lg ${theme.subtle}`} title="Back"><Back /></button> : null} />
+          {error && <div className="mb-3 rounded-lg p-3 bg-red-600/20 text-red-400 text-sm">{error}</div>}
+          {mode === 'hosted' && hosted && hosted.loading && <div className={`${theme.card} rounded-xl p-6 text-center`}><div className="font-semibold">Loading {hosted.team.name !== 'Loading…' ? hosted.team.name : 'team'}…</div><div className={`text-xs mt-1 ${theme.textMuted}`}>Fetching and unlocking the latest games</div></div>}
+          {mode === 'hosted' && hosted && hosted.failed && <button onClick={goHome} className="text-sm font-semibold text-orange-500">← Home</button>}
+          {inTeam && !(hosted && (hosted.loading || hosted.failed)) && (
+            view === 'team' && analysis ? <TeamAnalysis key={subset ? subset.label : 'all'} team={team} A={analysis} theme={theme} darkMode={darkMode} subset={subsetInfo} />
+            : view === 'players' && analysis ? <PlayerAnalysis team={team} A={analysis} theme={theme} darkMode={darkMode} subset={subsetInfo} />
+            : <TeamScreen onOpen={setView} theme={theme} team={team} games={activeGames} importBusy={importBusy} onOpenGame={setGameKey}
+                onAnalyseSubset={(keys, label) => { setSubset({ keys, label }); setView('team'); }} {...teamScreenProps} />
+          )}
+          {mode === 'home' && <HostedHome theme={theme} links={links} cfg={cfg} onOpenLink={openLink} onLocal={() => { setMode('local'); setTeamId(null); }} />}
+          {mode === 'local' && !teamId && (
+            <>
+              <HomeScreen theme={theme} teams={teams} gameCounts={gameCounts} onOpen={setTeamId} onCreate={createTeam} onRename={renameTeam} onDelete={deleteTeam} />
+            </>
+          )}
+          <p className={`text-center text-[11px] mt-8 ${theme.textMuted}`}>Naffle Analysis v{APP_VERSION}</p>
         </div>
-        <div className={`${theme.card} rounded-xl shadow-lg p-6 text-center`}>
-          <h1 className="text-2xl font-bold mb-2">Season analysis for your team</h1>
-          <p className={theme.textMuted}>Team databases, game logs, trends, shot zones, lineups and player development — coming together here.</p>
-        </div>
-        <p className={`text-center text-[11px] mt-6 ${theme.textMuted}`}>Naffle Analysis v{APP_VERSION}</p>
+        {summary && <ImportSummary theme={theme} summary={summary} onClose={() => setSummary(null)} />}
+        {openGl && <GameView gl={openGl} A={analysisAll} team={team} theme={theme} darkMode={darkMode} onClose={() => setGameKey(null)} />}
       </div>
-    </div>
+    </GameOpenCtx.Provider>
   );
 };
 

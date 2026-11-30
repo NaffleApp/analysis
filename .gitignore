@@ -3,3 +3,4 @@ basketball_games_*.json
 *.json
 !manifest.json
 *:Zone.Identifier
+*.private.txt

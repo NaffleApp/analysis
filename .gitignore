@@ -1,0 +1,5 @@
+# real game data stays private
+basketball_games_*.json
+*.json
+!manifest.json
+*:Zone.Identifier

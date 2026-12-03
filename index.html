@@ -20,7 +20,7 @@
 <script type="text/babel">
 const { useState, useEffect } = React;
 const LOGO_HORIZ = "data:image/png;base64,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";
-const APP_VERSION = '0.13.3';
+const APP_VERSION = '0.14';
 
 // ---------- Storage: IndexedDB (separate from the Stats app's localStorage) ----------
 const DB_NAME = 'naffle-analysis';
@@ -361,6 +361,15 @@ const analyseGame = (g, team) => {
   teamLine.net = teamLine.ortg !== null && teamLine.drtg !== null ? teamLine.ortg - teamLine.drtg : null;
   const oppLine = { ...oc, ...rates(oc), ortg: teamLine.drtg, drtg: teamLine.ortg };
   const players = {};
+  // missed shots by each team while each player was on court (needs the lineup stamped on each play)
+  const hasLineup = (g.gameLog || []).some(e => e.rotKey);
+  const missOn = {}, oppMissOn = {};
+  if (hasLineup) (g.gameLog || []).forEach(e => {
+    if (!e.rotKey || !/^[23]ptMiss$/.test(e.statType)) return;
+    const opp = e.playerIndex === 'opponent';
+    if (!opp && typeof e.playerIndex !== 'number') return;
+    String(e.rotKey).split(',').map(Number).forEach(i => { const m = opp ? oppMissOn : missOn; m[i] = (m[i] || 0) + 1; });
+  });
   g.players.forEach((p, i) => {
     const key = playerKey(team, p.name);
     const on = g.rotations.filter(r => (r.players || []).includes(i));
@@ -371,6 +380,7 @@ const analyseGame = (g, team) => {
     players[key] = {
       key, name: p.name, number: p.number, played, ...c, pm: n0(p.stats.plusMinus),
       onOff, onDef, poss: onOff + onDef, onPts, onOpp, plays: usagePlays(p.stats, ljb[i] || 0),
+      onMiss: missOn[i] || 0, onOppMiss: oppMissOn[i] || 0, orebT: hasLineup ? c.oreb : 0, drebT: hasLineup ? c.dreb : 0,
       usg: onOff + onDef > 0 && teamPlays > 0 && rotPossAll > 0 ? 100 * usagePlays(p.stats, ljb[i] || 0) * rotPossAll / (onOff + onDef) / teamPlays : null,
     };
   });
@@ -400,8 +410,8 @@ const seasonTeam = (gameLines) => {
 };
 const seasonPlayer = (gameLines, key) => {
   const lines = gameLines.map(g => g.players[key]).filter(p => p && p.played);
-  const t = sumLines(lines, ['pm', 'onOff', 'onDef', 'poss', 'onPts', 'onOpp', 'plays']);
-  // usage over the season: her plays vs the team's plays, scaled by her share of possessions in those games
+  const t = sumLines(lines, ['pm', 'onOff', 'onDef', 'poss', 'onPts', 'onOpp', 'plays', 'onMiss', 'onOppMiss', 'orebT', 'drebT']);
+  // usage over the season: their plays vs the team's plays, scaled by their share of possessions in those games
   let teamPlays = 0, teamPoss = 0;
   gameLines.forEach(g => { const p = g.players[key]; if (p && p.played && p.poss > 0) { teamPlays += g.teamPlays; teamPoss += g.rotPossAll; } });
   const kept = [...lines].reverse().find(l => nameKey(l.name) === key) || lines[lines.length - 1];
@@ -413,7 +423,7 @@ const seasonPlayer = (gameLines, key) => {
 const perGame = (t, k) => div(t[k], t.gp);
 const per100 = (t, k) => div(100 * t[k], t.poss);
 
-// On/off: team ratings with her on the court vs off it, in the games she played
+// On/off: team ratings with them on the court vs off it, in the games they played
 const onOff = (gameLines, key) => {
   let on = { op: 0, dp: 0, pts: 0, opp: 0 }, all = { op: 0, dp: 0, pts: 0, opp: 0 };
   gameLines.forEach(g => {
@@ -712,7 +722,7 @@ const TeamScreen = ({ onOpen, theme, team, games, onImport, onDeleteGame, onSave
               </button>
             ))}
           </div>
-          <p className={`text-xs mt-2 ${theme.textMuted}`}>Tap a player for her analysis. Players are matched across games by name, so a changed jersey number doesn't split her stats.{canEdit ? ' If the same player was typed two different ways, use Merge players.' : ''}</p>
+          <p className={`text-xs mt-2 ${theme.textMuted}`}>Tap a player for their analysis. Players are matched across games by name, so a changed jersey number doesn't split their stats.{canEdit ? ' If the same player was typed two different ways, use Merge players.' : ''}</p>
         </>
       )}
 
@@ -744,7 +754,7 @@ const MergeModal = ({ theme, team, players, displayName, onClose, onSaveTeam }) 
   const sel = `w-full p-2.5 rounded-lg border ${theme.input}`;
   return (
     <Modal title="Merge players" theme={theme} onClose={onClose}>
-      <p className={`text-sm mb-3 ${theme.textMuted}`}>Use this when the same player was entered two ways (e.g. "Ellie" and "Elle"). Her stats are combined under the name you keep.</p>
+      <p className={`text-sm mb-3 ${theme.textMuted}`}>Use this when the same player was entered two ways (e.g. "Ellie" and "Elle"). Their stats are combined under the name you keep.</p>
       <label className="text-xs font-semibold">Player to merge</label>
       <select value={from} onChange={e => setFrom(e.target.value)} className={`${sel} mb-3`}>
         <option value="">Choose…</option>
@@ -867,7 +877,7 @@ const fmtStat = (def, v, single = false) => {
 const unit = (def) => (def.kind === PCT ? '%' : '');
 
 // ---------- Charts ----------
-const chartColors = (dark) => ({ main: dark ? '#f2700f' : '#ea580c', roll: dark ? '#10a99a' : '#0d9488', grid: dark ? '#374151' : '#e5e7eb', axis: dark ? '#9ca3af' : '#6b7280', avg: dark ? '#d1d5db' : '#4b5563', surface: dark ? '#1f2937' : '#ffffff' });
+const chartColors = (dark) => ({ team: dark ? '#9b6cf0' : '#7c3aed', main: dark ? '#f2700f' : '#ea580c', roll: dark ? '#10a99a' : '#0d9488', grid: dark ? '#374151' : '#e5e7eb', axis: dark ? '#9ca3af' : '#6b7280', avg: dark ? '#d1d5db' : '#4b5563', surface: dark ? '#1f2937' : '#ffffff' });
 const niceTicks = (lo, hi, n = 4) => {
   if (lo === hi) { lo -= 1; hi += 1; }
   const raw = (hi - lo) / n, mag = 10 ** Math.floor(Math.log10(raw)), step = [1, 2, 2.5, 5, 10].map(m => m * mag).find(s => s >= raw) || raw;
@@ -884,7 +894,7 @@ const TrendBadge = ({ tr, small, lowerBetter }) => {
 };
 
 // Game-by-game line, 3-game rolling average and the season average, with a hover/tap crosshair
-const LineChart = ({ values, labels, avg, rolling, def, darkMode, height = 230 }) => {
+const LineChart = ({ values, labels, avg, rolling, def, darkMode, height = 230, teamRef = null }) => {
   const [hover, setHover] = useState(null);
   const ref = React.useRef(null), wrap = React.useRef(null);
   // draw at the real on-screen width so text stays readable on phones
@@ -898,7 +908,7 @@ const LineChart = ({ values, labels, avg, rolling, def, darkMode, height = 230 }
   const W = boxW, H = boxW < 480 ? Math.round(height * 0.85) : height, L = 40, R = 10, T = 18, B = 26;
   const pts = values.map((v, i) => [i, v]).filter(([, v]) => v !== null);
   if (!pts.length) return <div ref={wrap} className="py-10 text-center text-sm opacity-70">No data for this stat in these games.</div>;
-  const all = [...pts.map(p => p[1]), ...(rolling || []).filter(v => v !== null), ...(avg !== null ? [avg] : [])];
+  const all = [...pts.map(p => p[1]), ...(rolling || []).filter(v => v !== null), ...(avg !== null ? [avg] : []), ...(teamRef !== null && teamRef !== undefined && isFinite(teamRef) ? [teamRef] : [])];
   let lo = Math.min(...all), hi = Math.max(...all);
   const padY = (hi - lo || Math.abs(hi) || 1) * 0.12; lo -= padY; hi += padY;
   if (def.kind === CNT && !def.signed && lo < 0) lo = 0;
@@ -928,6 +938,7 @@ const LineChart = ({ values, labels, avg, rolling, def, darkMode, height = 230 }
       <svg ref={ref} viewBox={`0 0 ${W} ${H}`} className="w-full h-auto touch-none" onPointerMove={move} onPointerDown={move} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setHover(null); }} role="img" aria-label={`${def.label} by game`}>
         {ticks.map(t => <g key={t}><line x1={L} x2={W - R} y1={y(t)} y2={y(t)} stroke={C.grid} strokeWidth="1" /><text x={L - 6} y={y(t) + 4} textAnchor="end" fontSize="11" fill={C.axis}>{tickFmt(t)}</text></g>)}
         {labels.map((l, i) => (n <= Math.max(8, Math.floor(W / 28)) || i % 2 === 0 || i === n - 1) && <text key={i} x={x(i)} y={H - 10} textAnchor="middle" fontSize="11" fill={C.axis}>{i + 1}</text>)}
+        {teamRef !== null && teamRef !== undefined && isFinite(teamRef) && <><line x1={L} x2={W - R} y1={y(teamRef)} y2={y(teamRef)} stroke={C.team} strokeWidth="1.5" strokeDasharray="2 4" /><text x={L + 4} y={y(teamRef) - 5} textAnchor="start" fontSize="11" fontWeight="700" fill={C.team}>Team avg {fmtStat(def, teamRef)}{unit(def)}</text></>}
         {avg !== null && <><line x1={L} x2={W - R} y1={y(avg)} y2={y(avg)} stroke={C.avg} strokeWidth="1.5" strokeDasharray="5 4" /><text x={W - R} y={y(avg) - 5} textAnchor="end" fontSize="11" fontWeight="700" fill={C.avg}>Season {fmtStat(def, avg)}{unit(def)}</text></>}
         {rolling && <path d={path(rolling)} fill="none" stroke={C.roll} strokeWidth="2" strokeLinejoin="round" />}
         <path d={path(values)} fill="none" stroke={C.main} strokeWidth="2" strokeLinejoin="round" />
@@ -938,14 +949,15 @@ const LineChart = ({ values, labels, avg, rolling, def, darkMode, height = 230 }
   );
 };
 
-const Sparkline = ({ values, darkMode }) => {
+const Sparkline = ({ values, darkMode, teamRef = null, color = null }) => {
   const C = chartColors(darkMode), W = 120, H = 34;
   const p = values.map((v, i) => [i, v]).filter(([, v]) => v !== null);
   if (p.length < 2) return <div className="h-[34px]" />;
-  const lo = Math.min(...p.map(q => q[1])), hi = Math.max(...p.map(q => q[1]));
+  const hasRef = teamRef !== null && teamRef !== undefined && isFinite(teamRef);
+  const lo = Math.min(...p.map(q => q[1]), ...(hasRef ? [teamRef] : [])), hi = Math.max(...p.map(q => q[1]), ...(hasRef ? [teamRef] : []));
   const x = (i) => 3 + (i * (W - 6)) / (values.length - 1), y = (v) => 4 + (H - 8) * (1 - (v - lo) / (hi - lo || 1));
   const last = p[p.length - 1];
-  return <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="w-full h-[34px] overflow-visible" aria-hidden="true"><path d={p.map(([i, v], k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')} fill="none" stroke={C.main} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" /><path d={`M${x(last[0]).toFixed(1)},${y(last[1]).toFixed(1)}h0`} stroke={C.main} strokeWidth="7" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg>;
+  return <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" className="w-full h-[34px] overflow-visible" aria-hidden="true">{hasRef && <line x1="0" x2={W} y1={y(teamRef)} y2={y(teamRef)} stroke={C.team} strokeWidth="1.5" strokeDasharray="2 3" vectorEffect="non-scaling-stroke" />}<path d={p.map(([i, v], k) => `${k ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')} fill="none" stroke={color || C.main} strokeWidth="2" strokeLinejoin="round" vectorEffect="non-scaling-stroke" /><path d={`M${x(last[0]).toFixed(1)},${y(last[1]).toFixed(1)}h0`} stroke={color || C.main} strokeWidth="7" strokeLinecap="round" vectorEffect="non-scaling-stroke" /></svg>;
 };
 
 const Segmented = ({ options, value, onChange, theme }) => (
@@ -956,35 +968,36 @@ const Segmented = ({ options, value, onChange, theme }) => (
 
 // ---------- Player stat definitions ----------
 const PLAYER_STATS = [
-  { group: 'Playing time', id: 'possG', label: 'Possessions on court', short: 'Poss', kind: RTG, neutral: true, dec: 0, get: r => r.p.poss / (r.gp || 1), help: 'Possessions she was on the court for (ours plus theirs), per game. About 2 possessions is a minute of play.' },
-  { group: 'Playing time', id: 'usg', label: 'Usage rate', short: 'USG%', kind: RTG, neutral: true, dec: 0, get: r => r.p.usg, help: 'Share of team plays she finished while on court (shots, free-throw trips, turnovers). With five players, 20% is an even share.' },
+  { group: 'Playing time', id: 'possG', label: 'Possessions on court', short: 'Poss', kind: RTG, neutral: true, dec: 0, get: r => r.p.poss / (r.gp || 1), help: 'Possessions they were on the court for (ours plus theirs), per game. About 2 possessions is a minute of play.' },
+  { group: 'Playing time', id: 'usg', label: 'Usage rate', short: 'USG%', kind: RTG, neutral: true, dec: 0, get: r => r.p.usg, help: 'Share of team plays they finished while on court (shots, free-throw trips, turnovers). With five players, 20% is an even share.' },
   { group: 'Scoring', id: 'pts', label: 'Points', short: 'PTS', kind: CNT, get: r => r.p.pts, help: 'Points scored.' },
   { group: 'Shooting', id: 'fgm', label: 'Field goals made', short: 'FGM', kind: CNT, get: r => r.p.fgm, help: 'Made 2s and 3s.' },
   { group: 'Shooting', id: 'fga', label: 'Field goal attempts', short: 'FGA', kind: CNT, neutral: true, get: r => r.p.fga, help: 'Shots taken (2s and 3s).' },
-  { group: 'Shooting', id: 'fgPct', label: 'Field goal %', short: 'FG%', kind: PCT, get: r => r.p.fgPct, help: 'Share of her 2s and 3s that go in.' },
+  { group: 'Shooting', id: 'fgPct', label: 'Field goal %', short: 'FG%', kind: PCT, get: r => r.p.fgPct, help: 'Share of their 2s and 3s that go in.' },
   { group: 'Shooting', id: 'fg3m', label: '3s made', short: '3PM', kind: CNT, get: r => r.p.fg3m, help: 'Made 3-point shots.' },
   { group: 'Shooting', id: 'fg3a', label: '3-point attempts', short: '3PA', kind: CNT, neutral: true, get: r => r.p.fg3a, help: '3-point shots taken.' },
-  { group: 'Shooting', id: 'fg3Pct', label: '3-point %', short: '3P%', kind: PCT, get: r => r.p.fg3Pct, help: 'Share of her 3-point shots that go in.' },
+  { group: 'Shooting', id: 'fg3Pct', label: '3-point %', short: '3P%', kind: PCT, get: r => r.p.fg3Pct, help: 'Share of their 3-point shots that go in.' },
   { group: 'Shooting', id: 'ftm', label: 'Free throws made', short: 'FTM', kind: CNT, get: r => r.p.ftm, help: 'Made free throws.' },
   { group: 'Shooting', id: 'fta', label: 'Free throw attempts', short: 'FTA', kind: CNT, get: r => r.p.fta, help: 'Free throws taken — a sign of attacking the basket.' },
-  { group: 'Shooting', id: 'ftPct', label: 'Free throw %', short: 'FT%', kind: PCT, get: r => r.p.ftPct, help: 'Share of her free throws that go in.' },
+  { group: 'Shooting', id: 'ftPct', label: 'Free throw %', short: 'FT%', kind: PCT, get: r => r.p.ftPct, help: 'Share of their free throws that go in.' },
   { group: 'Shooting', id: 'efgPct', label: 'Effective FG %', short: 'eFG%', kind: PCT, get: r => r.p.efgPct, help: 'Field goal % with 3s worth 1.5 times a 2.' },
   { group: 'Shooting', id: 'tsPct', label: 'True shooting %', short: 'TS%', kind: PCT, get: r => r.p.tsPct, help: 'Scoring efficiency including free throws: points per shooting chance.' },
   { group: 'Ball', id: 'ast', label: 'Assists', short: 'AST', kind: CNT, get: r => r.p.ast, help: 'Passes that led directly to a basket.' },
-  { group: 'Ball', id: 'to', label: 'Turnovers', short: 'TO', kind: CNT, hib: false, get: r => r.p.to, help: 'Possessions she lost without a shot. Lower is better.' },
+  { group: 'Ball', id: 'to', label: 'Turnovers', short: 'TO', kind: CNT, hib: false, get: r => r.p.to, help: 'Possessions they lost without a shot. Lower is better.' },
   { group: 'Ball', id: 'astTo', label: 'Assists per turnover', short: 'A/TO', kind: RATIO, dec: 1, get: r => r.p.astTo, help: 'Assists for every turnover. Above 1.0 is good decision-making.' },
   { group: 'Rebounds', id: 'oreb', label: 'Offensive rebounds', short: 'OREB', kind: CNT, get: r => r.p.oreb, help: 'Rebounds of our own misses.' },
   { group: 'Rebounds', id: 'dreb', label: 'Defensive rebounds', short: 'DREB', kind: CNT, get: r => r.p.dreb, help: 'Rebounds of opponent misses.' },
   { group: 'Rebounds', id: 'reb', label: 'Rebounds', short: 'REB', kind: CNT, get: r => r.p.reb, help: 'All rebounds.' },
+  { group: 'Rebounds', id: 'rebPct', label: 'Rebound rate', short: 'REB%', kind: PCT, get: r => (r.p.onMiss + r.p.onOppMiss >= 8 ? (r.p.orebT + r.p.drebT) / (r.p.onMiss + r.p.onOppMiss) : null), help: 'Share of all missed shots (both teams) this player rebounded while on court. Adjusts for playing time and for how many shots were missed.' },
   { group: 'Defence', id: 'stl', label: 'Steals', short: 'STL', kind: CNT, get: r => r.p.stl, help: 'Steals.' },
   { group: 'Defence', id: 'blk', label: 'Blocks', short: 'BLK', kind: CNT, get: r => r.p.blk, help: 'Blocked shots.' },
   { group: 'Defence', id: 'pf', label: 'Fouls', short: 'PF', kind: CNT, hib: false, get: r => r.p.pf, help: 'Personal fouls. Lower is better.' },
-  { group: 'Impact', id: 'pm', label: 'Plus / minus', short: '+/-', kind: CNT, signed: true, get: r => r.p.pm, help: 'Points scored minus points allowed while she was on court.' },
-  { group: 'Impact', id: 'onNet', label: 'On-court net rating', short: 'On Net', kind: RTG, signed: true, dec: 0, get: r => r.p.onNet, help: 'Team points scored minus allowed per 100 possessions while she was on court.' },
-  { group: 'Jump balls', id: 'forceJb', label: 'Forced jump balls', short: 'F JB', kind: CNT, get: r => r.p.forceJb, help: 'Held balls she forced on defence.' },
-  { group: 'Jump balls', id: 'concedeJb', label: 'Conceded jump balls', short: 'C JB', kind: CNT, hib: false, get: r => r.p.concedeJb, help: 'Times she was tied up holding the ball. Lower is better.' },
+  { group: 'Impact', id: 'pm', label: 'Plus / minus', short: '+/-', kind: CNT, signed: true, get: r => r.p.pm, help: 'Points scored minus points allowed while they were on court.' },
+  { group: 'Impact', id: 'onNet', label: 'On-court net rating', short: 'On Net', kind: RTG, signed: true, dec: 0, get: r => r.p.onNet, help: 'Team points scored minus allowed per 100 possessions while they were on court.' },
+  { group: 'Jump balls', id: 'forceJb', label: 'Forced jump balls', short: 'F JB', kind: CNT, get: r => r.p.forceJb, help: 'Held balls they forced on defence.' },
+  { group: 'Jump balls', id: 'concedeJb', label: 'Conceded jump balls', short: 'C JB', kind: CNT, hib: false, get: r => r.p.concedeJb, help: 'Times they were tied up holding the ball. Lower is better.' },
 ];
-const PLAYER_TREND_KEYS = ['pts', 'reb', 'ast', 'to', 'efgPct', 'tsPct', 'fg3a', 'fg3Pct', 'ftPct', 'usg', 'stl', 'oreb', 'pm', 'onNet'];
+const PLAYER_TREND_KEYS = ['pts', 'reb', 'rebPct', 'ast', 'to', 'efgPct', 'tsPct', 'fg3a', 'fg3Pct', 'ftPct', 'usg', 'stl', 'oreb', 'pm', 'onNet'];
 const ROSTER_KEYS = ['possG', 'pts', 'reb', 'oreb', 'ast', 'stl', 'blk', 'to', 'pf', 'fgPct', 'fg3m', 'fg3Pct', 'ftPct', 'efgPct', 'tsPct', 'usg', 'pm', 'onNet'];
 const pDef = (id) => PLAYER_STATS.find(d => d.id === id);
 
@@ -997,6 +1010,12 @@ const playerGameRow = (gl, key) => {
 const playerSeasonRow = (gameLines, key) => {
   const s = seasonPlayer(gameLines, key);
   return { p: { ...s, onNet: onNetOf(s.onOff, s.onDef, s.onPts, s.onOpp) }, gp: s.gp, poss: s.poss };
+};
+// The team's typical player: all players' games pooled, so per-game = per player-game and per-100 = per player-possession
+const teamPlayerRow = (gameLines) => {
+  const lines = gameLines.flatMap(gl => Object.values(gl.players).filter(p => p.played));
+  const t = sumLines(lines, ['pm', 'onOff', 'onDef', 'poss', 'onPts', 'onOpp', 'plays', 'onMiss', 'onOppMiss', 'orebT', 'drebT']);
+  return { p: { ...t, ...rates(t), usg: 20, onNet: onNetOf(t.onOff, t.onDef, t.onPts, t.onOpp) }, gp: lines.length, poss: t.poss };
 };
 const gameLabel = (gl) => ({ title: `vs ${gl.opp}`, sub: `${fmtDate(gl.date)} · ${gl.result} ${gl.us}–${gl.them}` });
 
@@ -1030,7 +1049,7 @@ const signed = (v, d = 1) => {
 const toneOf = (v, cut = 0) => (v === null || v === undefined ? '' : v > cut ? 'text-green-500' : v < -cut ? 'text-red-400' : '');
 
 // Chart popup for any stat over any set of game rows
-const StatChartModal = ({ def, rows, labels, season, mode, theme, darkMode, onClose, subject = 'team' }) => {
+const StatChartModal = ({ def, rows, labels, season, mode, theme, darkMode, onClose, subject = 'team', teamRef = null }) => {
   const values = rows.map(r => statValue(def, r, mode));
   const tr = trend(values, def.hib !== false);
   const avg = statValue(def, season, mode);
@@ -1051,15 +1070,16 @@ const StatChartModal = ({ def, rows, labels, season, mode, theme, darkMode, onCl
         <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${better === true ? 'text-green-500' : better === false ? 'text-red-400' : ''}`}>{fmtStat(def, l3)}{l3 !== null ? unit(def) : ''}</div><div className={`text-[11px] ${theme.textMuted}`}>Last 3 games</div></div>
         <div className={`rounded-lg p-2 ${theme.inset}`}><div className="text-lg font-black">{best === null ? '–' : `${fmtStat(def, best, true)}${unit(def)}`}</div><div className={`text-[11px] ${theme.textMuted}`}>{def.neutral ? 'Highest' : 'Best game'}</div></div>
       </div>
-      <LineChart values={values} labels={labels} avg={avg} rolling={tr.rolling} def={def} darkMode={darkMode} />
+      <LineChart values={values} labels={labels} avg={avg} rolling={tr.rolling} def={def} darkMode={darkMode} teamRef={teamRef} />
       <div className={`flex flex-wrap gap-x-4 gap-y-1 text-xs mt-1 ${theme.textMuted}`}>
         <span><span style={{ color: C.main }}>●━</span> Each game</span>
         <span><span style={{ color: C.roll }}>━━</span> 3-game average</span>
         <span>┄ Season average</span>
-        <span>{subject === 'player' ? 'Numbers along the bottom are her games, oldest to newest' : 'Numbers along the bottom are games, oldest to newest'}</span>
+        {teamRef !== null && teamRef !== undefined && isFinite(teamRef) && <span><span style={{ color: C.team }}>┈┈</span> Team average ({def.kind === CNT ? (mode === 'per100' ? 'typical player per 100 possessions' : 'typical player per game') : 'whole team'})</span>}
+        <span>{subject === 'player' ? 'Numbers along the bottom are their games, oldest to newest' : 'Numbers along the bottom are games, oldest to newest'}</span>
       </div>
       <p className="text-sm mt-3">{def.help}</p>
-      {def.kind === CNT && mode === 'per100' && <p className={`text-xs mt-1 ${theme.textMuted}`}>{subject === 'player' ? 'Per 100 possessions she was on court (50 ours and 50 theirs), so playing time doesn\'t hide her rate.' : 'Per 100 possessions = per 50 of ours and 50 of theirs, so fast and slow games compare fairly.'}</p>}
+      {def.kind === CNT && mode === 'per100' && <p className={`text-xs mt-1 ${theme.textMuted}`}>{subject === 'player' ? 'Per 100 possessions they were on court (50 ours and 50 theirs), so playing time doesn\'t hide their rate.' : 'Per 100 possessions = per 50 of ours and 50 of theirs, so fast and slow games compare fairly.'}</p>}
     </Modal>
   );
 };
@@ -1129,7 +1149,7 @@ const StatTable = ({ defs, rows, metas, season, last5, mode, theme, darkMode, on
   );
 };
 
-const TrendsGrid = ({ defs, rows, season, mode, theme, darkMode, onPick, who = 'team' }) => {
+const TrendsGrid = ({ defs, rows, season, mode, theme, darkMode, onPick, who = 'team', teamRow = null }) => {
   const cards = defs.map(d => {
     const values = rows.map(r => statValue(d, r, mode));
     const tr = trend(values, d.hib !== false);
@@ -1143,7 +1163,7 @@ const TrendsGrid = ({ defs, rows, season, mode, theme, darkMode, onPick, who = '
         {up.length > 0 && <p><span className="text-green-500 font-bold">▲ Improving:</span> {up.map(c => c.d.hib === false ? `${c.d.label} (falling — good)` : c.d.label).join(', ')}</p>}
         {down.length > 0 && <p><span className="text-red-400 font-bold">▼ Getting worse:</span> {down.map(c => c.d.hib === false ? `${c.d.label} (rising — bad)` : c.d.label).join(', ')}</p>}
         {!up.length && !down.length && <p className={theme.textMuted}>No clear trends yet — everything is holding steady.</p>}
-        <p className={`text-xs mt-1 ${theme.textMuted}`}>A trend needs at least 4 games and a change larger than {who === 'player' ? 'her' : 'the'} usual game-to-game ups and downs.</p>
+        <p className={`text-xs mt-1 ${theme.textMuted}`}>A trend needs at least 4 games and a change larger than {who === 'player' ? 'their' : 'the'} usual game-to-game ups and downs.{teamRow ? <> <span style={{ color: chartColors(darkMode).roll }}>━━ Teal line</span> = 3-game moving average · <span style={{ color: chartColors(darkMode).team }}>┈┈ dotted purple line</span> = team average (typical player{mode === 'per100' ? ' per 100 possessions' : ' per game'}). Tap a card for every game.</> : null}</p>
       </Card>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2">
         {cards.map(c => (
@@ -1156,8 +1176,10 @@ const TrendsGrid = ({ defs, rows, season, mode, theme, darkMode, onPick, who = '
               <span className="text-xl font-black">{fmtStat(c.d, c.avg)}{c.avg !== null ? unit(c.d) : ''}</span>
               <span className={`text-[11px] ${theme.textMuted}`}>season</span>
             </div>
-            <Sparkline values={c.values} darkMode={darkMode} />
-            <div className={`text-[11px] ${theme.textMuted}`}>Last 3: <b className={theme.text}>{fmtStat(c.d, c.l3)}{c.l3 !== null ? unit(c.d) : ''}</b></div>
+            {(() => { const ref = teamRow && c.d.id !== 'possG' ? statValue(c.d, teamRow, mode) : null; return (<>
+              <Sparkline values={who === 'player' ? c.tr.rolling : c.values} darkMode={darkMode} teamRef={ref} color={who === 'player' ? chartColors(darkMode).roll : null} />
+              <div className={`text-[11px] ${theme.textMuted} flex flex-wrap justify-between gap-x-2`}><span>Last 3: <b className={theme.text}>{fmtStat(c.d, c.l3)}{c.l3 !== null ? unit(c.d) : ''}</b></span>{ref !== null && ref !== undefined && isFinite(ref) && <span style={{ color: chartColors(darkMode).team }}>Team avg <b>{fmtStat(c.d, ref)}{unit(c.d)}</b></span>}</div>
+            </>); })()}
           </button>
         ))}
       </div>
@@ -1386,17 +1408,17 @@ const LineupsView = ({ A, theme, focusKey }) => {
   const minSel = (val, set, opts) => <select value={val} onChange={e => set(Number(e.target.value))} className={`p-1.5 rounded-lg border text-xs ${theme.input}`}>{opts.map(o => <option key={o} value={o}>{o}+ poss</option>)}</select>;
   return (
     <div className="grid lg:grid-cols-2 gap-3">
-      <Card theme={theme} title={focusKey ? 'Her 5-player lineups' : '5-player lineups'} right={fiveView !== 'used' && minSel(minF, setMinF, MIN_FIVES)} className="lg:row-span-2">
+      <Card theme={theme} title={focusKey ? 'Their 5-player lineups' : '5-player lineups'} right={fiveView !== 'used' && minSel(minF, setMinF, MIN_FIVES)} className="lg:row-span-2">
         <Segmented theme={theme} value={fiveView} onChange={setFiveView} options={[['best', 'Best'], ['worst', 'Worst'], ['used', 'Most used']]} />
         <div className="mt-2">
           {fiveList.length ? fiveList.map((x, i) => <LineupRow key={x.key} x={x} names={names} theme={theme} focusKey={focusKey} rank={i + 1} />) : <p className={`text-sm py-3 ${theme.textMuted}`}>No lineup has played {minF}+ possessions together yet. Try a lower minimum.</p>}
         </div>
         <p className={`text-xs mt-2 ${theme.textMuted}`}>Net = points scored minus allowed per 100 possessions with those five on court. Small samples swing wildly, so raise the minimum to see lineups you can trust.</p>
       </Card>
-      <Card theme={theme} title={focusKey ? 'Her best 3-player groups' : 'Best 3-player groups'} right={minSel(minP, setMinP, MIN_TRIOS)}>
+      <Card theme={theme} title={focusKey ? 'Their best 3-player groups' : 'Best 3-player groups'} right={minSel(minP, setMinP, MIN_TRIOS)}>
         {pBest.length ? pBest.map((x, i) => <LineupRow key={x.key} x={x} names={names} theme={theme} focusKey={focusKey} rank={i + 1} />) : <p className={`text-sm py-3 ${theme.textMuted}`}>No 3-player groups with {minP}+ possessions yet.</p>}
       </Card>
-      <Card theme={theme} title={focusKey ? 'Her toughest 3-player groups' : 'Worst 3-player groups'}>
+      <Card theme={theme} title={focusKey ? 'Their toughest 3-player groups' : 'Worst 3-player groups'}>
         {pWorst.length ? pWorst.map((x, i) => <LineupRow key={x.key} x={x} names={names} theme={theme} focusKey={focusKey} rank={i + 1} />) : <p className={`text-sm py-3 ${theme.textMuted}`}>Not enough 3-player groups yet.</p>}
         <p className={`text-xs mt-2 ${theme.textMuted}`}>3-player groups count every possession those three shared the court, whoever the other two were.</p>
       </Card>
@@ -1416,7 +1438,7 @@ const LineupsView = ({ A, theme, focusKey }) => {
               ))}</tbody>
             </table>
           </div>
-          <p className={`text-xs mt-2 ${theme.textMuted}`}>How the team does per 100 possessions with each player on the court vs on the bench, in the games she played. A big positive difference often points to a quiet difference-maker. "–" = under 20 possessions off court.</p>
+          <p className={`text-xs mt-2 ${theme.textMuted}`}>How the team does per 100 possessions with each player on the court vs on the bench, in the games they played. A big positive difference often points to a quiet difference-maker. "–" = under 20 possessions off court.</p>
         </Card>
       )}
     </div>
@@ -1696,14 +1718,14 @@ const obsShotDiet = (A, key) => {
   const heavy = [...zs].sort((a, b) => b.share - a.share)[0];
   const better = [...zs].filter(z => z !== heavy).sort((a, b) => b.pps - a.pps)[0];
   if (heavy && heavy.share >= 0.25 && better && heavy.pct < heavy.exp - 0.05 && better.pps >= heavy.pps + 0.25)
-    return [{ tone: 'bad', title: 'Shot diet', detail: `${pctTxt(heavy.share)} of her shots come from the ${heavy.label} where she makes ${pctTxt(heavy.pct)}; from the ${better.label} she makes ${pctTxt(better.pct)} (${better.m}/${better.a})`, w: 1.1 }];
+    return [{ tone: 'bad', title: 'Shot diet', detail: `${pctTxt(heavy.share)} of their shots come from the ${heavy.label} where they make ${pctTxt(heavy.pct)}; from the ${better.label} they make ${pctTxt(better.pct)} (${better.m}/${better.a})`, w: 1.1 }];
   if (better && better.share < 0.15 && better.pps >= pr.all.pps + 0.3 && better.a >= 6)
-    return [{ tone: 'good', title: `Underused spot: ${better.label}`, detail: `She makes ${better.m}/${better.a} (${pctTxt(better.pct)}) there but it's only ${pctTxt(better.share)} of her shots`, w: 0.9 }];
+    return [{ tone: 'good', title: `Underused spot: ${better.label}`, detail: `They make ${better.m}/${better.a} (${pctTxt(better.pct)}) there but it's only ${pctTxt(better.share)} of their shots`, w: 0.9 }];
   return [];
 };
 const playerObservations = (A, key) => [...roleCheck(A, key), ...obsShotDiet(A, key)];
 
-// #24 milestones, #25 hidden contributions, #26 improvement against her own baseline
+// #24 milestones, #25 hidden contributions, #26 improvement against their own baseline
 const playerHighlights = (A, key) => {
   const out = [];
   const games = A.gameLines.filter(g => playerGameRow(g, key));
@@ -1711,7 +1733,7 @@ const playerHighlights = (A, key) => {
   if (rows.length >= 3) {
     const last = rows[rows.length - 1], lastG = games[games.length - 1], prev = rows.slice(0, -1);
     const M = [['pts', 'points', 6], ['reb', 'rebounds', 5], ['ast', 'assists', 3], ['stl', 'steals', 3], ['blk', 'blocks', 2], ['oreb', 'offensive rebounds', 4]];
-    M.forEach(([k, w, floor]) => { const pm = Math.max(...prev.map(r => r[k] || 0)); if ((last[k] || 0) >= floor && last[k] > pm) out.push({ tone: 'good', title: `New season high: ${last[k]} ${last[k] === 1 ? w.replace(/s$/, '') : w}`, detail: `In her latest game, vs ${lastG.opp}`, w: 1.5 }); });
+    M.forEach(([k, w, floor]) => { const pm = Math.max(...prev.map(r => r[k] || 0)); if ((last[k] || 0) >= floor && last[k] > pm) out.push({ tone: 'good', title: `New season high: ${last[k]} ${last[k] === 1 ? w.replace(/s$/, '') : w}`, detail: `In their latest game, vs ${lastG.opp}`, w: 1.5 }); });
     if (last.fg3m > 0 && prev.every(r => !r.fg3m)) out.push({ tone: 'good', title: 'First 3-pointer of the season', detail: `vs ${lastG.opp}${last.fg3m > 1 ? ` — and ${last.fg3m} of them` : ''}`, w: 1.5 });
     const bests = M.slice(0, 4).map(([k, w]) => { const i = rows.reduce((bi, r, j) => ((r[k] || 0) > (rows[bi][k] || 0) ? j : bi), 0); return rows[i][k] ? `${rows[i][k]} ${rows[i][k] === 1 ? w.replace(/s$/, '') : w} (vs ${games[i].opp})` : null; }).filter(Boolean);
     if (bests.length) out.push({ tone: 'info', title: 'Season bests', detail: bests.join(' · '), w: 0.6 });
@@ -1727,7 +1749,7 @@ const playerHighlights = (A, key) => {
         out.push({ tone: 'good', title: `Quiet difference-maker: ${w}`, detail: `${r === 1 ? 'Leads the team' : '2nd on the team'} in ${w} per 100 possessions (${fx(per100(me, id))}) — value that doesn't show up in points`, w: 1.2 - r / 10 });
       });
       const oo = onOff(A.gameLines, key);
-      if (oo.off.poss >= 40 && oo.diff !== null && oo.diff >= 5) out.push({ tone: 'good', title: 'Team plays better with her', detail: `The team is ${signed(oo.diff)} per 100 possessions better with her on court, despite modest scoring`, w: 1.1 });
+      if (oo.off.poss >= 40 && oo.diff !== null && oo.diff >= 5) out.push({ tone: 'good', title: 'Team plays better with them', detail: `The team is ${signed(oo.diff)} per 100 possessions better with them on court, despite modest scoring`, w: 1.1 });
     }
   }
   if (rows.length >= 8) {
@@ -1745,7 +1767,7 @@ const playerHighlights = (A, key) => {
       ['Getting to the line', r => (r.fga >= 8 ? r.fta / r.fga : null), 0.1, v => `${fx(v, 2)} free throws per shot`, false],
     ];
     const ups = C.map(([label, f, minGap, fmt, low]) => { const a = f(early), b = f(late); if (a === null || b === null) return null; const gain = low ? a - b : b - a; const rel = a ? gain / Math.abs(a) : gain > 0 ? 1 : 0; return gain >= minGap && rel >= 0.25 ? { label, a, b, fmt, rel } : null; }).filter(Boolean).sort((x, y) => y.rel - x.rel).slice(0, 2);
-    ups.forEach(u => out.push({ tone: 'good', title: `${u.label}: big step up`, detail: `${u.fmt(u.a)} in her first ${k} games → ${u.fmt(u.b)} in her last ${k}`, w: 1.1 + Math.min(u.rel, 1) / 5 }));
+    ups.forEach(u => out.push({ tone: 'good', title: `${u.label}: big step up`, detail: `${u.fmt(u.a)} in their first ${k} games → ${u.fmt(u.b)} in their last ${k}`, w: 1.1 + Math.min(u.rel, 1) / 5 }));
   }
   return out.sort((a, b) => b.w - a.w).slice(0, 6);
 };
@@ -1919,7 +1941,7 @@ const GameFlowChart = ({ gl, team, theme, darkMode }) => {
       s.pm = 0;
     });
     // points scored minus allowed during each shift: use the players the app credited with each score
-    // (pmPlayers, else the lineup on the play) and give the score to her shift nearest that play
+    // (pmPlayers, else the lineup on the play) and give the score to their shift nearest that play
     log.filter(e => e.pts).forEach(e => {
       const credited = e.pmPlayers || (e.rotKey ? String(e.rotKey).split(',').map(Number) : []);
       if (!credited.includes(i)) return;
@@ -2167,7 +2189,7 @@ const GameView = ({ gl, A, team, theme, darkMode, onClose, refreshedAt }) => {
           </tbody>
         </table>
       </div>
-      <p className={`text-xs ${theme.textMuted} mt-4`}>REB (off/def) · TO (live/dead) · JB (forced/conceded) · O/DRate = team points scored / allowed per 100 possessions with her on court (green = top 3, red = bottom 3) · Poss = possessions on court</p>
+      <p className={`text-xs ${theme.textMuted} mt-4`}>REB (off/def) · TO (live/dead) · JB (forced/conceded) · O/DRate = team points scored / allowed per 100 possessions with them on court (green = top 3, red = bottom 3) · Poss = possessions on court</p>
     </div>
   );
 
@@ -2429,6 +2451,7 @@ const TeamAnalysis = ({ team, A, theme, darkMode, subset }) => {
   const [mode, setMode] = useState(() => { try { return localStorage.getItem('analysisMode') || 'game'; } catch (e) { return 'game'; } });
   const [heat, setHeat] = useState(true);
   const [pick, setPick] = useState(null);
+  useEffect(() => { if (tab === 'trends') setMode('per100'); }, []); // Trends opens per 100 possessions
   useEffect(() => { try { localStorage.setItem('analysisTeamTab', tab); localStorage.setItem('analysisMode', mode); } catch (e) {} }, [tab, mode]);
   const S = A.season;
   const rows = A.gameLines.map(gameRow), season = seasonRow(A.gameLines), last5 = A.gameLines.length > 5 ? seasonRow(A.gameLines.slice(-5)) : null;
@@ -2447,7 +2470,7 @@ const TeamAnalysis = ({ team, A, theme, darkMode, subset }) => {
         <Tile theme={theme} label="Off. rebound %" value={pctTxt(S.orebPct)} sub={`${(S.oreb / S.gp).toFixed(1)} a game`} />
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <Segmented theme={theme} value={tab} onChange={setTab} options={[['overview', 'Overview'], ['log', 'Game Log'], ['trends', 'Trends'], ['shots', 'Shots'], ['lineups', 'Lineups']]} />
+        <Segmented theme={theme} value={tab} onChange={(t) => { setTab(t); if (t === 'trends') setMode('per100'); }} options={[['overview', 'Overview'], ['log', 'Game Log'], ['trends', 'Trends'], ['shots', 'Shots'], ['lineups', 'Lineups']]} />
         {showMode && <Segmented theme={theme} value={mode} onChange={setMode} options={[['game', 'Per game'], ['per100', 'Per 100 poss']]} />}
       </div>
       {tab === 'log' && (
@@ -2492,11 +2515,11 @@ const playTypeOnOff = (A, team) => {
     games.push(gl.key);
     const keys = g.players.map(p => playerKey(team, p.name));
     const played = new Set(keys.filter(k => gl.players[k] && gl.players[k].played));
-    const P = (k) => (out[k] = out[k] || { onPoss: 0, offPoss: 0, Transition: { on: 0, off: 0 }, HalfCourt: { on: 0, off: 0 }, '2ndChance': { on: 0, off: 0 } });
-    // possessions with her on court vs off, in this game
-    let gamePoss = 0; const onP = {};
-    g.rotations.forEach(r => { const n = n0(r.offPoss) + n0(r.defPoss); gamePoss += n; (r.players || []).forEach(i => { if (keys[i]) onP[keys[i]] = (onP[keys[i]] || 0) + n; }); });
-    played.forEach(k => { P(k).onPoss += onP[k] || 0; P(k).offPoss += gamePoss - (onP[k] || 0); });
+    const P = (k) => (out[k] = out[k] || { onPoss: 0, offPoss: 0, onOffPoss: 0, onDefPoss: 0, Transition: { on: 0, off: 0, for: 0, against: 0 }, HalfCourt: { on: 0, off: 0, for: 0, against: 0 }, '2ndChance': { on: 0, off: 0, for: 0, against: 0 } });
+    // possessions with them on court vs off, in this game
+    let gamePoss = 0; const onP = {}, onO = {}, onD = {};
+    g.rotations.forEach(r => { const n = n0(r.offPoss) + n0(r.defPoss); gamePoss += n; (r.players || []).forEach(i => { const k = keys[i]; if (!k) return; onP[k] = (onP[k] || 0) + n; onO[k] = (onO[k] || 0) + n0(r.offPoss); onD[k] = (onD[k] || 0) + n0(r.defPoss); }); });
+    played.forEach(k => { P(k).onPoss += onP[k] || 0; P(k).offPoss += gamePoss - (onP[k] || 0); P(k).onOffPoss += onO[k] || 0; P(k).onDefPoss += onD[k] || 0; });
     // every scoring play with its play type and the lineup on court
     annotatePlayTypes(g, gameFlow(g).entries).forEach(e => {
       if (!e.pts || !e.rotKey) return;
@@ -2505,14 +2528,14 @@ const playTypeOnOff = (A, team) => {
       if (!cat) return;
       const sign = e.playerIndex === 'opponent' ? -1 : 1;
       const on = new Set(String(e.rotKey).split(',').map(Number).map(i => keys[i]));
-      played.forEach(k => { P(k)[cat][on.has(k) ? 'on' : 'off'] += sign * e.pts; });
+      played.forEach(k => { P(k)[cat][on.has(k) ? 'on' : 'off'] += sign * e.pts; if (on.has(k)) P(k)[cat][sign > 0 ? 'for' : 'against'] += e.pts; });
     });
   });
   return { players: out, games: games.length };
 };
 
 // ---------- Player Analysis (Step 7) ----------
-// Plain-English strengths and focus areas from her numbers, compared with teammates and expectations
+// Plain-English strengths and focus areas from their numbers, compared with teammates and expectations
 const playerInsights = (A, key) => {
   const strengths = [], focus = [];
   const me = A.players.find(p => p.key === key);
@@ -2537,11 +2560,11 @@ const playerInsights = (A, key) => {
   if (shots.length >= 15) {
     const pr = shotProfile(shots, A.expected), team = shotProfile(A.shots, A.expected);
     const mk = pr.all.pct - pr.xPct;
-    if (mk >= 0.04) strengths.push({ title: 'Shot making', detail: `Makes ${pctTxt(pr.all.pct)} of her shots vs ${pctTxt(pr.xPct)} expected from where she shoots`, w: 1.2 });
-    if (mk <= -0.04) focus.push({ title: 'Finishing', detail: `Makes ${pctTxt(pr.all.pct)} of her shots vs ${pctTxt(pr.xPct)} expected from where she shoots — extra finishing reps`, w: 1.2 });
+    if (mk >= 0.04) strengths.push({ title: 'Shot making', detail: `Makes ${pctTxt(pr.all.pct)} of their shots vs ${pctTxt(pr.xPct)} expected from where they shoot`, w: 1.2 });
+    if (mk <= -0.04) focus.push({ title: 'Finishing', detail: `Makes ${pctTxt(pr.all.pct)} of their shots vs ${pctTxt(pr.xPct)} expected from where they shoot — extra finishing reps`, w: 1.2 });
     const aS = pr.grades[0].share, tA = team.grades[0].share;
-    if (aS - tA >= 0.07) strengths.push({ title: 'Shot selection', detail: `${pctTxt(aS)} of her shots are A-grade vs ${pctTxt(tA)} for the team`, w: 1.1 });
-    if (tA - aS >= 0.07) focus.push({ title: 'Shot selection', detail: `Only ${pctTxt(aS)} of her shots are A-grade vs ${pctTxt(tA)} for the team — look for better looks`, w: 1.1 });
+    if (aS - tA >= 0.07) strengths.push({ title: 'Shot selection', detail: `${pctTxt(aS)} of their shots are A-grade vs ${pctTxt(tA)} for the team`, w: 1.1 });
+    if (tA - aS >= 0.07) focus.push({ title: 'Shot selection', detail: `Only ${pctTxt(aS)} of their shots are A-grade vs ${pctTxt(tA)} for the team — look for better looks`, w: 1.1 });
     const zs = pr.zones.filter(z => z.a >= 8);
     const hot = [...zs].sort((a, b) => b.diff - a.diff)[0], cold = [...zs].sort((a, b) => a.diff - b.diff)[0];
     if (hot && hot.diff >= 0.08) strengths.push({ title: `Hot spot: ${hot.label}`, detail: `${hot.m}/${hot.a} (${pctTxt(hot.pct)}) vs ${pctTxt(hot.exp)} expected`, w: 0.9 });
@@ -2553,14 +2576,14 @@ const playerInsights = (A, key) => {
   }
   const oo = onOff(A.gameLines, key);
   if (oo.off.poss >= 40 && oo.diff !== null) {
-    if (oo.diff >= 8) strengths.push({ title: 'Team impact', detail: `Team is ${signed(oo.diff)} per 100 possessions better with her on court`, w: 1 });
-    if (oo.diff <= -8) focus.push({ title: 'Team impact', detail: `Team is ${signed(oo.diff)} per 100 possessions with her on court vs off`, w: 0.8 });
+    if (oo.diff >= 8) strengths.push({ title: 'Team impact', detail: `Team is ${signed(oo.diff)} per 100 possessions better with them on court`, w: 1 });
+    if (oo.diff <= -8) focus.push({ title: 'Team impact', detail: `Team is ${signed(oo.diff)} per 100 possessions with them on court vs off`, w: 0.8 });
   }
   const rows = A.gameLines.map(g => playerGameRow(g, key)).filter(Boolean);
   [['pts', 'Points'], ['tsPct', 'Scoring efficiency'], ['reb', 'Rebounds'], ['to', 'Turnovers']].forEach(([id, label]) => {
     const d = pDef(id); const tr = trend(rows.map(r => statValue(d, r, 'per100')), d.hib !== false);
-    if (tr.dir > 0) strengths.push({ title: `${label} trending the right way`, detail: 'Clear improvement across her games', w: 0.6 });
-    if (tr.dir < 0) focus.push({ title: `${label} trending the wrong way`, detail: 'Worse across her recent games than earlier', w: 0.6 });
+    if (tr.dir > 0) strengths.push({ title: `${label} trending the right way`, detail: 'Clear improvement across their games', w: 0.6 });
+    if (tr.dir < 0) focus.push({ title: `${label} trending the wrong way`, detail: 'Worse across their recent games than earlier', w: 0.6 });
   });
   const top = (l) => l.sort((a, b) => b.w - a.w).filter((x, i, arr) => arr.findIndex(y => y.title === x.title) === i).slice(0, 4);
   return { strengths: top(strengths), focus: top(focus) };
@@ -2597,7 +2620,7 @@ const PlayerProfile = ({ A, pkey, theme, darkMode, mode, setMode, onBack }) => {
         <div className="text-[11px] opacity-90 mt-1 text-right">{mode === 'per100' ? 'per 100 possessions on court' : 'per game'}</div>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-        <Segmented theme={theme} value={tab} onChange={setTab} options={[['overview', 'Overview'], ['log', 'Game Log'], ['trends', 'Trends'], ['shots', 'Shots'], ['lineups', 'Lineups']]} />
+        <Segmented theme={theme} value={tab} onChange={(t) => { setTab(t); if (t === 'trends') setMode('per100'); }} options={[['overview', 'Overview'], ['log', 'Game Log'], ['trends', 'Trends'], ['shots', 'Shots'], ['lineups', 'Lineups']]} />
         {showMode && <Segmented theme={theme} value={mode} onChange={setMode} options={[['game', 'Per game'], ['per100', 'Per 100 poss']]} />}
       </div>
       {tab === 'overview' && (
@@ -2607,7 +2630,7 @@ const PlayerProfile = ({ A, pkey, theme, darkMode, mode, setMode, onBack }) => {
             {ins.strengths.length ? <ul className="space-y-2">{ins.strengths.map(x => <li key={x.title} className="flex gap-2"><span className="text-green-500 font-black">▲</span><div><div className="font-semibold text-sm">{x.title}</div><div className={`text-xs ${theme.textMuted}`}>{x.detail}</div></div></li>)}</ul> : <p className={`text-sm ${theme.textMuted}`}>Nothing stands out yet — more games will tell.</p>}
           </Card>
           <Card theme={theme} title="Focus areas">
-            {ins.focus.length ? <ul className="space-y-2">{ins.focus.map(x => <li key={x.title} className="flex gap-2"><span className="text-amber-500 font-black">●</span><div><div className="font-semibold text-sm">{x.title}</div><div className={`text-xs ${theme.textMuted}`}>{x.detail}</div></div></li>)}</ul> : <p className={`text-sm ${theme.textMuted}`}>No clear weak spots in her numbers so far.</p>}
+            {ins.focus.length ? <ul className="space-y-2">{ins.focus.map(x => <li key={x.title} className="flex gap-2"><span className="text-amber-500 font-black">●</span><div><div className="font-semibold text-sm">{x.title}</div><div className={`text-xs ${theme.textMuted}`}>{x.detail}</div></div></li>)}</ul> : <p className={`text-sm ${theme.textMuted}`}>No clear weak spots in their numbers so far.</p>}
           </Card>
           {(() => { const o = playerObservations(A, pkey); return o.length ? <ObsCard title="Observations" items={o} theme={theme} className="lg:col-span-2" empty="" /> : null; })()}
           <Card theme={theme} title="Shooting">
@@ -2618,27 +2641,27 @@ const PlayerProfile = ({ A, pkey, theme, darkMode, mode, setMode, onBack }) => {
           </Card>
           <Card theme={theme} title="On / off court">
             <div className="grid grid-cols-3 gap-2 text-center">
-              <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${toneOf(oo.on.net, 0.5)}`}>{signed(oo.on.net)}</div><div className={`text-[11px] ${theme.textMuted}`}>Net with her on</div></div>
-              <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${toneOf(oo.off.net, 0.5)}`}>{oo.off.poss >= 20 ? signed(oo.off.net) : '–'}</div><div className={`text-[11px] ${theme.textMuted}`}>Net with her off</div></div>
+              <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${toneOf(oo.on.net, 0.5)}`}>{signed(oo.on.net)}</div><div className={`text-[11px] ${theme.textMuted}`}>Net with their on</div></div>
+              <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${toneOf(oo.off.net, 0.5)}`}>{oo.off.poss >= 20 ? signed(oo.off.net) : '–'}</div><div className={`text-[11px] ${theme.textMuted}`}>Net with their off</div></div>
               <div className={`rounded-lg p-2 ${theme.inset}`}><div className={`text-lg font-black ${toneOf(oo.diff, 0.5)}`}>{oo.off.poss >= 20 ? signed(oo.diff) : '–'}</div><div className={`text-[11px] ${theme.textMuted}`}>Difference</div></div>
             </div>
-            <p className={`text-xs mt-2 ${theme.textMuted}`}>On court for {oo.on.poss} possessions (ORtg {oo.on.ortg === null ? '–' : oo.on.ortg.toFixed(0)}, DRtg {oo.on.drtg === null ? '–' : oo.on.drtg.toFixed(0)}); off for {oo.off.poss} in the games she played. Plus/minus {me.pm > 0 ? '+' : ''}{me.pm}.</p>
+            <p className={`text-xs mt-2 ${theme.textMuted}`}>On court for {oo.on.poss} possessions (ORtg {oo.on.ortg === null ? '–' : oo.on.ortg.toFixed(0)}, DRtg {oo.on.drtg === null ? '–' : oo.on.drtg.toFixed(0)}); off for {oo.off.poss} in the games they played. Plus/minus {me.pm > 0 ? '+' : ''}{me.pm}.</p>
           </Card>
         </div>
       )}
       {tab === 'log' && (
         <>
           <div className={`flex flex-wrap items-center justify-between gap-2 mb-2 text-xs ${theme.textMuted}`}>
-            <span>Her games, oldest to newest · tap any orange heading for its chart</span>
+            <span>Their games, oldest to newest · tap any orange heading for its chart</span>
             <label className="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" checked={heat} onChange={e => setHeat(e.target.checked)} className="accent-orange-500" /> Highlight better / worse than usual</label>
           </div>
           <StatTable defs={PLAYER_STATS} rows={rows} metas={metas} season={season} last5={last5} mode={mode} theme={theme} darkMode={darkMode} onPick={setPick} heat={heat} />
         </>
       )}
-      {tab === 'trends' && <TrendsGrid defs={PLAYER_TREND_KEYS.map(pDef)} rows={rows} season={season} mode={mode} theme={theme} darkMode={darkMode} onPick={setPick} who="player" />}
+      {tab === 'trends' && <TrendsGrid defs={PLAYER_TREND_KEYS.map(pDef)} rows={rows} season={season} mode={mode} theme={theme} darkMode={darkMode} onPick={setPick} who="player" teamRow={teamPlayerRow(A.gameLines)} />}
       {tab === 'shots' && <ShotAnalysis A={A} theme={theme} darkMode={darkMode} fixedPlayer={pkey} />}
       {tab === 'lineups' && <LineupsView A={A} theme={theme} focusKey={pkey} />}
-      {pick && <StatChartModal def={pick} rows={rows} labels={myGames.map(gameLabel)} season={season} mode={mode} theme={theme} darkMode={darkMode} onClose={() => setPick(null)} subject="player" />}
+      {pick && <StatChartModal def={pick} rows={rows} labels={myGames.map(gameLabel)} season={season} mode={mode} theme={theme} darkMode={darkMode} onClose={() => setPick(null)} subject="player" teamRef={pick.id === 'possG' ? null : statValue(pick, teamPlayerRow(A.gameLines), mode)} />}
     </>
   );
 };
@@ -2651,8 +2674,10 @@ const PlayTypeImpact = ({ A, team, theme, onPick }) => {
   const rows = A.players.map(p => {
     const d = res.players[p.key];
     if (!d) return null;
-    const t = Object.fromEntries(TYPES.map(([k]) => { const on = per(d[k].on, d.onPoss), off = per(d[k].off, d.offPoss); return [k, { on, off, diff: on !== null && off !== null ? on - off : null }]; }));
+    const t = Object.fromEntries(TYPES.map(([k]) => { const on = per(d[k].on, d.onPoss), off = per(d[k].off, d.offPoss); return [k, { on, off, for: d.onOffPoss >= 20 ? (100 * d[k].for) / d.onOffPoss : null, against: d.onDefPoss >= 20 ? (100 * d[k].against) / d.onDefPoss : null, diff: on !== null && off !== null ? on - off : null }]; }));
     const oo = onOff(A.gameLines, p.key);
+    // individual rebound rates over every game with lineup data
+    t.Reb = { all: p.onMiss + p.onOppMiss >= 30 ? (p.orebT + p.drebT) / (p.onMiss + p.onOppMiss) : null, off: p.onMiss >= 15 ? p.orebT / p.onMiss : null, def: p.onOppMiss >= 15 ? p.drebT / p.onOppMiss : null };
     return { p, d, t, total: oo.off.poss >= 20 ? oo.diff : null };
   }).filter(Boolean);
   const val = (r, id) => (id === 'name' ? r.p.name : id === 'total' ? r.total : r.t[id.split('.')[0]][id.split('.')[1]]);
@@ -2663,23 +2688,30 @@ const PlayTypeImpact = ({ A, team, theme, onPick }) => {
   });
   const sortBtn = (id, label, title) => <button onClick={() => setSort(s => ({ id, dir: s.id === id ? -s.dir : (id === 'name' ? 1 : -1) }))} title={title} className={`font-bold whitespace-nowrap ${sort.id === id ? 'text-orange-500' : ''}`}>{label}{sort.id === id ? (sort.dir < 0 ? ' ▼' : ' ▲') : ''}</button>;
   if (!res.games || !rows.length) return null;
+  const ALL = [...TYPES, ['Reb', 'Rebounding']];
   const best = Object.fromEntries(TYPES.map(([k]) => { const v = rows.map(r => r.t[k].diff).filter(x => x !== null); return [k, v.length ? [Math.max(...v), Math.min(...v)] : [null, null]]; }));
   const cell = `px-2 py-1.5 text-center border-b ${theme.border}`;
+  const avgOf = (k, f) => { const v = rows.map(r => r.t[k][f]).filter(x => x !== null); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const AVG = Object.fromEntries(ALL.map(([k]) => [k, { for: avgOf(k, 'for'), against: avgOf(k, 'against') }]));
+  ['all', 'off', 'def'].forEach(f => { AVG.Reb[f] = avgOf('Reb', f); });
+  const forTone = (k, v) => (v === null || AVG[k].for === null ? '' : v >= AVG[k].for + 1 ? 'text-green-500' : v <= AVG[k].for - 1 ? 'text-red-400' : '');
+  const agstTone = (k, v) => (v === null || AVG[k].against === null ? '' : v <= AVG[k].against - 1 ? 'text-green-500' : v >= AVG[k].against + 1 ? 'text-red-400' : '');
   return (
     <Card theme={theme} title="Play-type impact: on court vs off" className="mt-4">
-      <p className={`text-xs mb-2 ${theme.textMuted}`}>Team points scored minus allowed per 100 possessions in each kind of play, with her on court vs on the bench, and the difference (±). A big positive ± shows where she lifts the team: running the floor, the set offence/defence, or the battle for second chances.</p>
+      <p className={`text-xs mb-2 ${theme.textMuted}`}>For = points we score per 100 of our possessions in that kind of play with them on court · Agst = points we allow per 100 of their possessions with them on court (green = better than the team's typical player, red = worse) · ± = team net per 100 possessions with them on court minus off court. Rebounding (the player's own rebounds, every game with lineups): REB% = rebounds ÷ all missed shots while on court · OREB% = offensive rebounds ÷ our misses · DREB% = defensive rebounds ÷ opponent misses (green / red = 3+ points above / below the team's typical player). A big positive ± shows where a player lifts the team: running the floor, the set offence/defence, or the battle for second chances.</p>
       <div className="overflow-x-auto">
         <table className="text-xs sm:text-sm border-separate border-spacing-0 tabular-nums w-full">
           <thead>
             <tr>
               <th className={`sticky left-0 z-10 ${theme.card} border-b ${theme.border}`}></th>
               <th className={`border-b ${theme.border}`}></th>
-              {TYPES.map(([k, l]) => <th key={k} colSpan="3" className={`px-2 pt-2 pb-1 text-[10px] uppercase tracking-wider font-bold ${theme.textMuted} border-l ${theme.border} border-b`}>{l}</th>)}
+              {ALL.map(([k, l]) => <th key={k} colSpan="3" className={`px-2 pt-2 pb-1 text-[10px] uppercase tracking-wider font-bold ${theme.textMuted} border-l ${theme.border} border-b`}>{l}</th>)}
             </tr>
             <tr>
               <th className={`sticky left-0 z-10 ${theme.card} px-2 py-2 border-b ${theme.border} text-left`}>{sortBtn('name', 'Player')}</th>
-              <th className={`px-2 py-2 border-b ${theme.border}`}>{sortBtn('total', 'On/Off', 'Overall team net rating with her on court minus off court')}</th>
-              {TYPES.map(([k, l]) => [['on', 'On'], ['off', 'Off'], ['diff', '±']].map(([f, h], j) => <th key={k + h} className={`px-2 py-2 border-b ${theme.border} ${j === 0 ? `border-l` : ''}`}>{sortBtn(`${k}.${f}`, h, `${l}: ${h === '±' ? 'on minus off' : h.toLowerCase() + ' court'}`)}</th>))}
+              <th className={`px-2 py-2 border-b ${theme.border}`}>{sortBtn('total', 'On/Off', 'Overall team net rating with them on court minus off court')}</th>
+              {TYPES.map(([k, l]) => [['for', 'For', 'points we score per 100 of our possessions with them on court'], ['against', 'Agst', 'points allowed per 100 of their possessions with them on court'], ['diff', '±', 'team net with them on court minus off court']].map(([f, h, tip], j) => <th key={k + h} className={`px-2 py-2 border-b ${theme.border} ${j === 0 ? `border-l` : ''}`}>{sortBtn(`${k}.${f}`, h, `${l}: ${tip}`)}</th>))}
+              {[['all', 'REB%', 'share of all missed shots (both teams) this player rebounded while on court'], ['off', 'OREB%', 'share of our missed shots this player rebounded while on court'], ['def', 'DREB%', 'share of opponent missed shots this player rebounded while on court']].map(([f, h, tip], j) => <th key={'Reb' + h} className={`px-2 py-2 border-b ${theme.border} ${j === 0 ? `border-l` : ''}`}>{sortBtn(`Reb.${f}`, h, `Rebounding: ${tip}`)}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -2690,17 +2722,22 @@ const PlayTypeImpact = ({ A, team, theme, onPick }) => {
                 {TYPES.map(([k]) => {
                   const x = r.t[k], isBest = x.diff !== null && x.diff === best[k][0], isWorst = x.diff !== null && x.diff === best[k][1];
                   return [
-                    <td key={k + 'on'} className={`${cell} border-l ${theme.border} ${toneOf(x.on, 0.5)}`}>{signed(x.on, 1)}</td>,
-                    <td key={k + 'off'} className={`${cell} ${toneOf(x.off, 0.5)}`}>{signed(x.off, 1)}</td>,
+                    <td key={k + 'for'} className={`${cell} border-l ${theme.border} ${forTone(k, x.for)}`}>{fx(x.for, 1)}</td>,
+                    <td key={k + 'agst'} className={`${cell} ${agstTone(k, x.against)}`}>{fx(x.against, 1)}</td>,
                     <td key={k + 'd'} className={`${cell} font-bold ${toneOf(x.diff, 0.5)} ${isBest ? 'bg-green-500/15' : isWorst ? 'bg-red-500/15' : ''}`}>{signed(x.diff, 1)}</td>,
                   ];
                 })}
+                {(() => {
+                  const x = r.t.Reb;
+                  const tone = (f) => (x[f] === null || AVG.Reb[f] === null ? '' : x[f] - AVG.Reb[f] >= 0.03 ? 'text-green-500' : AVG.Reb[f] - x[f] >= 0.03 ? 'text-red-400' : '');
+                  return ['all', 'off', 'def'].map((f, j) => <td key={'r' + f} className={`${cell} ${j === 0 ? `border-l ${theme.border} font-bold` : ''} ${tone(f)}`}>{x[f] === null ? '–' : pctTxt(x[f])}</td>);
+                })()}
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p className={`text-xs mt-2 ${theme.textMuted}`}>From {res.games} game{res.games === 1 ? '' : 's'} where play types were recorded for both teams. On/Off = overall team net rating with her on court minus off (same as the table above). Shaded ± = best and worst in each column. Tap any heading to sort. "–" = not enough possessions on or off court. Tap a player for her profile.</p>
+      <p className={`text-xs mt-2 ${theme.textMuted}`}>From {res.games} game{res.games === 1 ? '' : 's'} where play types were recorded for both teams. On/Off = overall team net rating with them on court minus off (same as the table above). Shaded ± = best and worst in each column. Tap any heading to sort. "–" = not enough possessions on or off court. Tap a player for their profile.</p>
     </Card>
   );
 };
@@ -2729,7 +2766,7 @@ const PlayerAnalysis = ({ team, A, theme, darkMode, subset, initialPlayer }) => 
       <div className="mb-3"><div className={`text-xs ${theme.textMuted}`}>{team.name}</div><h1 className="text-xl font-black">Player Analysis</h1></div>
       <SubsetBanner subset={subset} theme={theme} />
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <span className={`text-xs ${theme.textMuted}`}>Season averages · tap a heading to sort · tap a player for her profile</span>
+        <span className={`text-xs ${theme.textMuted}`}>Season averages · tap a heading to sort · tap a player for their profile</span>
         <Segmented theme={theme} value={mode} onChange={setMode} options={[['game', 'Per game'], ['per100', 'Per 100 poss']]} />
       </div>
       <div className={`${theme.card} rounded-xl shadow overflow-x-auto`}>
@@ -2738,7 +2775,7 @@ const PlayerAnalysis = ({ team, A, theme, darkMode, subset, initialPlayer }) => 
             <th className={`sticky left-0 z-10 ${theme.card} px-2 py-2 border-b ${theme.border} text-left`}><button onClick={() => setSort(s => ({ id: 'name', dir: s.id === 'name' ? -s.dir : 1 }))} className={`font-bold ${sort.id === 'name' ? 'text-orange-500' : ''}`}>Player</button></th>
             {head('gp', 'GP', 'Games played')}
             {head(defs[0].id, defs[0].short, defs[0].label)}
-            {head('onoff', 'On/Off', 'Team net rating with her on court minus off court')}
+            {head('onoff', 'On/Off', 'Team net rating with them on court minus off court')}
             {defs.slice(1).map(d => head(d.id, d.short, d.label))}
           </tr></thead>
           <tbody>
@@ -2754,7 +2791,7 @@ const PlayerAnalysis = ({ team, A, theme, darkMode, subset, initialPlayer }) => 
           </tbody>
         </table>
       </div>
-      <p className={`text-xs mt-2 ${theme.textMuted}`}>{mode === 'per100' ? 'Per 100 possessions she was on court (50 ours, 50 theirs) — compares players fairly whatever their minutes.' : 'Per game averages over the games each player played.'} Faded rows = under 60 possessions, so treat with care. USG% = share of team plays she finished while on court (20% is an even share).</p>
+      <p className={`text-xs mt-2 ${theme.textMuted}`}>{mode === 'per100' ? 'Per 100 possessions they were on court (50 ours, 50 theirs) — compares players fairly whatever their minutes.' : 'Per game averages over the games each player played.'} Faded rows = under 60 possessions, so treat with care. USG% = share of team plays they finished while on court (20% is an even share).</p>
       <PlayTypeImpact A={A} team={team} theme={theme} onPick={setSel} />
     </>
   );
